@@ -6266,7 +6266,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.13.1";
+var SDK_VERSION = "0.13.2";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -7399,6 +7399,10 @@ var TRACKED_PACKAGES = [
       "0.51.1": {
         summary: "the package is MIT licensed and ships its license file",
         breaking: []
+      },
+      "0.52.0": {
+        summary: "code in your docs is highlighted in any language, and a code tab in a language you did not declare finds the closest one you did",
+        breaking: []
       }
     }
   },
@@ -7520,6 +7524,14 @@ var TRACKED_PACKAGES = [
       },
       "0.53.0": {
         summary: "backends scaffold --go scaffolds the Go API template, and outside a git repository the scaffold starts api/ as its own one-commit repository",
+        breaking: []
+      },
+      "0.54.0": {
+        summary: "skills install installs the latest skills release this CLI supports, so new skills no longer need a CLI release; --pinned installs the release the CLI was built with",
+        breaking: []
+      },
+      "0.54.1": {
+        summary: "farthershore outdated describes the frontend SDK release that highlights code in your docs in any language",
         breaking: []
       }
     }
