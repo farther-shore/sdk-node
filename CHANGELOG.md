@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.13.3] - 2026-12-01
+
+- `checkOutdated` knows `@farthershore/backend` 0.31.0 and `@farthershore/farthershore-js` 0.54.0 (loading text announced, focus never pulled from a customer who moved on).
+
 ## [0.13.2] - 2026-12-01
 
 - `checkOutdated` knows CLI 0.54.0 (`skills install` takes the latest skills release the CLI supports) and 0.54.1, and `@farthershore/farthershore-js` 0.52.0 (code in docs highlighted in any language; a tab in an undeclared language finds the closest declared one).

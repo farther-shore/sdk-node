@@ -6266,7 +6266,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.13.2";
+var SDK_VERSION = "0.13.3";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -7403,6 +7403,16 @@ var TRACKED_PACKAGES = [
       "0.52.0": {
         summary: "code in your docs is highlighted in any language, and a code tab in a language you did not declare finds the closest one you did",
         breaking: []
+      },
+      "0.53.0": {
+        summary: "keyboard focus survives every confirm step and dialog, and actions, failures and copies are announced to screen readers",
+        breaking: [
+          'the organization switcher is a disclosure: update selectors on [role="listbox"] or [role="option"] to its group and plain buttons'
+        ]
+      },
+      "0.54.0": {
+        summary: "loading text is announced, a late answer never moves focus from where your customer is, and role and permission controls explain themselves",
+        breaking: []
       }
     }
   },
@@ -7454,6 +7464,15 @@ var TRACKED_PACKAGES = [
       "0.30.0": {
         summary: "limit a runtime to production, one preview or every preview with initFromEnv({ environments }); requests for any other environment are refused",
         breaking: []
+      },
+      "0.31.0": {
+        summary: "one vocabulary shared with the Go, Python and Rust SDKs, requirePrincipal, ctx.meterStream() for streamed responses, a logger option, and a new backend is served after one refresh",
+        breaking: [
+          "every error is a FartherShoreError: options the SDK cannot honour throw it with code invalid_configuration instead of TypeError",
+          "FS_DEV_MODE is no longer read: build the dev runtime with createLocalDevRuntime() from /testing (createDevRuntimeFromEnv and devModeFromEnv are removed)",
+          "renamed: SECRET_KEY_ENV, Transport, ReplayMode, ErrorCode, WebhookEventType, isWebhookEventType; SDK_LOCAL_ERROR_CODES, RESPONSE_METERING_ERROR_CODES, WEBHOOK_TEST_EVENT and WebhookVerifyFailure are removed",
+          "a rejected secret key answers 401 invalid_token, and a parsed webhook body answers 400 raw_body_unavailable"
+        ]
       }
     }
   },
