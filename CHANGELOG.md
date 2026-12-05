@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-05
+
+- `gitConnections.read()` reads whether your organization has connected GitHub (`{ connected, accountLogin }`), and `billing.stripe.readOrganization()` reads whether it has a Stripe account on file (`{ connected }`). Both take a person's sign-in; access tokens cannot read them. Requires the matching platform release.
+- `checkOutdated` knows CLI 0.56.0 (setup after sign-in, `github connect`, `stripe connect`).
+
 ## [0.13.3] - 2026-12-01
 
 - `checkOutdated` knows `@farthershore/backend` 0.31.0 and `@farthershore/farthershore-js` 0.54.0 (loading text announced, focus never pulled from a customer who moved on).

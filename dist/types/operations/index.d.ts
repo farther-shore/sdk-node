@@ -4136,6 +4136,22 @@ export declare const OPERATION_TABLE: {
     }, {
         subjects: import("../generated/schemas.js").components["schemas"]["CustomPermissionSubject"][];
     }, false>;
+    "gitConnections.read": import("./define.js").OperationEntry<void, {
+        connected: false;
+    } | {
+        connected: true;
+        accountLogin: string;
+    }, {
+        connected: false;
+    } | {
+        connected: true;
+        accountLogin: string;
+    }, false>;
+    "billing.stripe.readOrganization": import("./define.js").OperationEntry<void, {
+        connected: boolean;
+    }, {
+        connected: boolean;
+    }, false>;
     "billing.stripe.read": import("./define.js").OperationEntry<{
         businessId: string;
     }, {

@@ -2439,6 +2439,14 @@ export interface components {
             /** @constant */
             roleKey: "owner";
         };
+        OrganizationGitHubStatus: {
+            /** @constant */
+            connected: false;
+        } | {
+            /** @constant */
+            connected: true;
+            accountLogin: string;
+        };
         OrganizationInvitationAcceptResponse: {
             organization: components["schemas"]["OrganizationSummary"];
             roleKey: string;
@@ -2641,6 +2649,9 @@ export interface components {
             createdAt: string;
         };
         OrganizationSentInvitationList: components["schemas"]["OrganizationSentInvitation"][];
+        OrganizationStripeStatus: {
+            connected: boolean;
+        };
         OrganizationSummary: {
             id: string;
             /** @enum {string} */

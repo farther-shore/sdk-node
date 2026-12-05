@@ -231,6 +231,12 @@ export interface FartherShoreApi {
              * Operation `stripe_connection.read` · read · requires `stripe_connection:read`.
              */
             readonly read: Method<"billing.stripe.read">;
+            /**
+             * Show the organization Stripe connection a business bills through
+             *
+             * Operation `stripe_connection.read` · read · requires `stripe_connection:read`.
+             */
+            readonly readOrganization: Method<"billing.stripe.readOrganization">;
         };
         readonly taxSettings: {
             /**
@@ -722,6 +728,16 @@ export interface FartherShoreApi {
          * Operation `frontend.status` · read · requires `frontend:read`.
          */
         readonly status: Method<"frontend.status">;
+    };
+    readonly gitConnections: {
+        /**
+         * Show whether the organization has connected GitHub
+         *
+         * Read whether the organization has a GitHub connection, which hosts its business repositories. Read-only. Connecting GitHub happens in the browser; `farthershore github connect` opens it and waits.
+         *
+         * Operation `git_connection.read` · read · requires `git_connection:read`.
+         */
+        readonly read: Method<"gitConnections.read">;
     };
     readonly knowledge: {
         readonly business: {

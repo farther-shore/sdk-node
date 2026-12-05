@@ -1,6 +1,6 @@
 {
   "name": "@farthershore/sdk",
-  "version": "0.13.3",
+  "version": "0.14.0",
   "description": "Farther Shore API client: the authenticated HTTP transport, credential sources, and typed errors shared by the CLI and agent tooling",
   "type": "module",
   "sideEffects": false,

@@ -58,6 +58,10 @@ export type ManagementUsageLimitList = Schemas["ManagementUsageLimitListResponse
 export type PlanList = Schemas["PlanList"];
 /** `GET /businesses/:id/stripe/status`. No account ids. */
 export type StripeConnectionStatus = Schemas["StripeConnectionStatus"];
+/** `GET /agent/v1/organization/github/status`. No installation detail. */
+export type OrganizationGitHubStatus = Schemas["OrganizationGitHubStatus"];
+/** `GET /agent/v1/organization/stripe/status`. No account ids. */
+export type OrganizationStripeStatus = Schemas["OrganizationStripeStatus"];
 /** `GET`/`POST /agent/v1/businesses/:id/tax-settings`. */
 export type TaxSettings = Schemas["TaxSettings"];
 /** Offset pagination block. */

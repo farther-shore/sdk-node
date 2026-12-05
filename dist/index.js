@@ -416,11 +416,13 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: OWNER_ADMIN,
     delegation: "browser_only"
   }),
+  // Connecting GitHub is a browser-only install handshake, but a person's CLI
+  // sign-in may read whether the organization is connected (login setup).
   "git_connection:read": permission("git_connection:read", {
     effect: "read",
     allowedTargetKinds: ORGANIZATION,
     defaultRoles: OWNER_ADMIN,
-    delegation: "browser_only"
+    delegation: "user_session_only"
   }),
   "git_connection:update": permission("git_connection:update", {
     effect: "write",
@@ -2461,6 +2463,13 @@ var SPECS = {
   "personal_data.export": {
     summary: "Export your personal data",
     description: "Download your own account data as JSON. Organization credentials cannot export personal data.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "git_connection.read": {
+    summary: "Show whether the organization has connected GitHub",
+    description: "Read whether the organization has a GitHub connection, which hosts its business repositories. Read-only. Connecting GitHub happens in the browser; `farthershore github connect` opens it and waits.",
     destructive: false,
     oneTimeSecret: false,
     preview: false
@@ -4642,6 +4651,24 @@ var backendOperations = {
 
 // src/operations/billing.ts
 var billingOperations = {
+  // The organization's connections, for a person's sign-in (CLI login setup
+  // and the connect commands). Read-only: connecting stays in the browser.
+  "gitConnections.read": operation({
+    op: "git_connection.read",
+    run: (ctx) => send(
+      ctx,
+      "GET",
+      "/agent/v1/organization/github/status"
+    )
+  }),
+  "billing.stripe.readOrganization": operation({
+    op: "stripe_connection.read",
+    run: (ctx) => send(
+      ctx,
+      "GET",
+      "/agent/v1/organization/stripe/status"
+    )
+  }),
   "billing.stripe.read": operation({
     op: "stripe_connection.read",
     run: (ctx, { businessId }) => send(
@@ -6266,7 +6293,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.13.3";
+var SDK_VERSION = "0.14.0";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -7298,6 +7325,10 @@ var TRACKED_PACKAGES = [
       "5.3.1": {
         summary: "every builder's reference comment has a complete example, and fs.routes and fs.unserved are documented",
         breaking: []
+      },
+      "5.3.2": {
+        summary: "a permission group gates only the operations you put in it, even when another method shares the same path",
+        breaking: []
       }
     }
   },
@@ -7413,6 +7444,10 @@ var TRACKED_PACKAGES = [
       "0.54.0": {
         summary: "loading text is announced, a late answer never moves focus from where your customer is, and role and permission controls explain themselves",
         breaking: []
+      },
+      "0.54.1": {
+        summary: "a malformed permission (an empty action, a starred subject or an empty string) grants and requires nothing, the same rule as every other SDK",
+        breaking: []
       }
     }
   },
@@ -7473,6 +7508,10 @@ var TRACKED_PACKAGES = [
           "renamed: SECRET_KEY_ENV, Transport, ReplayMode, ErrorCode, WebhookEventType, isWebhookEventType; SDK_LOCAL_ERROR_CODES, RESPONSE_METERING_ERROR_CODES, WEBHOOK_TEST_EVENT and WebhookVerifyFailure are removed",
           "a rejected secret key answers 401 invalid_token, and a parsed webhook body answers 400 raw_body_unavailable"
         ]
+      },
+      "0.31.1": {
+        summary: "a malformed permission (an empty action, a starred subject or an empty string) grants and requires nothing, the same rule as every other SDK",
+        breaking: []
       }
     }
   },
@@ -7551,6 +7590,14 @@ var TRACKED_PACKAGES = [
       },
       "0.54.1": {
         summary: "farthershore outdated describes the frontend SDK release that highlights code in your docs in any language",
+        breaking: []
+      },
+      "0.55.0": {
+        summary: "backends scaffold keeps one root .gitignore in your repository: it adds the language's api/ entries there instead of copying the template's .gitignore into api/",
+        breaking: []
+      },
+      "0.56.0": {
+        summary: "login shows your setup and offers to connect GitHub (the one connection the CLI needs) and Stripe; new connect commands for each open the browser and wait",
         breaking: []
       }
     }
