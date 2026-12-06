@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-06
+
+- `checkOutdated` describes Business SDK 5.3.3, backend SDK 0.31.2 and CLI 0.56.1 validation updates.
+
 ## [0.14.0] - 2026-12-05
 
 - `gitConnections.read()` reads whether your organization has connected GitHub (`{ connected, accountLogin }`), and `billing.stripe.readOrganization()` reads whether it has a Stripe account on file (`{ connected }`). Both take a person's sign-in; access tokens cannot read them. Requires the matching platform release.

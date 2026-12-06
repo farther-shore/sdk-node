@@ -6293,7 +6293,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.14.0";
+var SDK_VERSION = "0.14.1";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -7326,6 +7326,10 @@ var TRACKED_PACKAGES = [
         summary: "every builder's reference comment has a complete example, and fs.routes and fs.unserved are documented",
         breaking: []
       },
+      "5.3.3": {
+        summary: "refreshes bundled validation without changing business declarations",
+        breaking: []
+      },
       "5.3.2": {
         summary: "a permission group gates only the operations you put in it, even when another method shares the same path",
         breaking: []
@@ -7509,6 +7513,10 @@ var TRACKED_PACKAGES = [
           "a rejected secret key answers 401 invalid_token, and a parsed webhook body answers 400 raw_body_unavailable"
         ]
       },
+      "0.31.2": {
+        summary: "refreshes validation in testing helpers; runtime verification is unchanged",
+        breaking: []
+      },
       "0.31.1": {
         summary: "a malformed permission (an empty action, a starred subject or an empty string) grants and requires nothing, the same rule as every other SDK",
         breaking: []
@@ -7594,6 +7602,10 @@ var TRACKED_PACKAGES = [
       },
       "0.55.0": {
         summary: "backends scaffold keeps one root .gitignore in your repository: it adds the language's api/ entries there instead of copying the template's .gitignore into api/",
+        breaking: []
+      },
+      "0.56.1": {
+        summary: "refreshes bundled validation and package upgrade summaries",
         breaking: []
       },
       "0.56.0": {
