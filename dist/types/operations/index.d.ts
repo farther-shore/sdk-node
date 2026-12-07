@@ -24,7 +24,7 @@ export declare const OPERATION_TABLE: {
     "webhooks.create": import("./define.js").OperationEntry<{
         businessId: string;
     } & {
-        url: string;
+        url?: string;
         events: string[];
         scope?: string;
         environmentId?: string | null;

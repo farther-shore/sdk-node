@@ -30,7 +30,7 @@ export declare const webhookOperations: {
         };
     }, false>;
     "webhooks.create": import("./define.js").OperationEntry<BusinessRef & {
-        url: string;
+        url?: string;
         events: string[];
         /**
          * The environments whose events it receives: all | production |

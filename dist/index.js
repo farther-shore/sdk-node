@@ -6293,7 +6293,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.14.1";
+var SDK_VERSION = "0.15.0";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -7330,6 +7330,12 @@ var TRACKED_PACKAGES = [
         summary: "refreshes bundled validation without changing business declarations",
         breaking: []
       },
+      "5.4.0": {
+        summary: "rejects non-canonical route paths and any case of the reserved /_fs prefix",
+        breaking: [
+          "Route paths and selectors with empty, `.` or `..` segments, or a first segment of `_fs` in any case, now fail the build; write canonical paths outside the platform prefix."
+        ]
+      },
       "5.3.2": {
         summary: "a permission group gates only the operations you put in it, even when another method shares the same path",
         breaking: []
@@ -7606,6 +7612,10 @@ var TRACKED_PACKAGES = [
       },
       "0.56.1": {
         summary: "refreshes bundled validation and package upgrade summaries",
+        breaking: []
+      },
+      "0.57.0": {
+        summary: "scaffolds named services in Node, Go, Python or Rust and routes chosen webhook events to one backend",
         breaking: []
       },
       "0.56.0": {

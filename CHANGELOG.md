@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-07
+
+- Webhook endpoints accept `backend` in place of `url`: the endpoint becomes that backend's managed receiver and takes its deployment's scope.
+- `checkOutdated` describes Business SDK 5.4.0 and CLI 0.57.0.
+
 ## [0.14.1] - 2026-12-06
 
 - `checkOutdated` describes Business SDK 5.3.3, backend SDK 0.31.2 and CLI 0.56.1 validation updates.

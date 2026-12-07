@@ -5,7 +5,7 @@ namespaced, typed operation surface (`fs.secretKeys.revoke(…)`) over an
 authenticated `fetch` transport with exact retry and outcome semantics,
 pluggable credential sources, and typed errors.
 
-> **Status: `0.14.1`.** Pre-1.0: minor releases may include breaking changes.
+> **Status: `0.15.0`.** Pre-1.0: minor releases may include breaking changes.
 > Every response is typed. Responses are generated
 > from the platform's zod schemas (through the API's OpenAPI components), so a
 > field exists in a type exactly when the server sends it.
