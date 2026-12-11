@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-09
+
+- Breaking: `webhooks.rotateSecret()` and `WebhookEndpointRotateSecretResult` are removed, and `webhooks.create()` no longer returns a `secret`. Receivers verify deliveries with a secret key that covers the endpoint's environment. Requires the matching platform release.
+- `checkOutdated` describes CLI 0.58.0.
+
 ## [0.15.0] - 2026-12-07
 
 - Webhook endpoints accept `backend` in place of `url`: the endpoint becomes that backend's managed receiver and takes its deployment's scope.

@@ -496,6 +496,12 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: BUILDER_ROLES_AND_SUBSCRIBER,
     delegation: "maker_token"
   }),
+  "organization:manage_networks": permission("organization:manage_networks", {
+    effect: "write",
+    allowedTargetKinds: ORGANIZATION,
+    defaultRoles: OWNER_ADMIN,
+    delegation: "maker_token"
+  }),
   "organization:manage_billing": permission("organization:manage_billing", {
     effect: "write",
     allowedTargetKinds: ORGANIZATION,
@@ -1108,7 +1114,6 @@ var PLATFORM_OPERATION_DEFINITIONS = [
   // live delivery tail. Composes webhook.create / delivery.read / delete.
   { key: "webhook.listen", class: "operate", domain: WEBHOOKS_DOMAIN },
   // Wire v1: issue a replacement signing secret (24 h dual-signing grace).
-  { key: "webhook.rotate_secret", class: "operate", domain: WEBHOOKS_DOMAIN },
   // Send one delivery again (same webhook-id), or every failed / dead
   // delivery of an endpoint in a time range.
   {
@@ -1414,6 +1419,36 @@ var PLATFORM_OPERATION_DEFINITIONS = [
       reason: "served_by_other_command",
       detail: "Run `farthershore auth organization use <id-or-slug>` to change the stored default organization, or pass `--organization <id-or-slug>` on any command for a one-off selection. The dashboard's active-organization cookie is browser-local and is not emulated."
     }
+  },
+  {
+    key: "network.list",
+    class: "operate",
+    domain: "organizations"
+  },
+  {
+    key: "network.create",
+    class: "operate",
+    domain: "organizations"
+  },
+  {
+    key: "network.delete",
+    class: "operate",
+    domain: "organizations"
+  },
+  {
+    key: "network.rules.list",
+    class: "operate",
+    domain: "organizations"
+  },
+  {
+    key: "network.enrollment.issue",
+    class: "operate",
+    domain: "organizations"
+  },
+  {
+    key: "network.connector.revoke",
+    class: "operate",
+    domain: "organizations"
   },
   {
     key: "organization.delete",
@@ -2020,6 +2055,30 @@ var AGENT_OPERATION_AUTHORIZATIONS = {
     permission: "organization:create",
     targetKind: "self"
   },
+  "network.list": {
+    permission: "organization:manage_networks",
+    targetKind: "organization"
+  },
+  "network.create": {
+    permission: "organization:manage_networks",
+    targetKind: "organization"
+  },
+  "network.delete": {
+    permission: "organization:manage_networks",
+    targetKind: "organization"
+  },
+  "network.rules.list": {
+    permission: "organization:manage_networks",
+    targetKind: "organization"
+  },
+  "network.enrollment.issue": {
+    permission: "organization:manage_networks",
+    targetKind: "organization"
+  },
+  "network.connector.revoke": {
+    permission: "organization:manage_networks",
+    targetKind: "organization"
+  },
   "organization.delete": {
     permission: "organization:delete",
     targetKind: "organization"
@@ -2204,10 +2263,6 @@ var AGENT_OPERATION_AUTHORIZATIONS = {
   "webhook.trigger": { permission: "webhook:test", targetKind: "business" },
   "webhook.listen": { permission: "webhook:create", targetKind: "business" },
   "webhook.update": { permission: "webhook:update", targetKind: "business" },
-  "webhook.rotate_secret": {
-    permission: "webhook:update",
-    targetKind: "business"
-  },
   "webhook.delivery.redeliver": {
     permission: "webhook:update",
     targetKind: "business"
@@ -2756,7 +2811,7 @@ var SPECS = {
   },
   "secret_key.mint": {
     summary: "Create a secret key (returns it once)",
-    description: "Mint an additional secret key (fsrt_), e.g. a dedicated key for one environment (scope env:<environment>) that can act for no other. The business's default key already covers every environment. Returns the plaintext ONCE. Operations default to gateway_verification, metering, health and webhook_secrets.",
+    description: "Mint an additional secret key (fsrt_), e.g. a dedicated key for one environment (scope env:<environment>) that can act for no other. The business's default key already covers every environment. Returns the plaintext ONCE. Operations default to gateway_verification, metering and health.",
     destructive: false,
     oneTimeSecret: true,
     preview: false,
@@ -2797,7 +2852,7 @@ var SPECS = {
   },
   "webhook.read": {
     summary: "List API-managed webhook endpoints",
-    description: "List API-managed outbound webhook endpoints for a business. Read-only; signing secrets are never returned.",
+    description: "List API-managed outbound webhook endpoints for a business. Read-only.",
     destructive: false,
     oneTimeSecret: false,
     preview: false,
@@ -2805,15 +2860,15 @@ var SPECS = {
   },
   "webhook.create": {
     summary: "Create an API-managed webhook endpoint",
-    description: "Create an outbound webhook endpoint for a business. Returns the signing secret once.",
+    description: "Create an outbound webhook endpoint for a business. Deliveries are signed by the platform; the receiver verifies them with its secret key.",
     destructive: false,
-    oneTimeSecret: true,
+    oneTimeSecret: false,
     preview: false,
     reconcile: { op: "webhook.read" }
   },
   "webhook.update": {
     summary: "Update a webhook endpoint's URL, events, environment or enabled state",
-    description: "Update an API-managed webhook endpoint's URL, event list, environment scope and/or enabled state. Use fs_webhook_rotate_secret for a new signing secret.",
+    description: "Update an API-managed webhook endpoint's URL, event list, environment scope and/or enabled state.",
     destructive: false,
     oneTimeSecret: false,
     preview: false,
@@ -2843,29 +2898,17 @@ var SPECS = {
     preview: false,
     reconcile: { op: "webhook.delivery.read" }
   },
-  // DECISION: oneTimeSecret. The temporary endpoint's server-minted signing
-  // secret is in the create response only (shown with `--print-secret`), the
-  // same as `webhook.create`. Nothing is revoked, so no `--yes`.
+  // Creates a temporary endpoint; nothing secret is returned and nothing is
+  // revoked, so no `--yes`.
   "webhook.listen": {
     summary: "Tunnel platform webhooks to a local receiver and tail deliveries until Ctrl-C",
     description: "Tunnel platform webhooks to a local receiver and tail deliveries until Ctrl-C",
     destructive: false,
-    oneTimeSecret: true,
+    oneTimeSecret: false,
     preview: false,
     // The listener's temporary endpoint id arrives only in the create
     // response. If that is lost, find the endpoint by its tunnel URL in the
     // webhook list and delete it; deliveries need the id it never received.
-    reconcile: { op: "webhook.read" }
-  },
-  // DECISION: NEITHER side → destructive (+ oneTimeSecret, already declared).
-  // Rotation returns a new secret once. Readable retired secrets get a 24h
-  // dual-sign window; unreadable ones are dropped immediately.
-  "webhook.rotate_secret": {
-    summary: "Issue a new signing secret (returned once); readable old secrets verify for 24h",
-    description: "Issue a replacement signing secret for a webhook endpoint. Returns the new secret once. When the old secret is readable, deliveries carry both signatures for 24 hours. Repairing an unreadable old secret drops it immediately and returns previousSecretExpiresAt: null; install the new secret before deliveries can verify.",
-    destructive: true,
-    oneTimeSecret: true,
-    preview: false,
     reconcile: { op: "webhook.read" }
   },
   // Redelivery queues the SAME delivery again (same webhook-id), so a
@@ -3297,6 +3340,50 @@ var SPECS = {
     oneTimeSecret: false,
     preview: false,
     reconcile: { op: "organization.overview.read" }
+  },
+  "network.list": {
+    summary: "List organization tunnel networks",
+    description: "List private tunnel networks, active rules, connectors, and plan capacity for this organization.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "network.create": {
+    summary: "Create a tunnel network",
+    description: "Create a named organization-scoped or Scale business-scoped tunnel network.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false,
+    reconcile: { op: "network.list" }
+  },
+  "network.delete": {
+    summary: "Delete a tunnel network",
+    description: "Soft-delete a tunnel network, withdraw its ingress rules, and retire its connector generation.",
+    destructive: true,
+    oneTimeSecret: false,
+    preview: false,
+    reconcile: { op: "network.list" }
+  },
+  "network.rules.list": {
+    summary: "List ingress rules on a tunnel network",
+    description: "List exact (business, backend, environment, epoch) ingress rules attached to a tunnel network.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "network.enrollment.issue": {
+    summary: "Issue a network enrollment",
+    description: "Issue one machine-bound network enrollment.",
+    destructive: false,
+    oneTimeSecret: true,
+    preview: false
+  },
+  "network.connector.revoke": {
+    summary: "Revoke a network connector",
+    description: "Stop network rules and revoke connector authority.",
+    destructive: true,
+    oneTimeSecret: false,
+    preview: false
   },
   "organization.delete": {
     summary: "Delete an organization and its managed state",
@@ -5118,6 +5205,42 @@ var makerTokenOperations = {
   })
 };
 
+// src/operations/networks.ts
+var networkOperations = {
+  "networks.list": operation({
+    op: "network.list",
+    run: (ctx) => send(ctx, "GET", "/agent/v1/networks")
+  }),
+  "networks.create": operation({
+    op: "network.create",
+    run: (ctx, body) => send(ctx, "POST", "/agent/v1/networks", body)
+  }),
+  "networks.delete": operation({
+    op: "network.delete",
+    run: (ctx, { networkId }) => send(ctx, "DELETE", `/agent/v1/networks/${seg(networkId)}`)
+  }),
+  "networks.rules.list": operation(
+    {
+      op: "network.rules.list",
+      run: (ctx, { networkId }) => send(ctx, "GET", `/agent/v1/networks/${seg(networkId)}/rules`)
+    }
+  ),
+  "networks.enrollment.issue": operation({
+    op: "network.enrollment.issue",
+    run: (ctx, { networkId, machinePublicKey }) => send(ctx, "POST", `/agent/v1/networks/${seg(networkId)}/enrollments`, {
+      machinePublicKey
+    })
+  }),
+  "networks.connector.revoke": operation({
+    op: "network.connector.revoke",
+    run: (ctx, { networkId, credentialId }) => send(
+      ctx,
+      "DELETE",
+      `/agent/v1/networks/${seg(networkId)}/connectors/${seg(credentialId)}`
+    )
+  })
+};
+
 // src/operations/organizations.ts
 var org = (organizationId) => `/builder/organizations/${seg(organizationId)}`;
 var organizationOperations = {
@@ -5671,10 +5794,6 @@ var webhookOperations = {
       );
     }
   }),
-  "webhooks.rotateSecret": operation({
-    op: "webhook.rotate_secret",
-    run: (ctx, { businessId, webhookId }) => send(ctx, "POST", `${webhook(businessId, webhookId)}/rotate-secret`)
-  }),
   "webhooks.redeliver": operation({
     op: "webhook.redeliver",
     run: (ctx, { businessId, webhookId, since, until }) => send(ctx, "POST", `${webhook(businessId, webhookId)}/redeliver`, {
@@ -5743,6 +5862,7 @@ var OPERATION_TABLE = {
   ...environmentOperations,
   ...frontendOperations,
   ...makerTokenOperations,
+  ...networkOperations,
   ...organizationOperations,
   ...personaOperations,
   ...plansUsageOperations,
@@ -6293,7 +6413,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.15.0";
+var SDK_VERSION = "0.16.0";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -7183,6 +7303,62 @@ function signInCredentials(token, options = {}) {
   });
 }
 
+// src/runtime-tunnels.ts
+function createRuntimeTunnelClient(opts) {
+  const transport = createTransport({
+    baseUrl: opts.apiUrl,
+    credentials: bearerCredentials(opts.secretKey),
+    surface: opts.surface ?? "sdk",
+    ...opts.fetch ? { fetch: opts.fetch } : {},
+    ...opts.clientInfo ? { clientInfo: opts.clientInfo } : {},
+    ...opts.cliVersion ? { cliVersion: opts.cliVersion } : {}
+  });
+  return {
+    async bootstrap(target) {
+      const res = await transport.raw("POST", "/v1/runtime/bootstrap", {
+        body: { target },
+        retry: "none"
+      });
+      return res.data ?? {};
+    },
+    async prepareRule(input) {
+      const res = await transport.raw("POST", "/v1/runtime/rules/prepare", {
+        headers: { "idempotency-key": input.idempotencyKey },
+        body: {
+          networkId: input.networkId,
+          target: input.target,
+          localTargetUrl: input.localTargetUrl
+        },
+        retry: "none"
+      });
+      return res.data ?? {};
+    },
+    async removeRule(input) {
+      const res = await transport.raw("POST", "/v1/runtime/rules/remove", {
+        body: {
+          networkId: input.networkId,
+          ruleId: input.ruleId,
+          identity: input.identity
+        },
+        retry: "none"
+      });
+      return res.data ?? {};
+    },
+    async issueEphemeralRelayGrant(target) {
+      const res = await transport.raw(
+        "POST",
+        "/v1/runtime/ephemeral-relay/connect-grant",
+        {
+          body: { target },
+          retry: "none"
+        }
+      );
+      return res.data ?? {};
+    },
+    raw: (method, path, rawOpts) => transport.raw(method, path, rawOpts)
+  };
+}
+
 // src/base-url.ts
 function withTrailingSlash(baseUrl) {
   let end = baseUrl.length;
@@ -7523,6 +7699,15 @@ var TRACKED_PACKAGES = [
         summary: "refreshes validation in testing helpers; runtime verification is unchanged",
         breaking: []
       },
+      "0.32.0": {
+        summary: "verifies platform signatures v2 for requests and webhooks: a certificate under a pinned platform root, naming this secret key",
+        breaking: [
+          "required with the platform release that sends v2 only: older SDKs refuse every request and webhook from it",
+          "verifyRequest() takes keyId instead of jwks; JwksClient and the v1 signing helpers are removed",
+          "createWebhookHandler() and verifyWebhook() take secretKey instead of fswh_ secrets; verifyWebhook() is async",
+          "testing: memoryJwks and unreachableJwks are removed; signWebhookForTesting() is async and takes secretKey"
+        ]
+      },
       "0.31.1": {
         summary: "a malformed permission (an empty action, a starred subject or an empty string) grants and requires nothing, the same rule as every other SDK",
         breaking: []
@@ -7617,6 +7802,13 @@ var TRACKED_PACKAGES = [
       "0.57.0": {
         summary: "scaffolds named services in Node, Go, Python or Rust and routes chosen webhook events to one backend",
         breaking: []
+      },
+      "0.58.0": {
+        summary: "webhook receivers verify deliveries with a secret key covering the environment; endpoints no longer have their own secret",
+        breaking: [
+          "webhooks rotate and webhooks listen --print-secret are removed, and webhooks create prints no secret",
+          "the platform refuses CLIs older than 0.58.0"
+        ]
       },
       "0.56.0": {
         summary: "login shows your setup and offers to connect GitHub (the one connection the CLI needs) and Stripe; new connect commands for each open the browser and wait",
@@ -8021,6 +8213,7 @@ export {
   compareVersions,
   consumerCredentials,
   createFartherShore,
+  createRuntimeTunnelClient,
   createTransport,
   diagnosticsOf,
   errorEnvelopeOf,

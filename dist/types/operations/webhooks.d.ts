@@ -45,9 +45,9 @@ export declare const webhookOperations: {
          */
         backend?: string;
     }, {
-        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpointIssuance"];
+        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpoint"];
     }, {
-        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpointIssuance"];
+        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpoint"];
     }, false>;
     "webhooks.update": import("./define.js").OperationEntry<BusinessRef & {
         webhookId: string;
@@ -83,11 +83,6 @@ export declare const webhookOperations: {
         data: import("../generated/schemas.js").components["schemas"]["WebhookTestResult"];
     }, {
         data: import("../generated/schemas.js").components["schemas"]["WebhookTestResult"];
-    }, false>;
-    "webhooks.rotateSecret": import("./define.js").OperationEntry<WebhookRef, {
-        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpointRotation"];
-    }, {
-        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpointRotation"];
     }, false>;
     "webhooks.redeliver": import("./define.js").OperationEntry<BusinessRef & {
         webhookId: string;

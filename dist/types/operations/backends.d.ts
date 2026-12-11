@@ -195,7 +195,7 @@ export declare const backendOperations: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";
@@ -214,7 +214,7 @@ export declare const backendOperations: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";
@@ -236,7 +236,7 @@ export declare const backendOperations: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";
@@ -255,7 +255,7 @@ export declare const backendOperations: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";
@@ -277,7 +277,7 @@ export declare const backendOperations: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";
@@ -294,7 +294,7 @@ export declare const backendOperations: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";

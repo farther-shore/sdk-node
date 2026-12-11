@@ -128,23 +128,17 @@ export type CustomPermissionSubjectList = Schemas["CustomPermissionSubjectListRe
 export type BusinessRbacUpdateResult = Schemas["BusinessRbacUpdateResponse"];
 /** `businesses.brand.uploadAsset`: the uploaded icon's or logo's URL. */
 export type BrandAssetUploadResult = Schemas["BusinessIconUploadResponse"] | Schemas["BusinessLogoUploadResponse"];
-/** A webhook endpoint as list and update return it: never the signing secret. */
+/** A webhook endpoint as the API returns it. */
 export type WebhookEndpoint = Schemas["WebhookEndpoint"];
 /** `GET /agent/v1/businesses/:id/webhooks`: one page of endpoints. */
 export type WebhookEndpointList = Schemas["WebhookEndpointList"];
 /**
- * `POST /agent/v1/businesses/:id/webhooks`: the endpoint plus its signing
- * `secret`, returned exactly once. Store it in the receiver's secret store.
+ * `POST /agent/v1/businesses/:id/webhooks`: the created endpoint. Receivers
+ * verify deliveries with a secret key that covers its environment.
  */
 export type WebhookEndpointCreateResult = Schemas["WebhookEndpointCreateResponse"];
 /** `PATCH /agent/v1/businesses/:id/webhooks/:webhookId`. */
 export type WebhookEndpointUpdateResult = Schemas["WebhookEndpointUpdateResponse"];
-/**
- * `POST /agent/v1/businesses/:id/webhooks/:webhookId/rotate-secret`: the
- * endpoint plus its NEW signing `secret`, returned exactly once; the previous
- * secret keeps signing until `previousSecretExpiresAt`.
- */
-export type WebhookEndpointRotateSecretResult = Schemas["WebhookEndpointRotateSecretResponse"];
 /** `DELETE /agent/v1/businesses/:id/webhooks/:webhookId`. */
 export type WebhookEndpointDeleteResult = Schemas["WebhookEndpointDeleteResponse"];
 /** `POST /agent/v1/businesses/:id/webhooks/:webhookId/test` (`data.success` is the headline). */

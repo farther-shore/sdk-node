@@ -30,9 +30,9 @@ export declare const OPERATION_TABLE: {
         environmentId?: string | null;
         backend?: string;
     }, {
-        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpointIssuance"];
+        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpoint"];
     }, {
-        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpointIssuance"];
+        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpoint"];
     }, false>;
     "webhooks.update": import("./define.js").OperationEntry<{
         businessId: string;
@@ -81,15 +81,6 @@ export declare const OPERATION_TABLE: {
         data: import("../generated/schemas.js").components["schemas"]["WebhookTestResult"];
     }, {
         data: import("../generated/schemas.js").components["schemas"]["WebhookTestResult"];
-    }, false>;
-    "webhooks.rotateSecret": import("./define.js").OperationEntry<{
-        businessId: string;
-    } & {
-        webhookId: string;
-    }, {
-        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpointRotation"];
-    }, {
-        data: import("../generated/schemas.js").components["schemas"]["WebhookEndpointRotation"];
     }, false>;
     "webhooks.redeliver": import("./define.js").OperationEntry<{
         businessId: string;
@@ -2141,6 +2132,38 @@ export declare const OPERATION_TABLE: {
     }, {
         organization: import("../generated/schemas.js").components["schemas"]["OrganizationSummary"];
         roleKey: string;
+    }, false>;
+    "networks.list": import("./define.js").OperationEntry<void | Record<string, never>, import("./networks.js").NetworkListResult, import("./networks.js").NetworkListResult, false>;
+    "networks.create": import("./define.js").OperationEntry<import("./networks.js").NetworkCreateInput, import("./networks.js").NetworkSummary, import("./networks.js").NetworkSummary, false>;
+    "networks.delete": import("./define.js").OperationEntry<{
+        networkId: string;
+    }, {
+        id: string;
+        deletedAt: string;
+    }, {
+        id: string;
+        deletedAt: string;
+    }, false>;
+    "networks.rules.list": import("./define.js").OperationEntry<{
+        networkId: string;
+    }, {
+        rules: import("./networks.js").NetworkRuleSummary[];
+    }, {
+        rules: import("./networks.js").NetworkRuleSummary[];
+    }, false>;
+    "networks.enrollment.issue": import("./define.js").OperationEntry<{
+        networkId: string;
+    } & {
+        machinePublicKey: string;
+    }, import("./networks.js").NetworkEnrollment, import("./networks.js").NetworkEnrollment, false>;
+    "networks.connector.revoke": import("./define.js").OperationEntry<{
+        networkId: string;
+    } & {
+        credentialId: string;
+    }, {
+        status: "pending";
+    }, {
+        status: "pending";
     }, false>;
     "makerTokens.permissionCatalog.read": import("./define.js").OperationEntry<void, {
         entries: {
@@ -4404,7 +4427,7 @@ export declare const OPERATION_TABLE: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";
@@ -4423,7 +4446,7 @@ export declare const OPERATION_TABLE: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";
@@ -4447,7 +4470,7 @@ export declare const OPERATION_TABLE: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";
@@ -4466,7 +4489,7 @@ export declare const OPERATION_TABLE: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";
@@ -4490,7 +4513,7 @@ export declare const OPERATION_TABLE: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";
@@ -4507,7 +4530,7 @@ export declare const OPERATION_TABLE: {
         isDefault: boolean;
         kind: "live" | "test";
         lastFour: string;
-        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report" | "webhook_secrets")[];
+        operations: ("gateway_verification" | "metering" | "health" | "tunnel" | "drift_report")[];
         allowedMeters: string[];
         allowedRoutes: string[];
         status: "active" | "revoked";

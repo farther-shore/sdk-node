@@ -779,6 +779,62 @@ export interface FartherShoreApi {
          */
         readonly revoke: Method<"makerTokens.revoke">;
     };
+    readonly networks: {
+        readonly connector: {
+            /**
+             * Revoke a network connector
+             *
+             * Stop network rules and revoke connector authority.
+             *
+             * Operation `network.connector.revoke` · write · requires `organization:manage_networks` · destructive.
+             */
+            readonly revoke: Method<"networks.connector.revoke">;
+        };
+        /**
+         * Create a tunnel network
+         *
+         * Create a named organization-scoped or Scale business-scoped tunnel network.
+         *
+         * Operation `network.create` · write · requires `organization:manage_networks` · reconcile an unknown outcome with `network.list`.
+         */
+        readonly create: Method<"networks.create">;
+        /**
+         * Delete a tunnel network
+         *
+         * Soft-delete a tunnel network, withdraw its ingress rules, and retire its connector generation.
+         *
+         * Operation `network.delete` · write · requires `organization:manage_networks` · destructive · reconcile an unknown outcome with `network.list`.
+         */
+        readonly delete: Method<"networks.delete">;
+        readonly enrollment: {
+            /**
+             * Issue a network enrollment
+             *
+             * Issue one machine-bound network enrollment.
+             *
+             * Operation `network.enrollment.issue` · write · requires `organization:manage_networks` · returns a one-time secret.
+             */
+            readonly issue: Method<"networks.enrollment.issue">;
+        };
+        /**
+         * List organization tunnel networks
+         *
+         * List private tunnel networks, active rules, connectors, and plan capacity for this organization.
+         *
+         * Operation `network.list` · read · requires `organization:manage_networks`.
+         */
+        readonly list: Method<"networks.list">;
+        readonly rules: {
+            /**
+             * List ingress rules on a tunnel network
+             *
+             * List exact (business, backend, environment, epoch) ingress rules attached to a tunnel network.
+             *
+             * Operation `network.rules.list` · read · requires `organization:manage_networks`.
+             */
+            readonly list: Method<"networks.rules.list">;
+        };
+    };
     readonly notifications: {
         readonly preferences: {
             /**
@@ -1133,7 +1189,7 @@ export interface FartherShoreApi {
         /**
          * Create a secret key (returns it once)
          *
-         * Mint an additional secret key (fsrt_), e.g. a dedicated key for one environment (scope env:<environment>) that can act for no other. The business's default key already covers every environment. Returns the plaintext ONCE. Operations default to gateway_verification, metering, health and webhook_secrets.
+         * Mint an additional secret key (fsrt_), e.g. a dedicated key for one environment (scope env:<environment>) that can act for no other. The business's default key already covers every environment. Returns the plaintext ONCE. Operations default to gateway_verification, metering and health.
          *
          * Operation `secret_key.mint` · write · requires `secret_key:mint` · returns a one-time secret · reconcile an unknown outcome with `secret_key.read`.
          */
@@ -1235,9 +1291,9 @@ export interface FartherShoreApi {
         /**
          * Create an API-managed webhook endpoint
          *
-         * Create an outbound webhook endpoint for a business. Returns the signing secret once.
+         * Create an outbound webhook endpoint for a business. Deliveries are signed by the platform; the receiver verifies them with its secret key.
          *
-         * Operation `webhook.create` · write · requires `webhook:create` · returns a one-time secret · reconcile an unknown outcome with `webhook.read`.
+         * Operation `webhook.create` · write · requires `webhook:create` · reconcile an unknown outcome with `webhook.read`.
          */
         readonly create: Method<"webhooks.create">;
         /**
@@ -1295,7 +1351,7 @@ export interface FartherShoreApi {
         /**
          * List API-managed webhook endpoints
          *
-         * List API-managed outbound webhook endpoints for a business. Read-only; signing secrets are never returned.
+         * List API-managed outbound webhook endpoints for a business. Read-only.
          *
          * Operation `webhook.read` · read · requires `webhook:read` · offset pagination.
          */
@@ -1308,14 +1364,6 @@ export interface FartherShoreApi {
          * Operation `webhook.redeliver` · write · requires `webhook:update` · reconcile an unknown outcome with `webhook.delivery.read`.
          */
         readonly redeliver: Method<"webhooks.redeliver">;
-        /**
-         * Issue a new signing secret (returned once); readable old secrets verify for 24h
-         *
-         * Issue a replacement signing secret for a webhook endpoint. Returns the new secret once. When the old secret is readable, deliveries carry both signatures for 24 hours. Repairing an unreadable old secret drops it immediately and returns previousSecretExpiresAt: null; install the new secret before deliveries can verify.
-         *
-         * Operation `webhook.rotate_secret` · write · requires `webhook:update` · destructive · returns a one-time secret · reconcile an unknown outcome with `webhook.read`.
-         */
-        readonly rotateSecret: Method<"webhooks.rotateSecret">;
         /**
          * Send a signed test event to a webhook endpoint
          *
@@ -1333,7 +1381,7 @@ export interface FartherShoreApi {
         /**
          * Update a webhook endpoint's URL, events, environment or enabled state
          *
-         * Update an API-managed webhook endpoint's URL, event list, environment scope and/or enabled state. Use fs_webhook_rotate_secret for a new signing secret.
+         * Update an API-managed webhook endpoint's URL, event list, environment scope and/or enabled state.
          *
          * Operation `webhook.update` · write · requires `webhook:update` · reconcile an unknown outcome with `webhook.read`.
          */

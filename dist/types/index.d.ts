@@ -21,6 +21,8 @@ export { accessTokenCredentials, bearerCredentials, consumerCredentials, signInC
 export type { AccessGrant, AccessTokenRequest, CredentialContext, CredentialSource, SignInTokenProvider, } from "./credentials.js";
 export { FartherShoreError, FartherShoreTransportError } from "./errors.js";
 export type { FartherShoreErrorJSON, FartherShoreErrorOptions, RetryDisposition, TransportErrorCode, } from "./errors.js";
+export { createRuntimeTunnelClient } from "./runtime-tunnels.js";
+export type { RuntimeBootstrapResponse, RuntimeEphemeralRelayGrantResponse, RuntimePrepareRuleInput, RuntimePrepareRuleResponse, RuntimeRemoveRuleInput, RuntimeTargetRef, RuntimeTunnelClient, RuntimeTunnelClientOptions, } from "./runtime-tunnels.js";
 export { diagnosticsOf, errorEnvelopeOf } from "./envelope.js";
 export type { ErrorEnvelope } from "./envelope.js";
 export { SDK_VERSION } from "./version.js";
