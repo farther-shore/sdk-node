@@ -5,8 +5,6 @@ export type { DerivedApi, DryRunPreview, Method, MethodInput, MethodOutput, Meth
 export type { CallOptions, ListQuery, RequestBody, } from "./operations/define.js";
 export type { MethodPath } from "./operations/index.js";
 export * from "./types.js";
-export { ANALYTICS_QUERY_DEFAULTS } from "./operations/analytics.js";
-export type { AnalyticsDomain, AnalyticsEnvironmentId, AnalyticsEventType, AnalyticsFiltersInput, AnalyticsLatencyQuery, AnalyticsLogQuery, AnalyticsRangeInput, AnalyticsTimeseriesQuery, AnalyticsTopQuery, AnalyticsVerb, AnalyticsVerbQueries, } from "./operations/analytics.js";
 export { collect, paginate, INVALID_PAGE_PARAMETER, NOT_PAGINATED, PAGINATION_NOT_ADVANCING, } from "./helpers/paginate.js";
 export type { PageItem, PaginatedMethod, PaginateOptions, } from "./helpers/paginate.js";
 export { findBusinessByRef, findBusinessPaged, listAllBusinesses, listAllEnvironments, resolveBusiness, resolveEnvironment, } from "./helpers/refs.js";
@@ -19,7 +17,7 @@ export { createTransport, CLIENT_HEADER, REDIRECT_NOT_FOLLOWED, REQUEST_TIMEOUT_
 export type { CreateTransportOptions, OrganizationSummary, OrganizationsResponse, RawRequestOptions, RawResponse, RetryMode, RetryOptions, Transport, TransportRequestOptions, } from "./transport.js";
 export { accessTokenCredentials, bearerCredentials, consumerCredentials, signInCredentials, } from "./credentials.js";
 export type { AccessGrant, AccessTokenRequest, CredentialContext, CredentialSource, SignInTokenProvider, } from "./credentials.js";
-export { FartherShoreError, FartherShoreTransportError } from "./errors.js";
+export { AnalyticsQueryError, FartherShoreError, FartherShoreTransportError, } from "./errors.js";
 export type { FartherShoreErrorJSON, FartherShoreErrorOptions, RetryDisposition, TransportErrorCode, } from "./errors.js";
 export { createRuntimeTunnelClient } from "./runtime-tunnels.js";
 export type { RuntimeBootstrapResponse, RuntimeEphemeralRelayGrantResponse, RuntimePrepareRuleInput, RuntimePrepareRuleResponse, RuntimeRemoveRuleInput, RuntimeTargetRef, RuntimeTunnelClient, RuntimeTunnelClientOptions, } from "./runtime-tunnels.js";
@@ -34,3 +32,6 @@ export { cliMinimumProbe, npmLatestVersion, OUTDATED_LOOKUP_TIMEOUT_MS, } from "
 export { TRACKED_PACKAGES } from "./outdated/highlights.js";
 export type { TrackedPackage, TrackedPackageId, VersionHighlight, } from "./outdated/highlights.js";
 export { compareVersions } from "./outdated/semver.js";
+export type { AnalyticsCatalogInput, AnalyticsCatalogIndex, AnalyticsCatalogEntry, CatalogKind, } from "./operations/analytics-catalog.js";
+export type { AnalyticsRetentionWindow, AnalyticsRetentionList, } from "./operations/analytics.js";
+export type { AnalyticsRequestsInput, AnalyticsRequestsResult, AnalyticsFunnelInput, AnalyticsCohortInput, AnalyticsQueryV2Input, AnalyticsQueryV2Result, } from "./operations/analytics-query.js";

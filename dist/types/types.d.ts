@@ -40,16 +40,6 @@ export type ChangeSetList = Schemas["ChangeSetList"];
  * `changeSets.propose(…, { dryRun: true })` preview. Nothing is written.
  */
 export type ChangeSetProposePreview = Schemas["ChangeSetProposePreview"];
-/** `analytics.timeseries`: one bucket per interval. */
-export type AnalyticsTimeseriesResult = Schemas["AnalyticsTimeseriesResponse"];
-/** `analytics.top`: ranked keys with their counts. */
-export type AnalyticsTopKResult = Schemas["AnalyticsTopKResponse"];
-/** `analytics.latency`: one row per requested percentile. */
-export type AnalyticsPercentilesResult = Schemas["AnalyticsPercentilesResponse"];
-/** `analytics.log`: archived events newest first, with their request detail. */
-export type AnalyticsEventFeedResult = Schemas["AnalyticsEventFeedResponse"];
-/** `analytics.query`: any verb's answer; the verb sent decides which. */
-export type AnalyticsQueryResult = Schemas["AnalyticsQueryResponse"];
 /** `GET /agent/v1/businesses/:id/usage`: the trailing-30-day summary. */
 export type UsageSummary = Schemas["UsageSummary"];
 /** `GET /agent/v1/businesses/:id/usage-limits`: subscriber limits, paged. */

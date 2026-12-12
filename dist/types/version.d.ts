@@ -3,6 +3,6 @@
  * `package.json` by `version.test.ts` and checked in the built bundle by
  * `scripts/check-pack.mjs`.
  */
-export declare const SDK_VERSION = "0.16.0";
+export declare const SDK_VERSION = "0.17.0";
 /** The `x-fs-client` product token for this package. */
-export declare const SDK_PRODUCT = "@farthershore/sdk/0.16.0";
+export declare const SDK_PRODUCT = "@farthershore/sdk/0.17.0";

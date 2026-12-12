@@ -2,10 +2,15 @@
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-11
+
+- Breaking: The timeseries, latency, top and log operations were removed. Use structured analytics queries and activity lookups instead.
+- Use `analytics.requests()` to retrieve individual request rows.
+
 ## [0.16.0] - 2026-12-09
 
 - Breaking: `webhooks.rotateSecret()` and `WebhookEndpointRotateSecretResult` are removed, and `webhooks.create()` no longer returns a `secret`. Receivers verify deliveries with a secret key that covers the endpoint's environment. Requires the matching platform release.
-- `checkOutdated` describes CLI 0.58.0.
+- `checkOutdated` describes CLI 0.59.0.
 
 ## [0.15.0] - 2026-12-07
 

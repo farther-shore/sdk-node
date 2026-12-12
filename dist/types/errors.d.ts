@@ -97,3 +97,54 @@ export declare class FartherShoreTransportError extends FartherShoreError {
         outcomeUnknown?: boolean;
     });
 }
+declare const ANALYTICS_CODES: {
+    readonly allowed_only: true;
+    readonly customers_partially_identified: true;
+    readonly unknown_metric: true;
+    readonly unknown_dimension: true;
+    readonly unknown_meter: true;
+    readonly unknown_environment: true;
+    readonly unknown_release: true;
+    readonly range_too_large: true;
+    readonly too_many_groups: true;
+    readonly query_limit_exceeded: true;
+    readonly budget_exceeded: true;
+    readonly forbidden_field: true;
+    readonly forbidden_permission: true;
+    readonly not_yet_complete: true;
+    readonly unsupported_query: true;
+    readonly analytics_unavailable: true;
+    readonly unknown_step: true;
+    readonly mixed_step_sources: true;
+};
+type AnalyticsErrorCode = keyof typeof ANALYTICS_CODES;
+type AnalyticsErrorDetails = {
+    did_you_mean: string[];
+    valid_values: string[];
+    hint: string;
+    steps?: {
+        activity: string[];
+        requests_and_events: string[];
+    };
+};
+/** A strict vocabulary check; arbitrary server codes retain the base error. */
+export declare function isAnalyticsErrorCode(code: unknown): code is AnalyticsErrorCode;
+/** Validate the teaching fields without importing the runtime schema library. */
+export declare function isAnalyticsErrorDetails(details: unknown): details is AnalyticsErrorDetails;
+/** A query refusal with the server's suggested next steps. */
+export declare class AnalyticsQueryError extends FartherShoreError {
+    readonly code: AnalyticsErrorCode;
+    readonly didYouMean: string[];
+    readonly validValues: string[];
+    readonly hint: string;
+    constructor(message: string, status: number, extra: FartherShoreErrorOptions & {
+        code: AnalyticsErrorCode;
+        details: AnalyticsErrorDetails;
+    });
+    toJSON(): FartherShoreErrorJSON & {
+        didYouMean: string[];
+        validValues: string[];
+        hint: string;
+    };
+}
+export {};

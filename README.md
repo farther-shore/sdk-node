@@ -66,7 +66,7 @@ The namespace path comes from the operation key (`secret_key.revoke` →
 | Namespace            | Covers                                                                                  |
 | -------------------- | --------------------------------------------------------------------------------------- |
 | `fs.agents`          | Operating agents: list, status, runs, enable, disable                                   |
-| `fs.analytics`       | Event analytics: `timeseries`, `latency`, `top`, `log`, `query`                         |
+| `fs.analytics`       | Analytics: `query`, `catalog`, `funnel`, `cohorts`, `retention`                         |
 | `fs.auditLogs`       | Organization and business audit logs, CSV export                                        |
 | `fs.auth`            | `context.read` (who am I), `context.issue`, `listOrganizations`, `selectedOrganization` |
 | `fs.automationRules` | Automation rules                                                                        |
@@ -279,3 +279,30 @@ cannot serialize (a `BigInt`, a cycle) throws its `TypeError` before anything
 is sent.
 
 Human-only actions have no client methods: business or organization deletion, ownership transfer, and Stripe disconnection. The API also refuses delegated credentials for owner removal or demotion. Use the dashboard after fresh sign-in and typed-name confirmation.
+
+### Customer path analytics
+
+```ts
+const funnel = await fs.analytics.funnel({
+  businessId: "biz_123",
+  query: {
+    steps: ["request:first", "request:10"],
+    window: "7d",
+    range: "last 90d",
+  },
+});
+const cohorts = await fs.analytics.cohorts({
+  businessId: "biz_123",
+  query: {
+    start: "request:first",
+    return: "request:any",
+    grain: "week",
+    periods: 8,
+    range: "last 90d",
+  },
+});
+```
+
+Both return the typed analytics envelope, including suppression masks, notes, and freshness metadata. Teaching refusals throw `AnalyticsQueryError` with suggestions and the catalog hint. Activity steps cannot yet be combined with request or event steps. `analytics.retention` controls the data retention window; `analytics.cohorts` measures cohort retention.
+
+Analytics structured queries (`fs.analytics.query`) and catalog reads (`fs.analytics.catalog` and `catalogEntry`) read production only and take no environment selector. Query comparisons accept periods and `release:<release>` targets.

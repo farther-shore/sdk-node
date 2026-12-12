@@ -7,7 +7,30 @@ type RoleRef = SubscriberRef & {
 };
 export declare const consumerOperations: {
     "consumers.data.export": import("./define.js").OperationEntry<SubscriberRef, {
-        formatVersion: 1;
+        formatVersion: 2;
+        activity: {
+            id: string;
+            type: string;
+            category: string;
+            occurred_at: string;
+            object_type: string;
+            object_id: {
+                untrusted: string;
+            };
+            customer_id: string | null;
+            actor: unknown;
+            summary: string;
+            causation_id: string | null;
+            object_name?: {
+                untrusted: string;
+            } | undefined;
+            payload?: Record<string, unknown> | undefined;
+            diff?: Record<string, {
+                before: unknown;
+                after: unknown;
+                changed?: true | undefined;
+            }> | undefined;
+        }[];
         generatedAt: string;
         businessId: string;
         truncated: boolean;
@@ -45,7 +68,30 @@ export declare const consumerOperations: {
             createdAt: string;
         } | null;
     }, {
-        formatVersion: 1;
+        formatVersion: 2;
+        activity: {
+            id: string;
+            type: string;
+            category: string;
+            occurred_at: string;
+            object_type: string;
+            object_id: {
+                untrusted: string;
+            };
+            customer_id: string | null;
+            actor: unknown;
+            summary: string;
+            causation_id: string | null;
+            object_name?: {
+                untrusted: string;
+            } | undefined;
+            payload?: Record<string, unknown> | undefined;
+            diff?: Record<string, {
+                before: unknown;
+                after: unknown;
+                changed?: true | undefined;
+            }> | undefined;
+        }[];
         generatedAt: string;
         businessId: string;
         truncated: boolean;
@@ -93,6 +139,7 @@ export declare const consumerOperations: {
         subjectPersonId: string | null;
         requestedBy: "builder" | "self";
         status: "pending" | "failed" | "running" | "refused" | "completed";
+        analyticsDeletion: "pending" | "not_applicable" | "verified";
         stepsCompleted: string[];
         code: string | null;
         createdAt: string;
@@ -108,6 +155,7 @@ export declare const consumerOperations: {
         subjectPersonId: string | null;
         requestedBy: "builder" | "self";
         status: "pending" | "failed" | "running" | "refused" | "completed";
+        analyticsDeletion: "pending" | "not_applicable" | "verified";
         stepsCompleted: string[];
         code: string | null;
         createdAt: string;

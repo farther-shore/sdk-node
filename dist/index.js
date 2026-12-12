@@ -1,3 +1,128 @@
+// ../contracts/dist/platform-permission-names.js
+var PLATFORM_PERMISSION_NAMES = [
+  "agent:configure",
+  "auth_provider_connection:create",
+  "auth_provider_connection:delete",
+  "auth_provider_connection:read",
+  "auth_provider_connection:update",
+  "agent:read",
+  "analytics_retention:update",
+  "analytics:read",
+  "billing:read",
+  "apply_timeline:read",
+  "audit_log:export",
+  "audit_log:read",
+  "auth_context:read",
+  "auth_context:issue",
+  "automation_rule:create",
+  "automation_rule:delete",
+  "automation_rule:read",
+  "automation_rule:update",
+  "backend:bind",
+  "backend:create",
+  "backend:delete",
+  "backend:read",
+  "backend_spec:write",
+  "brand:update",
+  "bulletin:ack",
+  "bulletin:read",
+  "bulletin:resolve",
+  "account_erasure:request",
+  "account_erasure:read",
+  "personal_data:export",
+  "platform_legal:read",
+  "platform_legal:accept",
+  "business:create",
+  "business:compile",
+  "business:delete",
+  "business:docs_update",
+  "business:rbac_update",
+  "business:cors_update",
+  "business:preview_env_update",
+  "business:publish",
+  "business:read",
+  "business_dependents:read",
+  "business_variable:create",
+  "business_variable:delete",
+  "business_variable:operation_read",
+  "business_variable:read",
+  "business_variable:revoke",
+  "business_variable:rotate",
+  "change_set:propose",
+  "change_set:read",
+  "consumer:block",
+  "consumer:migrate_latest",
+  "consumer:read",
+  "consumer:remove",
+  "consumer:roles_assign",
+  "denial:read",
+  "environment:create",
+  "environment:delete",
+  "environment:read",
+  "frontend:read",
+  "frontend:rollback",
+  "git_connection:create",
+  "git_connection:delete",
+  "git_connection:read",
+  "git_connection:update",
+  "knowledge:read",
+  "maker_token:create_org",
+  "maker_token:read",
+  "maker_token:revoke_org",
+  "notification:preferences_read",
+  "notification:preferences_update",
+  "organization:create",
+  "organization:delete",
+  "organization:ownership_transfer",
+  "organization:read",
+  "organization:manage_networks",
+  "organization:manage_billing",
+  "organization_role:read",
+  "organization_role:create",
+  "organization_role:update",
+  "organization_role:delete",
+  "organization_bulletin:read",
+  "organization_invitation:accept",
+  "organization_invitation:create",
+  "organization_invitation:list",
+  "organization_invitation:revoke",
+  "organization_member:list",
+  "organization_member:remove",
+  "organization_member:update",
+  "persona:issue",
+  "persona:read",
+  "persona:revoke",
+  "persona:rotate",
+  "plan:read",
+  "product_subscription:create",
+  "promo_code:archive",
+  "promo_code:create",
+  "promo_code:reactivate",
+  "promo_code:read",
+  "promo_code:update",
+  "rbac:read",
+  "resource_count:report",
+  "secret_key:mint",
+  "secret_key:read",
+  "secret_key:revoke",
+  "secret_key:rotate",
+  "stripe_connection:close",
+  "stripe_connection:create",
+  "stripe_connection:read",
+  "tax_settings:read",
+  "tax_settings:update",
+  "usage:read",
+  "webhook:create",
+  "webhook:delete",
+  "webhook:delivery_payload_read",
+  "webhook:delivery_read",
+  "webhook:read",
+  "webhook:test",
+  "webhook:update",
+  "workflow:replay",
+  "workflow:rollback"
+];
+
 // ../contracts/dist/platform-authorization.js
 var PLATFORM_DEFAULT_ROLES = [
   "owner",
@@ -68,10 +193,22 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: BUILDER_ROLES,
     delegation: "maker_token"
   }),
+  "analytics_retention:update": permission("analytics_retention:update", {
+    effect: "write",
+    allowedTargetKinds: BUSINESS,
+    defaultRoles: OWNER_ADMIN,
+    delegation: "maker_token"
+  }),
   "analytics:read": permission("analytics:read", {
     effect: "read",
     allowedTargetKinds: BUSINESS,
     defaultRoles: BUILDER_ROLES,
+    delegation: "maker_token"
+  }),
+  "billing:read": permission("billing:read", {
+    effect: "read",
+    allowedTargetKinds: BUSINESS,
+    defaultRoles: OWNER_ADMIN,
     delegation: "maker_token"
   }),
   "apply_timeline:read": permission("apply_timeline:read", {
@@ -801,6 +938,11 @@ var PLATFORM_PERMISSION_CATALOG = {
     delegation: "maker_token"
   })
 };
+{
+  const keys = Object.keys(PLATFORM_PERMISSION_CATALOG);
+  if (keys.length !== PLATFORM_PERMISSION_NAMES.length || keys.some((key, index) => key !== PLATFORM_PERMISSION_NAMES[index]))
+    throw new Error("PLATFORM_PERMISSION_NAMES must list the permission catalog's keys in order");
+}
 var PLATFORM_PERMISSION_KEYS = Object.keys(PLATFORM_PERMISSION_CATALOG).sort();
 var MAKER_DELEGABLE_PLATFORM_PERMISSION_KEYS = PLATFORM_PERMISSION_KEYS.filter((permission2) => delegationAllowsMakerToken(PLATFORM_PERMISSION_CATALOG[permission2].delegation));
 function validatePlatformPermissionCatalog() {
@@ -1319,10 +1461,61 @@ var PLATFORM_OPERATION_DEFINITIONS = [
   },
   { key: "persona.rotate", class: "operate", domain: "personas" },
   { key: "persona.delete", class: "operate", domain: "personas" },
-  { key: "analytics.timeseries", class: "operate", domain: "analytics" },
-  { key: "analytics.latency", class: "operate", domain: "analytics" },
-  { key: "analytics.top", class: "operate", domain: "analytics" },
-  { key: "analytics.log", class: "operate", domain: "analytics" },
+  {
+    key: "analytics.catalog",
+    class: "operate",
+    domain: "analytics",
+    sideEffect: "read"
+  },
+  {
+    key: "activity.list",
+    class: "operate",
+    domain: "analytics",
+    sideEffect: "read"
+  },
+  {
+    key: "activity.retrieve",
+    class: "operate",
+    domain: "analytics",
+    sideEffect: "read"
+  },
+  {
+    key: "activity.trace",
+    class: "operate",
+    domain: "analytics",
+    sideEffect: "read"
+  },
+  {
+    key: "analytics.query",
+    class: "operate",
+    domain: "analytics",
+    sideEffect: "read"
+  },
+  {
+    key: "analytics.requests",
+    class: "operate",
+    domain: "analytics",
+    sideEffect: "read"
+  },
+  {
+    key: "analytics.funnel",
+    class: "operate",
+    domain: "analytics",
+    sideEffect: "read"
+  },
+  {
+    key: "analytics.cohorts",
+    class: "operate",
+    domain: "analytics",
+    sideEffect: "read"
+  },
+  {
+    key: "analytics.retention.read",
+    class: "operate",
+    domain: "analytics",
+    sideEffect: "read"
+  },
+  { key: "analytics.retention.update", class: "operate", domain: "analytics" },
   { key: "organization.list", class: "operate", domain: "organizations" },
   { key: "organization.create", class: "operate", domain: "organizations" },
   {
@@ -1792,13 +1985,25 @@ var AGENT_OPERATION_AUTHORIZATIONS = {
   "agents.list": { permission: "agent:read", targetKind: "business" },
   "agents.runs.show": { permission: "agent:read", targetKind: "business" },
   "agents.status": { permission: "agent:read", targetKind: "business" },
-  "analytics.latency": { permission: "analytics:read", targetKind: "business" },
-  "analytics.log": { permission: "analytics:read", targetKind: "business" },
-  "analytics.timeseries": {
+  "activity.list": { permission: "analytics:read", targetKind: "business" },
+  "activity.retrieve": { permission: "analytics:read", targetKind: "business" },
+  "activity.trace": { permission: "analytics:read", targetKind: "business" },
+  "analytics.requests": {
     permission: "analytics:read",
     targetKind: "business"
   },
-  "analytics.top": { permission: "analytics:read", targetKind: "business" },
+  "analytics.query": { permission: "analytics:read", targetKind: "business" },
+  "analytics.funnel": { permission: "analytics:read", targetKind: "business" },
+  "analytics.cohorts": { permission: "analytics:read", targetKind: "business" },
+  "analytics.retention.read": {
+    permission: "analytics:read",
+    targetKind: "business"
+  },
+  "analytics.retention.update": {
+    permission: "analytics_retention:update",
+    targetKind: "business"
+  },
+  "analytics.catalog": { permission: "analytics:read", targetKind: "business" },
   "apply_timeline.list": {
     permission: "apply_timeline:read",
     targetKind: "business"
@@ -2359,7 +2564,7 @@ var EXCLUDED_AGENT_REASONS = /* @__PURE__ */ new Set([
 function operationSideEffectFor(operation2) {
   if (operation2.sideEffect !== void 0)
     return operation2.sideEffect;
-  return /[._](read|list|status|show|top|log|latency|timeseries|export)$/.test(operation2.key) ? "read" : "write";
+  return /[._](read|list|status|show|export)$/.test(operation2.key) ? "read" : "write";
 }
 var OPERATION_TARGET_KINDS = /* @__PURE__ */ new Set([
   "business",
@@ -3246,30 +3451,74 @@ var SPECS = {
     preview: false,
     reconcile: { op: "persona.read" }
   },
-  "analytics.timeseries": {
-    summary: "Request (or denial) volume over time",
-    description: "Event volume bucketed over time for one business, from the event archive. Read-only. Scoped to production unless environmentId is given.",
+  "activity.list": {
+    summary: "List activity",
+    description: "Read business activity and its freshness.",
     destructive: false,
     oneTimeSecret: false,
     preview: false
   },
-  "analytics.latency": {
-    summary: "Request latency percentiles (p50 / p95 / p99)",
-    description: "Gateway request latency at p50/p95/p99 for one business. NOTE: this is the WHOLE request including the builder's own backend, so a high number is not necessarily platform overhead. Read-only.",
+  "activity.retrieve": {
+    summary: "Retrieve activity",
+    description: "Read business activity and its freshness.",
     destructive: false,
     oneTimeSecret: false,
     preview: false
   },
-  "analytics.top": {
-    summary: "Top callers / event types / environments by volume",
-    description: "Ranked breakdown of archive events by caller, event type, or environment. Read-only.",
+  "activity.trace": {
+    summary: "Trace activity",
+    description: "Read business activity and its freshness.",
     destructive: false,
     oneTimeSecret: false,
     preview: false
   },
-  "analytics.log": {
-    summary: "Recent requests \u2014 the live metering signal, newest first",
-    description: "The most recent archived events for one business, newest first. Each request row's `request` carries the path, status code, subscriber, deny code and final response timing (gateway and backend milliseconds). Read-only.",
+  "analytics.query": {
+    summary: "Query analytics",
+    description: "Query metrics with comparison and change detection. Analytics data is not region-pinned.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "analytics.requests": {
+    summary: "Read request rows",
+    description: "Read individual production requests with selected columns, filters and a cursor. Analytics data is not region-pinned.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "analytics.funnel": {
+    summary: "Run an analytics funnel",
+    description: "Count customers through ordered steps (activity or requests) within a window. Analytics data is not region-pinned.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "analytics.cohorts": {
+    summary: "Run an analytics cohort retention analysis",
+    description: "Group customers by the period of a start step and report the share returning with a return step in each later period. Analytics data is not region-pinned.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "analytics.retention.read": {
+    summary: "List analytics retention windows",
+    description: "Read the default, chosen and effective retention windows for one business.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "analytics.retention.update": {
+    summary: "Change analytics retention",
+    description: "Choose a shorter finite analytics retention window or restore its default. Read the current setting after an uncertain result before repeating.",
+    // Shortening retention deletes data at the next purge: confirm with --yes.
+    destructive: true,
+    oneTimeSecret: false,
+    preview: false,
+    reconcile: { op: "analytics.retention.read" }
+  },
+  "analytics.catalog": {
+    summary: "Discover analytics metrics, dimensions, tables, activity and events",
+    description: "Read the analytics catalog and release-aware dimension values for one business.",
     destructive: false,
     oneTimeSecret: false,
     preview: false
@@ -3777,6 +4026,7 @@ var ROOT_NAMESPACES = {
   personal_data: ["personalData"],
   platform_legal: ["platform", "legal"],
   analytics: ["analytics"],
+  activity: ["activity"],
   apply_timeline: ["changeSets", "timeline"],
   auth: ["auth"],
   auth_strategy: ["gateway", "authStrategy"],
@@ -3869,6 +4119,24 @@ var STREAMING_EXEMPT_CONTENT_TYPES = [
 ];
 var STREAMING_EXEMPT_CONTENT_TYPE_SET = new Set(STREAMING_EXEMPT_CONTENT_TYPES);
 var MAX_CONTEXT_HEADER_LENGTH = 16 * 1024;
+var ED25519_SEED_PKCS8_PREFIX = new Uint8Array([
+  48,
+  46,
+  2,
+  1,
+  0,
+  48,
+  5,
+  6,
+  3,
+  43,
+  101,
+  112,
+  4,
+  34,
+  4,
+  32
+]);
 
 // ../contracts/dist/error-codes.js
 var ERROR_CODES = {
@@ -4331,6 +4599,57 @@ var FartherShoreTransportError = class extends FartherShoreError {
     this.name = "FartherShoreTransportError";
   }
 };
+var ANALYTICS_CODES = {
+  allowed_only: true,
+  customers_partially_identified: true,
+  unknown_metric: true,
+  unknown_dimension: true,
+  unknown_meter: true,
+  unknown_environment: true,
+  unknown_release: true,
+  range_too_large: true,
+  too_many_groups: true,
+  query_limit_exceeded: true,
+  budget_exceeded: true,
+  forbidden_field: true,
+  forbidden_permission: true,
+  not_yet_complete: true,
+  unsupported_query: true,
+  analytics_unavailable: true,
+  unknown_step: true,
+  mixed_step_sources: true
+};
+function isAnalyticsErrorCode(code) {
+  return typeof code === "string" && Object.hasOwn(ANALYTICS_CODES, code);
+}
+function isAnalyticsErrorDetails(details) {
+  if (typeof details !== "object" || details === null || Array.isArray(details))
+    return false;
+  const fields = details;
+  return Array.isArray(fields.did_you_mean) && fields.did_you_mean.every((value) => typeof value === "string") && Array.isArray(fields.valid_values) && fields.valid_values.every((value) => typeof value === "string") && typeof fields.hint === "string" && /^(?:$|farthershore analytics (catalog|query|explain|overview|funnel|cohorts)(?:\s.*)?)$/.test(
+    fields.hint
+  );
+}
+var AnalyticsQueryError = class extends FartherShoreError {
+  didYouMean;
+  validValues;
+  hint;
+  constructor(message, status, extra) {
+    super(message, status, extra);
+    this.name = "AnalyticsQueryError";
+    this.didYouMean = extra.details.did_you_mean;
+    this.validValues = extra.details.valid_values;
+    this.hint = extra.details.hint;
+  }
+  toJSON() {
+    return {
+      ...super.toJSON(),
+      didYouMean: this.didYouMean,
+      validValues: this.validValues,
+      hint: this.hint
+    };
+  }
+};
 
 // src/operations/define.ts
 function operation(entry) {
@@ -4348,7 +4667,7 @@ function seg(value) {
     );
   return encodeURIComponent(value);
 }
-function withQuery(path, params) {
+function withQuery(path2, params) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (typeof value === "string") {
@@ -4360,7 +4679,7 @@ function withQuery(path, params) {
     }
   }
   const queryString2 = query.toString();
-  return queryString2 ? `${path}?${queryString2}` : path;
+  return queryString2 ? `${path2}?${queryString2}` : path2;
 }
 function num(value) {
   return value === void 0 ? void 0 : String(value);
@@ -4375,9 +4694,104 @@ function listQueryParams(query) {
 function readOnly(ctx) {
   return { ...ctx.options, readOnly: true };
 }
-function send(ctx, method, path, body, options = ctx.options) {
-  return ctx.transport.request(method, path, body, options);
+function send(ctx, method, path2, body, options = ctx.options) {
+  return ctx.transport.request(method, path2, body, options);
 }
+
+// src/operations/activity.ts
+var activityOperations = {
+  "activity.list": operation({
+    op: "activity.list",
+    run: (ctx, { businessId, query = {} }) => send(
+      ctx,
+      "GET",
+      withQuery(
+        `/businesses/${seg(businessId)}/activity`,
+        Object.fromEntries(
+          Object.entries(query).filter(([, value]) => value !== void 0).map(([key, value]) => [
+            key,
+            typeof value === "object" ? JSON.stringify(value) : String(value)
+          ])
+        )
+      ),
+      void 0,
+      readOnly(ctx)
+    )
+  }),
+  "activity.retrieve": operation({
+    op: "activity.retrieve",
+    run: (ctx, input) => send(
+      ctx,
+      "GET",
+      withQuery(
+        `/businesses/${seg(input.businessId)}/activity/${seg(input.activityId)}`,
+        {
+          diff: input.diff === void 0 ? void 0 : String(input.diff),
+          environment: input.environment
+        }
+      ),
+      void 0,
+      readOnly(ctx)
+    )
+  }),
+  "activity.trace": operation({
+    op: "activity.trace",
+    run: (ctx, input) => send(
+      ctx,
+      "GET",
+      withQuery(
+        `/businesses/${seg(input.businessId)}/activity/${seg(input.activityId)}/trace`,
+        { environment: input.environment }
+      ),
+      void 0,
+      readOnly(ctx)
+    )
+  })
+};
+
+// src/operations/analytics-query.ts
+var analyticsQueryOperations = {
+  "analytics.requests": operation({
+    op: "analytics.requests",
+    run: (ctx, { businessId, query }) => send(
+      ctx,
+      "POST",
+      `/businesses/${seg(businessId)}/analytics/queries`,
+      query,
+      readOnly(ctx)
+    )
+  }),
+  "analytics.funnel": operation({
+    op: "analytics.funnel",
+    run: (ctx, { businessId, query }) => send(
+      ctx,
+      "POST",
+      `/businesses/${seg(businessId)}/analytics/funnels`,
+      query,
+      readOnly(ctx)
+    )
+  }),
+  "analytics.cohorts": operation({
+    op: "analytics.cohorts",
+    run: (ctx, { businessId, query }) => send(
+      ctx,
+      "POST",
+      `/businesses/${seg(businessId)}/analytics/cohorts`,
+      query,
+      readOnly(ctx)
+    )
+  }),
+  "analytics.query": operation({
+    op: "analytics.query",
+    run: (ctx, { businessId, query }) => send(
+      ctx,
+      "POST",
+      `/businesses/${seg(businessId)}/analytics/queries`,
+      query,
+      readOnly(ctx)
+    )
+  })
+};
 
 // src/operations/agents.ts
 var agents = (businessId) => `/businesses/${seg(businessId)}/agents`;
@@ -4431,107 +4845,50 @@ var agentOperations = {
   "bulletin.resolve": setStatus("bulletin.resolve", "resolved")
 };
 
-// src/operations/analytics.ts
-var ANALYTICS_QUERY_DEFAULTS = {
-  range: "24h",
-  environment: "production",
-  timeseries: { domain: "usage", metric: "events", interval: "hour" },
-  topK: { domain: "usage", by: "actor_id", k: 10 },
-  percentiles: {
-    domain: "usage",
-    metric: "latency_ms",
-    percentiles: [0.5, 0.95, 0.99]
-  },
-  eventFeed: { domain: "usage" }
-};
-var ALL_ENVIRONMENTS = "all";
-var RANGE_UNIT_MS = { m: 6e4, h: 36e5, d: 864e5 };
-function invalid(message) {
-  return new FartherShoreError(message, 400, { code: "INVALID_INPUT" });
-}
-function isRecord(value) {
-  if (typeof value !== "object" || value === null) return false;
-  const proto = Object.getPrototypeOf(value);
-  return proto === Object.prototype || proto === null;
-}
-function written(value) {
-  return Object.fromEntries(
-    Object.entries(value).filter(([, field]) => field !== void 0)
+// src/operations/analytics-catalog.ts
+function path(input, suffix = "") {
+  return withQuery(
+    `/businesses/${seg(input.businessId)}/analytics/catalog${suffix}`,
+    {
+      search: input.search,
+      include_retired: input.includeRetired === void 0 ? void 0 : String(input.includeRetired),
+      as_of_release: input.asOfRelease,
+      as_of: input.asOf
+    }
   );
 }
-function resolveRange(range, now) {
-  if (range === void 0) range = { last: ANALYTICS_QUERY_DEFAULTS.range };
-  if (!isRecord(range)) return range;
-  const { last, ...absolute } = written(range);
-  if (last === void 0) {
-    return absolute.to === void 0 && absolute.from !== void 0 ? { ...absolute, to: now.toISOString() } : absolute;
-  }
-  if (Object.keys(absolute).length > 0)
-    throw invalid(
-      "An analytics range is either { last } or { from, to }, not both."
-    );
-  const match = typeof last === "string" ? /^([1-9]\d{0,8})([mhd])$/.exec(last) : null;
-  if (!match)
-    throw invalid(
-      `An analytics range's "last" is a whole number of minutes, hours or days, such as "90m", "24h" or "7d".`
-    );
-  const span = Number(match[1]) * RANGE_UNIT_MS[match[2]];
-  const from = new Date(now.getTime() - span);
-  if (!(from.getTime() >= 0))
-    throw invalid(`An analytics range's "last" is too long.`);
-  return { from: from.toISOString(), to: now.toISOString() };
-}
-function resolveFilters(filters2) {
-  if (filters2 === void 0)
-    return { environmentId: ANALYTICS_QUERY_DEFAULTS.environment };
-  if (!isRecord(filters2)) return filters2;
-  const { environmentId, ...rest } = written(filters2);
-  if (environmentId === ALL_ENVIRONMENTS) return rest;
-  return {
-    ...rest,
-    environmentId: environmentId === void 0 ? ANALYTICS_QUERY_DEFAULTS.environment : environmentId
-  };
-}
-function resolveAnalyticsQuery(verb2, query, now = /* @__PURE__ */ new Date()) {
-  if (query !== void 0 && !isRecord(query))
-    throw invalid("An analytics query must be an object.");
-  const defaults = Object.hasOwn(ANALYTICS_QUERY_DEFAULTS, verb2) ? ANALYTICS_QUERY_DEFAULTS[verb2] : {};
-  const fields = written(query ?? {});
-  return {
-    ...defaults,
-    ...fields,
-    range: resolveRange(fields.range, now),
-    filters: resolveFilters(fields.filters)
-  };
-}
-var runQuery = (ctx, businessId, verb2, query) => {
-  const path = `/businesses/${seg(businessId)}/analytics/query`;
-  const body = { verb: verb2, query: resolveAnalyticsQuery(verb2, query) };
-  return send(ctx, "POST", path, body, readOnly(ctx));
+var analyticsCatalogOperations = {
+  "analytics.catalog": operation({
+    op: "analytics.catalog",
+    run: (ctx, input) => send(ctx, "GET", path(input), void 0, readOnly(ctx))
+  }),
+  "analytics.catalogEntry": operation({
+    op: "analytics.catalog",
+    summary: "Describe one analytics catalog entry",
+    run: (ctx, input) => send(
+      ctx,
+      "GET",
+      path(input, `/${seg(input.kind)}/${seg(input.name)}`),
+      void 0,
+      readOnly(ctx)
+    )
+  })
 };
-var verb = (op, name) => operation({
-  op,
-  run: (ctx, { businessId, query }) => runQuery(ctx, businessId, name, query)
-});
+
+// src/operations/analytics.ts
+var retentionPath = (businessId, table) => `/businesses/${seg(businessId)}/analytics/retention${table === void 0 ? "" : `/${seg(table)}`}`;
 var analyticsOperations = {
-  "analytics.timeseries": verb(
-    "analytics.timeseries",
-    "timeseries"
-  ),
-  "analytics.latency": verb(
-    "analytics.latency",
-    "percentiles"
-  ),
-  "analytics.top": verb("analytics.top", "topK"),
-  "analytics.log": verb(
-    "analytics.log",
-    "eventFeed"
-  ),
-  "analytics.query": operation({
-    op: null,
-    summary: "Run any analytics DSL verb against a business's event archive",
-    sideEffect: "read",
-    run: (ctx, { businessId, verb: name, query }) => runQuery(ctx, businessId, name, query)
+  "analytics.retention.read": operation({
+    op: "analytics.retention.read",
+    run: (ctx, { businessId }) => send(ctx, "GET", retentionPath(businessId), void 0, readOnly(ctx))
+  }),
+  "analytics.retention.update": operation({
+    op: "analytics.retention.update",
+    run: (ctx, { businessId, table, retention }) => send(ctx, "PUT", retentionPath(businessId, table), { retention })
+  }),
+  "analytics.retention.reset": operation({
+    op: "analytics.retention.update",
+    run: (ctx, { businessId, table }) => send(ctx, "DELETE", retentionPath(businessId, table))
   })
 };
 
@@ -5498,10 +5855,10 @@ var platformOperations = {
 
 // src/operations/portal.ts
 var me = (businessId) => `/portal/businesses/${seg(businessId)}/me`;
-async function portal(ctx, method, path, body) {
+async function portal(ctx, method, path2, body) {
   const parsed = await ctx.transport.request(
     method,
-    path,
+    path2,
     body,
     ctx.options
   );
@@ -5511,7 +5868,7 @@ async function portal(ctx, method, path, body) {
   return parsed;
 }
 var PORTAL_PAGE_MAX = 100;
-var paged = (path, { limit, offset }) => withQuery(path, { limit: num(limit), offset: num(offset) });
+var paged = (path2, { limit, offset }) => withQuery(path2, { limit: num(limit), offset: num(offset) });
 var portalOperations = {
   "portal.serviceAccounts.list": operation({
     op: null,
@@ -5852,6 +6209,9 @@ var webhookOperations = {
 var OPERATION_TABLE = {
   ...agentOperations,
   ...analyticsOperations,
+  ...analyticsQueryOperations,
+  ...activityOperations,
+  ...analyticsCatalogOperations,
   ...auditNotificationOperations,
   ...authOperations,
   ...backendOperations,
@@ -5888,13 +6248,13 @@ var SIDE_EFFECTS = new Map(
 function primaryPathFor(op) {
   return namespacePathFor(op).join(".");
 }
-function metaFor(path, entry) {
+function metaFor(path2, entry) {
   const spec = entry.op === null ? void 0 : operationSpecFor(entry.op);
   const platform = entry.op === null ? void 0 : SIDE_EFFECTS.get(entry.op);
-  const primary = entry.op !== null && primaryPathFor(entry.op) === path;
-  const summary = entry.summary ?? spec?.summary ?? path;
+  const primary = entry.op !== null && primaryPathFor(entry.op) === path2;
+  const summary = entry.summary ?? spec?.summary ?? path2;
   return Object.freeze({
-    path,
+    path: path2,
     op: entry.op,
     summary,
     description: (primary ? spec?.description : void 0) ?? summary,
@@ -5910,7 +6270,7 @@ function metaFor(path, entry) {
 }
 var METADATA = new Map(
   Object.entries(OPERATION_TABLE).map(
-    ([path, entry]) => [path, metaFor(path, entry)]
+    ([path2, entry]) => [path2, metaFor(path2, entry)]
   )
 );
 function transportOptions(options) {
@@ -5965,23 +6325,23 @@ function createFartherShore(options) {
   const { transport } = options;
   const root = {};
   const byPath = /* @__PURE__ */ new Map();
-  for (const [path, entry] of Object.entries(
+  for (const [path2, entry] of Object.entries(
     OPERATION_TABLE
   )) {
-    const method = bindMethod(transport, entry, METADATA.get(path));
-    byPath.set(path, method);
-    const segments = path.split(".");
+    const method = bindMethod(transport, entry, METADATA.get(path2));
+    byPath.set(path2, method);
+    const segments = path2.split(".");
     let node = root;
     for (const segment of segments.slice(0, -1)) {
       const next = node[segment] ??= {};
       if (typeof next === "function") {
-        throw new Error(`Method path ${path} collides with method ${segment}`);
+        throw new Error(`Method path ${path2} collides with method ${segment}`);
       }
       node = next;
     }
     const leaf = segments.at(-1);
     if (node[leaf] !== void 0) {
-      throw new Error(`Method path ${path} collides with a namespace`);
+      throw new Error(`Method path ${path2} collides with a namespace`);
     }
     node[leaf] = method;
   }
@@ -6046,12 +6406,12 @@ function sleepFor(ms, signal) {
 var NOT_PAGINATED = "NOT_PAGINATED";
 var PAGINATION_NOT_ADVANCING = "PAGINATION_NOT_ADVANCING";
 var INVALID_PAGE_PARAMETER = "INVALID_PAGE_PARAMETER";
-function isRecord2(value) {
+function isRecord(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 function itemsOf(page) {
   if (Array.isArray(page)) return page;
-  if (!isRecord2(page)) return [];
+  if (!isRecord(page)) return [];
   for (const key of ["data", "items"]) {
     if (Array.isArray(page[key])) return page[key];
   }
@@ -6059,15 +6419,15 @@ function itemsOf(page) {
   return arrays.length === 1 ? arrays[0] : [];
 }
 function paginationOf(page) {
-  return isRecord2(page) && isRecord2(page.pagination) ? page.pagination : void 0;
+  return isRecord(page) && isRecord(page.pagination) ? page.pagination : void 0;
 }
 function nextCursorOf(page) {
-  if (!isRecord2(page)) return null;
+  if (!isRecord(page)) return null;
   const cursor = page.nextCursor ?? paginationOf(page)?.nextCursor;
   return typeof cursor === "string" && cursor.length > 0 ? cursor : null;
 }
-function notAdvancing(path) {
-  return new FartherShoreError(`Pagination of ${path} did not advance.`, 0, {
+function notAdvancing(path2) {
+  return new FartherShoreError(`Pagination of ${path2} did not advance.`, 0, {
     code: PAGINATION_NOT_ADVANCING,
     retryable: false
   });
@@ -6104,13 +6464,13 @@ function clampLimit(limit, maxPageSize) {
   if (typeof limit !== "number") return void 0;
   return typeof maxPageSize === "number" ? Math.min(limit, maxPageSize) : limit;
 }
-function pageNumber(base, field, path) {
+function pageNumber(base, field, path2) {
   const value = base[field];
   if (value === void 0) return void 0;
   const parsed = typeof value === "number" ? value : typeof value === "string" && /^\d+$/.test(value) ? Number(value) : Number.NaN;
   if (!Number.isSafeInteger(parsed) || parsed < 0) {
     throw new FartherShoreError(
-      `${path}: ${field} must be a non-negative whole number.`,
+      `${path2}: ${field} must be a non-negative whole number.`,
       0,
       { code: INVALID_PAGE_PARAMETER, param: field, retryable: false }
     );
@@ -6370,14 +6730,14 @@ async function waitForFrontendBuild(source, input) {
 }
 
 // src/envelope.ts
-function isRecord3(value) {
+function isRecord2(value) {
   return typeof value === "object" && value !== null;
 }
 function errorEnvelopeOf(body) {
-  if (!isRecord3(body)) return void 0;
+  if (!isRecord2(body)) return void 0;
   const raw = body.error;
   if (typeof raw === "string") return { message: raw };
-  if (!isRecord3(raw)) return void 0;
+  if (!isRecord2(raw)) return void 0;
   const envelope = {};
   if (typeof raw.code === "string") envelope.code = raw.code;
   if (typeof raw.message === "string") envelope.message = raw.message;
@@ -6413,7 +6773,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.16.0";
+var SDK_VERSION = "0.17.0";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -6450,16 +6810,16 @@ function backoffMs(attempt, retryAfter) {
   const exp = Math.min(BASE_BACKOFF_MS * 2 ** (attempt - 1), MAX_BACKOFF_MS);
   return exp + Math.floor(Math.random() * BASE_BACKOFF_MS);
 }
-function withoutFragment(path) {
-  const hash = path.indexOf("#");
-  return hash === -1 ? path : path.slice(0, hash);
+function withoutFragment(path2) {
+  const hash = path2.indexOf("#");
+  return hash === -1 ? path2 : path2.slice(0, hash);
 }
-function withDryRun(path) {
-  const sep = path.includes("?") ? "&" : "?";
-  return `${path}${sep}dry_run=true`;
+function withDryRun(path2) {
+  const sep = path2.includes("?") ? "&" : "?";
+  return `${path2}${sep}dry_run=true`;
 }
-function supportsReadOnlyDryRun(method, path) {
-  const pathname = path.split("?")[0];
+function supportsReadOnlyDryRun(method, path2) {
+  const pathname = path2.split("?")[0];
   if (method.toUpperCase() === "PATCH")
     return /^\/(?:businesses|agent\/v1\/businesses)\/[^/]+\/backends\/[^/]+\/?$/.test(
       pathname
@@ -6469,10 +6829,10 @@ function supportsReadOnlyDryRun(method, path) {
     pathname
   ) || /^\/businesses\/[^/]+\/publish\/?$/.test(pathname) || /^\/businesses\/[^/]+\/release\/?$/.test(pathname) || /^\/businesses\/[^/]+\/frontend\/rollback\/?$/.test(pathname) || /^\/businesses\/[^/]+\/consumers\/[^/]+\/change-sets\/?$/.test(pathname) || /^\/agent\/v1\/(?:replay|rollback-to-config)\/?$/.test(pathname);
 }
-function retryPolicyFor(method, path, options) {
+function retryPolicyFor(method, path2, options) {
   if (options?.retry === "write") return "write";
   const m = method.toUpperCase();
-  return options?.retry === "read" || options?.readOnly === true || options?.dryRun === true && supportsReadOnlyDryRun(m, path) || m === "GET" || m === "HEAD" ? "read" : "write";
+  return options?.retry === "read" || options?.readOnly === true || options?.dryRun === true && supportsReadOnlyDryRun(m, path2) || m === "GET" || m === "HEAD" ? "read" : "write";
 }
 async function responseRetryability(response, onParsed) {
   if (typeof response.clone !== "function") return {};
@@ -6648,21 +7008,29 @@ function httpError(res, policy, parsed) {
       res.headers
     );
   }
-  return new FartherShoreError(
-    envelope?.message ?? res.statusText,
-    res.status,
-    {
-      ...res.headers ? { headers: res.headers } : {},
-      code: envelope?.code,
-      param: envelope?.param,
-      // The server folds compiler `errors`/`warnings` into `error.details`;
-      // `diagnosticsOf` keeps the TOP-LEVEL sibling arrays readable too.
-      details: envelope?.details ?? diagnosticsOf(parsed),
-      retryable: envelope?.retryable,
-      retryDisposition: envelope?.retryDisposition,
-      requestId: envelope?.requestId
-    }
-  );
+  const message = envelope?.message ?? res.statusText;
+  if (isAnalyticsErrorCode(envelope?.code) && isAnalyticsErrorDetails(envelope?.details)) {
+    return new AnalyticsQueryError(message, res.status, {
+      code: envelope.code,
+      details: envelope.details,
+      headers: res.headers,
+      param: envelope.param,
+      retryable: envelope.retryable,
+      retryDisposition: envelope.retryDisposition,
+      requestId: envelope.requestId
+    });
+  }
+  return new FartherShoreError(message, res.status, {
+    ...res.headers ? { headers: res.headers } : {},
+    code: envelope?.code,
+    param: envelope?.param,
+    // The server folds compiler `errors`/`warnings` into `error.details`;
+    // `diagnosticsOf` keeps the TOP-LEVEL sibling arrays readable too.
+    details: envelope?.details ?? diagnosticsOf(parsed),
+    retryable: envelope?.retryable,
+    retryDisposition: envelope?.retryDisposition,
+    requestId: envelope?.requestId
+  });
 }
 var REDIRECT_NOT_FOLLOWED = "REDIRECT_NOT_FOLLOWED";
 function isRedirect(res) {
@@ -6838,9 +7206,9 @@ function createTransport(options) {
   const credentialContext = {
     organizationId: options.organizationId,
     requiredOrganizationId: options.requiredOrganizationId,
-    async sendJson(method, path, init, policy) {
+    async sendJson(method, path2, init, policy) {
       return send2(
-        `${options.baseUrl}${path}`,
+        `${options.baseUrl}${path2}`,
         {
           method,
           headers: { ...init.headers, ...baseHeaders() },
@@ -6898,9 +7266,9 @@ function createTransport(options) {
     return { Authorization: `Bearer ${grant.token}`, ...grant.headers };
   }
   function request(method, target, body, reqOpts) {
-    const path = withoutFragment(target);
-    const finalPath = reqOpts?.dryRun ? withDryRun(path) : path;
-    const policy = retryPolicyFor(method, path, reqOpts);
+    const path2 = withoutFragment(target);
+    const finalPath = reqOpts?.dryRun ? withDryRun(path2) : path2;
+    const policy = retryPolicyFor(method, path2, reqOpts);
     const signal = reqOpts?.signal;
     return authorized(
       { signal, retry: reqOpts?.retry },
@@ -6927,9 +7295,9 @@ function createTransport(options) {
     );
   }
   function requestRaw(method, target, body, contentType, reqOpts) {
-    const path = withoutFragment(target);
-    const finalPath = reqOpts?.dryRun ? withDryRun(path) : path;
-    const policy = retryPolicyFor(method, path, reqOpts);
+    const path2 = withoutFragment(target);
+    const finalPath = reqOpts?.dryRun ? withDryRun(path2) : path2;
+    const policy = retryPolicyFor(method, path2, reqOpts);
     const signal = reqOpts?.signal;
     return authorized(
       { signal, retry: reqOpts?.retry },
@@ -6953,9 +7321,9 @@ function createTransport(options) {
     );
   }
   function requestText(method, target, reqOpts) {
-    const path = withoutFragment(target);
-    const finalPath = reqOpts?.dryRun ? withDryRun(path) : path;
-    const policy = retryPolicyFor(method, path, reqOpts);
+    const path2 = withoutFragment(target);
+    const finalPath = reqOpts?.dryRun ? withDryRun(path2) : path2;
+    const policy = retryPolicyFor(method, path2, reqOpts);
     const signal = reqOpts?.signal;
     return authorized(
       { signal, retry: reqOpts?.retry },
@@ -6977,9 +7345,9 @@ function createTransport(options) {
     );
   }
   function raw(method, target, rawOpts) {
-    const path = withoutFragment(target);
+    const path2 = withoutFragment(target);
     const query = queryString(rawOpts?.query);
-    const withQueryPath = query ? `${path}${path.includes("?") ? `&${query.slice(1)}` : query}` : path;
+    const withQueryPath = query ? `${path2}${path2.includes("?") ? `&${query.slice(1)}` : query}` : path2;
     const finalPath = rawOpts?.dryRun ? withDryRun(withQueryPath) : withQueryPath;
     const policy = retryPolicyFor(method, withQueryPath, rawOpts);
     const signal = rawOpts?.signal;
@@ -7355,7 +7723,7 @@ function createRuntimeTunnelClient(opts) {
       );
       return res.data ?? {};
     },
-    raw: (method, path, rawOpts) => transport.raw(method, path, rawOpts)
+    raw: (method, path2, rawOpts) => transport.raw(method, path2, rawOpts)
   };
 }
 
@@ -7512,6 +7880,12 @@ var TRACKED_PACKAGES = [
           "Route paths and selectors with empty, `.` or `..` segments, or a first segment of `_fs` in any case, now fail the build; write canonical paths outside the platform prefix."
         ]
       },
+      "5.5.0": {
+        summary: "adds analytics privacy classes for dimensions, subject IDs and measure context",
+        breaking: [
+          "Rename identifiers that look like credentials or email addresses before building."
+        ]
+      },
       "5.3.2": {
         summary: "a permission group gates only the operations you put in it, even when another method shares the same path",
         breaking: []
@@ -7634,6 +8008,10 @@ var TRACKED_PACKAGES = [
       "0.54.1": {
         summary: "a malformed permission (an empty action, a starred subject or an empty string) grants and requires nothing, the same rule as every other SDK",
         breaking: []
+      },
+      "0.55.0": {
+        summary: "identifies recent usage events that count toward metered usage",
+        breaking: []
       }
     }
   },
@@ -7708,6 +8086,10 @@ var TRACKED_PACKAGES = [
           "testing: memoryJwks and unreachableJwks are removed; signWebhookForTesting() is async and takes secretKey"
         ]
       },
+      "0.33.0": {
+        summary: "narrows public SDK error codes with isFartherShoreError()",
+        breaking: []
+      },
       "0.31.1": {
         summary: "a malformed permission (an empty action, a starred subject or an empty string) grants and requires nothing, the same rule as every other SDK",
         breaking: []
@@ -7720,6 +8102,12 @@ var TRACKED_PACKAGES = [
     packageName: "@farthershore/cli",
     since: "0.42.0",
     highlights: {
+      "0.58.0": {
+        summary: "structured analytics query commands replace legacy analytics verbs",
+        breaking: [
+          "analytics timeseries, latency, top and log are removed; use analytics query, catalog and activity"
+        ]
+      },
       "0.42.0": {
         summary: "works with the current sign-in checks",
         breaking: []
@@ -7803,11 +8191,10 @@ var TRACKED_PACKAGES = [
         summary: "scaffolds named services in Node, Go, Python or Rust and routes chosen webhook events to one backend",
         breaking: []
       },
-      "0.58.0": {
+      "0.59.0": {
         summary: "webhook receivers verify deliveries with a secret key covering the environment; endpoints no longer have their own secret",
         breaking: [
-          "webhooks rotate and webhooks listen --print-secret are removed, and webhooks create prints no secret",
-          "the platform refuses CLIs older than 0.58.0"
+          "webhooks rotate and webhooks listen --print-secret are removed, and webhooks create prints no secret"
         ]
       },
       "0.56.0": {
@@ -8188,7 +8575,7 @@ function cliMinimumProbe(options) {
 }
 export {
   ACCOUNT_ROLES,
-  ANALYTICS_QUERY_DEFAULTS,
+  AnalyticsQueryError,
   CLIENT_HEADER,
   DOCS_KINDS,
   DOCS_SEARCH_TIMEOUT_MS,

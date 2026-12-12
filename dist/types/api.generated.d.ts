@@ -13,6 +13,32 @@ export interface FartherShoreApi {
             readonly read: Method<"account.erasure.read">;
         };
     };
+    readonly activity: {
+        /**
+         * List activity
+         *
+         * Read business activity and its freshness.
+         *
+         * Operation `activity.list` · read · requires `analytics:read`.
+         */
+        readonly list: Method<"activity.list">;
+        /**
+         * Retrieve activity
+         *
+         * Read business activity and its freshness.
+         *
+         * Operation `activity.retrieve` · read · requires `analytics:read`.
+         */
+        readonly retrieve: Method<"activity.retrieve">;
+        /**
+         * Trace activity
+         *
+         * Read business activity and its freshness.
+         *
+         * Operation `activity.trace` · read · requires `analytics:read`.
+         */
+        readonly trace: Method<"activity.trace">;
+    };
     readonly agents: {
         /**
          * Turn the Operator off (stops runs + billing)
@@ -59,43 +85,75 @@ export interface FartherShoreApi {
     };
     readonly analytics: {
         /**
-         * Request latency percentiles (p50 / p95 / p99)
+         * Discover analytics metrics, dimensions, tables, activity and events
          *
-         * Gateway request latency at p50/p95/p99 for one business. NOTE: this is the WHOLE request including the builder's own backend, so a high number is not necessarily platform overhead. Read-only.
+         * Read the analytics catalog and release-aware dimension values for one business.
          *
-         * Operation `analytics.latency` · read · requires `analytics:read`.
+         * Operation `analytics.catalog` · read · requires `analytics:read`.
          */
-        readonly latency: Method<"analytics.latency">;
+        readonly catalog: Method<"analytics.catalog">;
         /**
-         * Recent requests — the live metering signal, newest first
+         * Describe one analytics catalog entry
          *
-         * The most recent archived events for one business, newest first. Each request row's `request` carries the path, status code, subscriber, deny code and final response timing (gateway and backend milliseconds). Read-only.
-         *
-         * Operation `analytics.log` · read · requires `analytics:read`.
+         * Operation `analytics.catalog` · read · requires `analytics:read`.
          */
-        readonly log: Method<"analytics.log">;
+        readonly catalogEntry: Method<"analytics.catalogEntry">;
         /**
-         * Run any analytics DSL verb against a business's event archive
+         * Run an analytics cohort retention analysis
          *
-         * No opKey · read.
+         * Group customers by the period of a start step and report the share returning with a return step in each later period. Analytics data is not region-pinned.
+         *
+         * Operation `analytics.cohorts` · read · requires `analytics:read`.
+         */
+        readonly cohorts: Method<"analytics.cohorts">;
+        /**
+         * Run an analytics funnel
+         *
+         * Count customers through ordered steps (activity or requests) within a window. Analytics data is not region-pinned.
+         *
+         * Operation `analytics.funnel` · read · requires `analytics:read`.
+         */
+        readonly funnel: Method<"analytics.funnel">;
+        /**
+         * Query analytics
+         *
+         * Query metrics with comparison and change detection. Analytics data is not region-pinned.
+         *
+         * Operation `analytics.query` · read · requires `analytics:read`.
          */
         readonly query: Method<"analytics.query">;
         /**
-         * Request (or denial) volume over time
+         * Read request rows
          *
-         * Event volume bucketed over time for one business, from the event archive. Read-only. Scoped to production unless environmentId is given.
+         * Read individual production requests with selected columns, filters and a cursor. Analytics data is not region-pinned.
          *
-         * Operation `analytics.timeseries` · read · requires `analytics:read`.
+         * Operation `analytics.requests` · read · requires `analytics:read`.
          */
-        readonly timeseries: Method<"analytics.timeseries">;
-        /**
-         * Top callers / event types / environments by volume
-         *
-         * Ranked breakdown of archive events by caller, event type, or environment. Read-only.
-         *
-         * Operation `analytics.top` · read · requires `analytics:read`.
-         */
-        readonly top: Method<"analytics.top">;
+        readonly requests: Method<"analytics.requests">;
+        readonly retention: {
+            /**
+             * List analytics retention windows
+             *
+             * Read the default, chosen and effective retention windows for one business.
+             *
+             * Operation `analytics.retention.read` · read · requires `analytics:read`.
+             */
+            readonly read: Method<"analytics.retention.read">;
+            /**
+             * Change analytics retention
+             *
+             * Operation `analytics.retention.update` · write · requires `analytics_retention:update` · destructive · reconcile an unknown outcome with `analytics.retention.read`.
+             */
+            readonly reset: Method<"analytics.retention.reset">;
+            /**
+             * Change analytics retention
+             *
+             * Choose a shorter finite analytics retention window or restore its default. Read the current setting after an uncertain result before repeating.
+             *
+             * Operation `analytics.retention.update` · write · requires `analytics_retention:update` · destructive · reconcile an unknown outcome with `analytics.retention.read`.
+             */
+            readonly update: Method<"analytics.retention.update">;
+        };
     };
     readonly auditLogs: {
         readonly business: {
