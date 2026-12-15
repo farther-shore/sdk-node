@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-14
+
+- `checkOutdated` describes Business SDK 5.5.1, backend SDK 0.33.1 and CLI 0.60.0.
+
 ## [0.17.0] - 2026-12-11
 
 - Breaking: The timeseries, latency, top and log operations were removed. Use structured analytics queries and activity lookups instead.

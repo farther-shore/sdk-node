@@ -6773,7 +6773,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.17.0";
+var SDK_VERSION = "0.17.1";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -7880,6 +7880,10 @@ var TRACKED_PACKAGES = [
           "Route paths and selectors with empty, `.` or `..` segments, or a first segment of `_fs` in any case, now fail the build; write canonical paths outside the platform prefix."
         ]
       },
+      "5.5.1": {
+        summary: "clarifies money units and plan capacity limits in the reference comments",
+        breaking: []
+      },
       "5.5.0": {
         summary: "adds analytics privacy classes for dimensions, subject IDs and measure context",
         breaking: [
@@ -8012,6 +8016,14 @@ var TRACKED_PACKAGES = [
       "0.55.0": {
         summary: "identifies recent usage events that count toward metered usage",
         breaking: []
+      },
+      "0.55.1": {
+        summary: "1-day, 7-day and 30-day usage ranges cover exact elapsed time across daylight saving changes",
+        breaking: []
+      },
+      "0.55.2": {
+        summary: "clarifies the reference comments for sign-in, data fetching and limit prompts",
+        breaking: []
       }
     }
   },
@@ -8088,6 +8100,10 @@ var TRACKED_PACKAGES = [
       },
       "0.33.0": {
         summary: "narrows public SDK error codes with isFartherShoreError()",
+        breaking: []
+      },
+      "0.33.1": {
+        summary: "fixes TypeScript declarations for @farthershore/backend/internal",
         breaking: []
       },
       "0.31.1": {
@@ -8190,6 +8206,12 @@ var TRACKED_PACKAGES = [
       "0.57.0": {
         summary: "scaffolds named services in Node, Go, Python or Rust and routes chosen webhook events to one backend",
         breaking: []
+      },
+      "0.60.0": {
+        summary: "webhooks retry refuses ambiguous or impossible times instead of guessing a time zone",
+        breaking: [
+          "webhooks retry needs an ISO time with a time zone (2026-11-05T09:00:00Z) or a span (24h); bare dates and local times are refused."
+        ]
       },
       "0.59.0": {
         summary: "webhook receivers verify deliveries with a secret key covering the environment; endpoints no longer have their own secret",
