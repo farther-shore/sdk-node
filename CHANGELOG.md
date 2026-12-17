@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.17.2] - 2026-12-16
+
+- The reference for `agents` and `bulletin` says the Operator is retired: enabling it saves a setting and starts nothing. Behavior is unchanged.
+- `checkOutdated` describes frontend SDK 0.56.0 and CLI 0.60.1.
+
 ## [0.17.1] - 2026-12-14
 
 - `checkOutdated` describes Business SDK 5.5.1, backend SDK 0.33.1 and CLI 0.60.0.

@@ -41,23 +41,23 @@ export interface FartherShoreApi {
     };
     readonly agents: {
         /**
-         * Turn the Operator off (stops runs + billing)
+         * Save the retired Operator's disabled setting
          *
-         * Turn the Operator off: the dispatcher stops scheduling runs and agent-work billing stops accruing. Re-enable at any time.
+         * Save the disabled setting without deleting past runs or Bulletin posts.
          *
          * Operation `agents.disable` · write · requires `agent:configure` · reconcile an unknown outcome with `agents.status`.
          */
         readonly disable: Method<"agents.disable">;
         /**
-         * Turn the Operator on (creates it on first enable)
+         * Save the retired Operator's enabled setting
          *
-         * Turn the business's Operator agent on (created on first enable). It runs autonomously on its cadence; agent-work billing accrues while enabled.
+         * Save the enabled setting. The Operator is retired and no longer runs or publishes Bulletin posts.
          *
          * Operation `agents.enable` · write · requires `agent:configure` · reconcile an unknown outcome with `agents.status`.
          */
         readonly enable: Method<"agents.enable">;
         /**
-         * List a business's operating agents + enableable roles
+         * List saved agent settings + enableable roles
          *
          * The agent roster for a business: the enabled/disabled Operator plus any roles that can still be enabled. Read-only.
          *

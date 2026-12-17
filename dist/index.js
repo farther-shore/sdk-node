@@ -3158,7 +3158,7 @@ var SPECS = {
     pagination: "offset"
   },
   "agents.list": {
-    summary: "List a business's operating agents + enableable roles",
+    summary: "List saved agent settings + enableable roles",
     description: "The agent roster for a business: the enabled/disabled Operator plus any roles that can still be enabled. Read-only.",
     destructive: false,
     oneTimeSecret: false,
@@ -3179,8 +3179,8 @@ var SPECS = {
     preview: false
   },
   "agents.enable": {
-    summary: "Turn the Operator on (creates it on first enable)",
-    description: "Turn the business's Operator agent on (created on first enable). It runs autonomously on its cadence; agent-work billing accrues while enabled.",
+    summary: "Save the retired Operator's enabled setting",
+    description: "Save the enabled setting. The Operator is retired and no longer runs or publishes Bulletin posts.",
     destructive: false,
     oneTimeSecret: false,
     preview: false,
@@ -3188,8 +3188,8 @@ var SPECS = {
   },
   // DECISION: NEITHER side → stays NOT destructive. Turning the Operator off removes nothing and is re-enabled at any time.
   "agents.disable": {
-    summary: "Turn the Operator off (stops runs + billing)",
-    description: "Turn the Operator off: the dispatcher stops scheduling runs and agent-work billing stops accruing. Re-enable at any time.",
+    summary: "Save the retired Operator's disabled setting",
+    description: "Save the disabled setting without deleting past runs or Bulletin posts.",
     destructive: false,
     oneTimeSecret: false,
     preview: false,
@@ -6773,7 +6773,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.17.1";
+var SDK_VERSION = "0.17.2";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -8024,6 +8024,13 @@ var TRACKED_PACKAGES = [
       "0.55.2": {
         summary: "clarifies the reference comments for sign-in, data fetching and limit prompts",
         breaking: []
+      },
+      "0.56.0": {
+        summary: "components share matching reads and refresh only what a write changed",
+        breaking: [
+          "aborting one caller's signal no longer cancels a read that other components share",
+          "when a different account signs in behind one token provider, call invalidate({ accountChanged: true })"
+        ]
       }
     }
   },
@@ -8205,6 +8212,10 @@ var TRACKED_PACKAGES = [
       },
       "0.57.0": {
         summary: "scaffolds named services in Node, Go, Python or Rust and routes chosen webhook events to one backend",
+        breaking: []
+      },
+      "0.60.1": {
+        summary: "agents and bulletins help says the Operator is retired",
         breaking: []
       },
       "0.60.0": {
