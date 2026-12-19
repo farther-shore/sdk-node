@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-18
+
+- Types for usage limits on a `LATEST` meter carry `aggregation: "LATEST"`.
+- `checkOutdated` describes business SDK 5.6.0, frontend SDK 0.57.0, backend SDK 0.34.0 and CLI 0.61.0.
+
 ## [0.17.2] - 2026-12-16
 
 - The reference for `agents` and `bulletin` says the Operator is retired: enabling it saves a setting and starts nothing. Behavior is unchanged.

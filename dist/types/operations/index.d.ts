@@ -868,6 +868,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -891,6 +892,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -914,6 +916,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -937,6 +940,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -960,6 +964,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -983,6 +988,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -1006,6 +1012,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -1029,6 +1036,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -1052,6 +1060,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -1075,6 +1084,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -1098,6 +1108,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;
@@ -1121,6 +1132,7 @@ export declare const OPERATION_TABLE: {
         quantity: string;
         quantityDisplayKey: string;
         quantityLabel: string;
+        aggregation?: "LATEST";
         mode: "BLOCK" | "NOTIFY";
         period: "BILLING_PERIOD";
         notifyAtPct?: number;

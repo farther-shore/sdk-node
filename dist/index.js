@@ -6773,7 +6773,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.17.2";
+var SDK_VERSION = "0.18.0";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -7884,6 +7884,12 @@ var TRACKED_PACKAGES = [
         summary: "clarifies money units and plan capacity limits in the reference comments",
         breaking: []
       },
+      "5.6.0": {
+        summary: "declares background usage with fs.backgroundUsage: usage your backend reports with no request behind it",
+        breaking: [
+          "Rename route actions that start with `background.` before building."
+        ]
+      },
       "5.5.0": {
         summary: "adds analytics privacy classes for dimensions, subject IDs and measure context",
         breaking: [
@@ -8031,6 +8037,10 @@ var TRACKED_PACKAGES = [
           "aborting one caller's signal no longer cancels a read that other components share",
           "when a different account signs in behind one token provider, call invalidate({ accountChanged: true })"
         ]
+      },
+      "0.57.0": {
+        summary: "usage limits accept a spend limit on the whole organization",
+        breaking: []
       }
     }
   },
@@ -8111,6 +8121,10 @@ var TRACKED_PACKAGES = [
       },
       "0.33.1": {
         summary: "fixes TypeScript declarations for @farthershore/backend/internal",
+        breaking: []
+      },
+      "0.34.0": {
+        summary: "fs.reportBackgroundUsage() reports usage that no request caused and says when the customer's work should stop",
         breaking: []
       },
       "0.31.1": {
@@ -8216,6 +8230,10 @@ var TRACKED_PACKAGES = [
       },
       "0.60.1": {
         summary: "agents and bulletins help says the Operator is retired",
+        breaking: []
+      },
+      "0.61.0": {
+        summary: "limits set --quantity spend --scope ORG sets a spending limit on the whole account",
         breaking: []
       },
       "0.60.0": {

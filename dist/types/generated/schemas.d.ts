@@ -3212,6 +3212,8 @@ export interface components {
             quantity: string;
             quantityDisplayKey: string;
             quantityLabel: string;
+            /** @constant */
+            aggregation?: "LATEST";
             /** @enum {string} */
             mode: "BLOCK" | "NOTIFY";
             /** @constant */
@@ -3241,6 +3243,8 @@ export interface components {
             quantity: string;
             quantityDisplayKey: string;
             quantityLabel: string;
+            /** @constant */
+            aggregation?: "LATEST";
             /** @enum {string} */
             mode: "BLOCK" | "NOTIFY";
             /** @constant */
@@ -3270,6 +3274,8 @@ export interface components {
             quantity: string;
             quantityDisplayKey: string;
             quantityLabel: string;
+            /** @constant */
+            aggregation?: "LATEST";
             /** @enum {string} */
             mode: "BLOCK" | "NOTIFY";
             /** @constant */
@@ -3299,6 +3305,8 @@ export interface components {
             quantity: string;
             quantityDisplayKey: string;
             quantityLabel: string;
+            /** @constant */
+            aggregation?: "LATEST";
             /** @enum {string} */
             mode: "BLOCK" | "NOTIFY";
             /** @constant */
@@ -3328,6 +3336,8 @@ export interface components {
             quantity: string;
             quantityDisplayKey: string;
             quantityLabel: string;
+            /** @constant */
+            aggregation?: "LATEST";
             /** @enum {string} */
             mode: "BLOCK" | "NOTIFY";
             /** @constant */
@@ -3357,6 +3367,8 @@ export interface components {
             quantity: string;
             quantityDisplayKey: string;
             quantityLabel: string;
+            /** @constant */
+            aggregation?: "LATEST";
             /** @enum {string} */
             mode: "BLOCK" | "NOTIFY";
             /** @constant */
