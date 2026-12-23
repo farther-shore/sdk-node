@@ -5,7 +5,7 @@ namespaced, typed operation surface (`fs.secretKeys.revoke(…)`) over an
 authenticated `fetch` transport with exact retry and outcome semantics,
 pluggable credential sources, and typed errors.
 
-> **Status: `0.18.0`.** Pre-1.0: minor releases may include breaking changes.
+> **Status: `0.19.0`.** Pre-1.0: minor releases may include breaking changes.
 > Every response is typed. Responses are generated
 > from the platform's zod schemas (through the API's OpenAPI components), so a
 > field exists in a type exactly when the server sends it.
@@ -67,6 +67,7 @@ The namespace path comes from the operation key (`secret_key.revoke` →
 | -------------------- | --------------------------------------------------------------------------------------- |
 | `fs.agents`          | Settings and past runs of the retired Operator.                                         |
 | `fs.analytics`       | Analytics: `query`, `catalog`, `funnel`, `cohorts`, `retention`                         |
+| `fs.applyTimeline`   | Apply Timeline: repository-triggered applies (`list`, `read`)                           |
 | `fs.auditLogs`       | Organization and business audit logs, CSV export                                        |
 | `fs.auth`            | `context.read` (who am I), `context.issue`, `listOrganizations`, `selectedOrganization` |
 | `fs.automationRules` | Automation rules                                                                        |
@@ -74,7 +75,6 @@ The namespace path comes from the operation key (`secret_key.revoke` →
 | `fs.billing`         | `stripe` (status, disconnect) and `taxSettings`                                         |
 | `fs.bulletin`        | Read, acknowledge or resolve existing Operator posts.                                   |
 | `fs.businesses`      | Businesses, publish/status, `brand`, `docs`, `previewEnv`, `cors`, `rbac`, …            |
-| `fs.changeSets`      | Governed ChangeSet proposals and the apply `timeline`                                   |
 | `fs.consumers`       | Subscribers: read, block, remove, migrate, roles, RBAC, API keys                        |
 | `fs.environments`    | Preview environments: read, create, delete                                              |
 | `fs.frontend`        | Hosted frontend: status, rollback                                                       |

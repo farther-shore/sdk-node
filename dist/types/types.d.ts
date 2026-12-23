@@ -31,15 +31,6 @@ export type EnvironmentCreateResult = Schemas["BusinessEnvironmentCreateResponse
 export type ApplyTimelineEntry = Schemas["ApplyTimelineEntry"];
 /** `GET /businesses/:id/apply-timeline`: newest first, plus the env filtered on. */
 export type ApplyTimelineEntryList = Schemas["ApplyTimelineList"];
-/** A governed ChangeSet (proposal) against one subscriber. Closed. */
-export type ChangeSet = Schemas["ChangeSet"];
-/** One page of ChangeSets, newest first; `nextCursor` is null on the last. */
-export type ChangeSetList = Schemas["ChangeSetList"];
-/**
- * What a propose would record: the `wouldHave` of a
- * `changeSets.propose(…, { dryRun: true })` preview. Nothing is written.
- */
-export type ChangeSetProposePreview = Schemas["ChangeSetProposePreview"];
 /** `GET /agent/v1/businesses/:id/usage`: the trailing-30-day summary. */
 export type UsageSummary = Schemas["UsageSummary"];
 /** `GET /agent/v1/businesses/:id/usage-limits`: subscriber limits, paged. */

@@ -80,6 +80,14 @@ export declare const authOperations: {
                 revokedAt: string | null;
             }[];
         };
+        accessRequests: {
+            organizationId: string;
+            permission: string;
+            note: string | null;
+            status: string;
+            createdAt: string;
+            resolvedAt: string | null;
+        }[];
         recentAudit: {
             limit: number;
             hasMore: boolean;
@@ -146,6 +154,14 @@ export declare const authOperations: {
                 revokedAt: string | null;
             }[];
         };
+        accessRequests: {
+            organizationId: string;
+            permission: string;
+            note: string | null;
+            status: string;
+            createdAt: string;
+            resolvedAt: string | null;
+        }[];
         recentAudit: {
             limit: number;
             hasMore: boolean;

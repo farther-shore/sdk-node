@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-23
+
+- Breaking: governed change sets are removed. `changeSets.propose`, `preview`, `proposalList` and `proposalRead` and the `ChangeSet`, `ChangeSetList` and `ChangeSetProposePreview` types are gone. Requires the matching platform release.
+- Breaking: the Apply Timeline moved from `changeSets.timeline.list` / `read` to `applyTimeline.list` / `read`.
+- Role types include the new `customer_notice:send` permission.
+- `checkOutdated` describes frontend SDK 0.59.0 and CLI 0.62.1.
+
 ## [0.18.0] - 2026-12-18
 
 - Types for usage limits on a `LATEST` meter carry `aggregation: "LATEST"`.

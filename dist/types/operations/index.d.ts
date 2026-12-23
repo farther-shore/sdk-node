@@ -1328,7 +1328,7 @@ export declare const OPERATION_TABLE: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -1349,11 +1349,6 @@ export declare const OPERATION_TABLE: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -1373,7 +1368,7 @@ export declare const OPERATION_TABLE: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -1394,11 +1389,6 @@ export declare const OPERATION_TABLE: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -1423,7 +1413,7 @@ export declare const OPERATION_TABLE: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -1444,11 +1434,6 @@ export declare const OPERATION_TABLE: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -1468,7 +1453,7 @@ export declare const OPERATION_TABLE: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -1489,11 +1474,6 @@ export declare const OPERATION_TABLE: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -1519,7 +1499,7 @@ export declare const OPERATION_TABLE: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -1540,11 +1520,6 @@ export declare const OPERATION_TABLE: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -1564,7 +1539,7 @@ export declare const OPERATION_TABLE: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -1585,11 +1560,6 @@ export declare const OPERATION_TABLE: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -2692,470 +2662,6 @@ export declare const OPERATION_TABLE: {
     } & {
         keyId: string;
     }, void, void, false>;
-    "changeSets.timeline.list": import("./define.js").OperationEntry<{
-        businessId: string;
-        env?: string;
-    }, {
-        data: import("../generated/schemas.js").components["schemas"]["ApplyTimelineEntry"][];
-        environmentId: string | null;
-    }, {
-        data: import("../generated/schemas.js").components["schemas"]["ApplyTimelineEntry"][];
-        environmentId: string | null;
-    }, false>;
-    "changeSets.timeline.read": import("./define.js").OperationEntry<{
-        businessId: string;
-        env?: string;
-    } & {
-        selector: string;
-    }, {
-        id: string;
-        source: "github_pr" | "github_push" | "github_release";
-        status: "pending" | "running" | "passed" | "failed" | "applied" | "deferred" | "stale";
-        branch: string;
-        baseBranch: string | null;
-        defaultBranch: string | null;
-        commitSha: string;
-        repoFullName: string;
-        prNumber: number | null;
-        releaseTag: string | null;
-        environmentId: string | null;
-        createdAt: string;
-        updatedAt: string;
-        semanticDiff: {
-            diffSummary: {
-                hasChanges: boolean;
-                productFieldChanges: number;
-                gatewayFieldChanges: number;
-                billingFieldChanges: number;
-                plansAdded: number;
-                plansRemoved: number;
-                plansModified: number;
-                pricingPoliciesChanged: number;
-                economicChange: boolean;
-            } | null;
-            semanticChanges: {
-                domain: "economic_contract" | "entitlement_surface" | "operational_policy" | "compatibility_lifecycle";
-                kind: string;
-                path: string;
-                from: unknown;
-                to: unknown;
-                additive: boolean;
-                rationale?: string;
-            }[] | null;
-            riskSummary: {
-                level: "safe" | "non_blocking" | "economic_risk" | "blocking";
-                byDomain: {
-                    economic_contract: "safe" | "non_blocking" | "economic_risk" | "blocking";
-                    entitlement_surface: "safe" | "non_blocking" | "economic_risk" | "blocking";
-                    operational_policy: "safe" | "non_blocking" | "economic_risk" | "blocking";
-                    compatibility_lifecycle: "safe" | "non_blocking" | "economic_risk" | "blocking";
-                };
-                blockingReasons: string[];
-            } | null;
-            lifecyclePlan: {
-                requiresSubscriptionMigration: boolean;
-                actions: {
-                    domain: "economic_contract" | "entitlement_surface" | "operational_policy" | "compatibility_lifecycle";
-                    action: "no_op" | "migrate_at_renewal" | "migrate_immediately" | "replay" | "block";
-                    rationale: string;
-                }[];
-            } | null;
-        };
-        checks: {
-            name: string;
-            status: "pending" | "running" | "passed" | "failed" | "skipped";
-            summary: string | null;
-        }[];
-        apply: {
-            id: string;
-            overallStatus: "pending" | "running" | "succeeded" | "failed" | "skipped";
-            phases: {
-                build: {
-                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
-                    startedAt: string | null;
-                    finishedAt: string | null;
-                    error: string | null;
-                };
-                compile: {
-                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
-                    startedAt: string | null;
-                    finishedAt: string | null;
-                    error: string | null;
-                };
-                accept: {
-                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
-                    startedAt: string | null;
-                    finishedAt: string | null;
-                    error: string | null;
-                };
-                publish: {
-                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
-                    startedAt: string | null;
-                    finishedAt: string | null;
-                    error: string | null;
-                };
-                billing: {
-                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
-                    startedAt: string | null;
-                    finishedAt: string | null;
-                    error: string | null;
-                } | null;
-            };
-        } | null;
-        existingSubscribers?: {
-            planKey: string;
-            fromCompiledPlanId: string;
-            toCompiledPlanId: string;
-            timing: "aliased" | "immediate" | "period_end";
-            cohorts: number;
-            reasons: string[];
-        }[];
-    }, {
-        id: string;
-        source: "github_pr" | "github_push" | "github_release";
-        status: "pending" | "running" | "passed" | "failed" | "applied" | "deferred" | "stale";
-        branch: string;
-        baseBranch: string | null;
-        defaultBranch: string | null;
-        commitSha: string;
-        repoFullName: string;
-        prNumber: number | null;
-        releaseTag: string | null;
-        environmentId: string | null;
-        createdAt: string;
-        updatedAt: string;
-        semanticDiff: {
-            diffSummary: {
-                hasChanges: boolean;
-                productFieldChanges: number;
-                gatewayFieldChanges: number;
-                billingFieldChanges: number;
-                plansAdded: number;
-                plansRemoved: number;
-                plansModified: number;
-                pricingPoliciesChanged: number;
-                economicChange: boolean;
-            } | null;
-            semanticChanges: {
-                domain: "economic_contract" | "entitlement_surface" | "operational_policy" | "compatibility_lifecycle";
-                kind: string;
-                path: string;
-                from: unknown;
-                to: unknown;
-                additive: boolean;
-                rationale?: string;
-            }[] | null;
-            riskSummary: {
-                level: "safe" | "non_blocking" | "economic_risk" | "blocking";
-                byDomain: {
-                    economic_contract: "safe" | "non_blocking" | "economic_risk" | "blocking";
-                    entitlement_surface: "safe" | "non_blocking" | "economic_risk" | "blocking";
-                    operational_policy: "safe" | "non_blocking" | "economic_risk" | "blocking";
-                    compatibility_lifecycle: "safe" | "non_blocking" | "economic_risk" | "blocking";
-                };
-                blockingReasons: string[];
-            } | null;
-            lifecyclePlan: {
-                requiresSubscriptionMigration: boolean;
-                actions: {
-                    domain: "economic_contract" | "entitlement_surface" | "operational_policy" | "compatibility_lifecycle";
-                    action: "no_op" | "migrate_at_renewal" | "migrate_immediately" | "replay" | "block";
-                    rationale: string;
-                }[];
-            } | null;
-        };
-        checks: {
-            name: string;
-            status: "pending" | "running" | "passed" | "failed" | "skipped";
-            summary: string | null;
-        }[];
-        apply: {
-            id: string;
-            overallStatus: "pending" | "running" | "succeeded" | "failed" | "skipped";
-            phases: {
-                build: {
-                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
-                    startedAt: string | null;
-                    finishedAt: string | null;
-                    error: string | null;
-                };
-                compile: {
-                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
-                    startedAt: string | null;
-                    finishedAt: string | null;
-                    error: string | null;
-                };
-                accept: {
-                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
-                    startedAt: string | null;
-                    finishedAt: string | null;
-                    error: string | null;
-                };
-                publish: {
-                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
-                    startedAt: string | null;
-                    finishedAt: string | null;
-                    error: string | null;
-                };
-                billing: {
-                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
-                    startedAt: string | null;
-                    finishedAt: string | null;
-                    error: string | null;
-                } | null;
-            };
-        } | null;
-        existingSubscribers?: {
-            planKey: string;
-            fromCompiledPlanId: string;
-            toCompiledPlanId: string;
-            timing: "aliased" | "immediate" | "period_end";
-            cohorts: number;
-            reasons: string[];
-        }[];
-    }, false>;
-    "changeSets.propose": import("./define.js").OperationEntry<{
-        businessId: string;
-        env?: string;
-    } & {
-        subscriberId: string;
-    } & {
-        intent: string;
-        operations: unknown[];
-    }, {
-        id: string;
-        scope: {
-            businessId: string;
-            environmentId: string | null;
-            subscriberId: string | null;
-            scopeType: "business" | "environment" | "subscriber";
-        };
-        source: "operate" | "system" | "agent";
-        actorType: string;
-        actorId: string;
-        intent: string;
-        status: "draft" | "previewed" | "approval_required" | "approved" | "scheduled" | "applied" | "failed" | "rolled_back" | "cancelled";
-        riskLevel: "low" | "medium" | "high" | "critical";
-        operations: import("../generated/schemas.js").components["schemas"]["ChangeSetOperation"][];
-        simulation: import("../generated/schemas.js").components["schemas"]["ChangeSetSimulation"] | null;
-        approvalRequirement: {
-            required: boolean;
-            minApprovals: number;
-            distinctFromProposer: boolean;
-            humanApproverRequired: boolean;
-            requiredVerb: string;
-        };
-        approvals: {
-            id: string;
-            approverType: string;
-            approverId: string;
-            decision: "approved" | "rejected";
-            comment: string | null;
-            soleOwner: boolean;
-            createdAt: string;
-        }[];
-        resetReason: ("simulation_expired" | "simulation_fingerprint_mismatch" | "version_mismatch" | "catalog_drift" | "role_deleted" | "status_conflict") | null;
-        scheduledFor: string | null;
-        createdAt: string;
-        updatedAt: string;
-        appliedAt: string | null;
-        rolledBackAt: string | null;
-    }, {
-        scope: {
-            businessId: string;
-            environmentId: string | null;
-            subscriberId: string | null;
-            scopeType: "business" | "environment" | "subscriber";
-        };
-        actorType: string;
-        actorId: string;
-        intent: string;
-        operationCount: number;
-    }, true>;
-    "changeSets.preview": import("./define.js").OperationEntry<{
-        businessId: string;
-        env?: string;
-    } & {
-        subscriberId: string;
-    } & {
-        changeSetId: string;
-    }, {
-        id: string;
-        scope: {
-            businessId: string;
-            environmentId: string | null;
-            subscriberId: string | null;
-            scopeType: "business" | "environment" | "subscriber";
-        };
-        source: "operate" | "system" | "agent";
-        actorType: string;
-        actorId: string;
-        intent: string;
-        status: "draft" | "previewed" | "approval_required" | "approved" | "scheduled" | "applied" | "failed" | "rolled_back" | "cancelled";
-        riskLevel: "low" | "medium" | "high" | "critical";
-        operations: import("../generated/schemas.js").components["schemas"]["ChangeSetOperation"][];
-        simulation: import("../generated/schemas.js").components["schemas"]["ChangeSetSimulation"] | null;
-        approvalRequirement: {
-            required: boolean;
-            minApprovals: number;
-            distinctFromProposer: boolean;
-            humanApproverRequired: boolean;
-            requiredVerb: string;
-        };
-        approvals: {
-            id: string;
-            approverType: string;
-            approverId: string;
-            decision: "approved" | "rejected";
-            comment: string | null;
-            soleOwner: boolean;
-            createdAt: string;
-        }[];
-        resetReason: ("simulation_expired" | "simulation_fingerprint_mismatch" | "version_mismatch" | "catalog_drift" | "role_deleted" | "status_conflict") | null;
-        scheduledFor: string | null;
-        createdAt: string;
-        updatedAt: string;
-        appliedAt: string | null;
-        rolledBackAt: string | null;
-    }, {
-        id: string;
-        scope: {
-            businessId: string;
-            environmentId: string | null;
-            subscriberId: string | null;
-            scopeType: "business" | "environment" | "subscriber";
-        };
-        source: "operate" | "system" | "agent";
-        actorType: string;
-        actorId: string;
-        intent: string;
-        status: "draft" | "previewed" | "approval_required" | "approved" | "scheduled" | "applied" | "failed" | "rolled_back" | "cancelled";
-        riskLevel: "low" | "medium" | "high" | "critical";
-        operations: import("../generated/schemas.js").components["schemas"]["ChangeSetOperation"][];
-        simulation: import("../generated/schemas.js").components["schemas"]["ChangeSetSimulation"] | null;
-        approvalRequirement: {
-            required: boolean;
-            minApprovals: number;
-            distinctFromProposer: boolean;
-            humanApproverRequired: boolean;
-            requiredVerb: string;
-        };
-        approvals: {
-            id: string;
-            approverType: string;
-            approverId: string;
-            decision: "approved" | "rejected";
-            comment: string | null;
-            soleOwner: boolean;
-            createdAt: string;
-        }[];
-        resetReason: ("simulation_expired" | "simulation_fingerprint_mismatch" | "version_mismatch" | "catalog_drift" | "role_deleted" | "status_conflict") | null;
-        scheduledFor: string | null;
-        createdAt: string;
-        updatedAt: string;
-        appliedAt: string | null;
-        rolledBackAt: string | null;
-    }, false>;
-    "changeSets.proposalList": import("./define.js").OperationEntry<{
-        businessId: string;
-        env?: string;
-    } & {
-        subscriberId: string;
-    } & {
-        status?: string;
-        cursor?: string;
-        limit?: number;
-    }, {
-        items: import("../generated/schemas.js").components["schemas"]["ChangeSet"][];
-        nextCursor: string | null;
-    }, {
-        items: import("../generated/schemas.js").components["schemas"]["ChangeSet"][];
-        nextCursor: string | null;
-    }, false>;
-    "changeSets.proposalRead": import("./define.js").OperationEntry<{
-        businessId: string;
-        env?: string;
-    } & {
-        subscriberId: string;
-    } & {
-        changeSetId: string;
-    }, {
-        id: string;
-        scope: {
-            businessId: string;
-            environmentId: string | null;
-            subscriberId: string | null;
-            scopeType: "business" | "environment" | "subscriber";
-        };
-        source: "operate" | "system" | "agent";
-        actorType: string;
-        actorId: string;
-        intent: string;
-        status: "draft" | "previewed" | "approval_required" | "approved" | "scheduled" | "applied" | "failed" | "rolled_back" | "cancelled";
-        riskLevel: "low" | "medium" | "high" | "critical";
-        operations: import("../generated/schemas.js").components["schemas"]["ChangeSetOperation"][];
-        simulation: import("../generated/schemas.js").components["schemas"]["ChangeSetSimulation"] | null;
-        approvalRequirement: {
-            required: boolean;
-            minApprovals: number;
-            distinctFromProposer: boolean;
-            humanApproverRequired: boolean;
-            requiredVerb: string;
-        };
-        approvals: {
-            id: string;
-            approverType: string;
-            approverId: string;
-            decision: "approved" | "rejected";
-            comment: string | null;
-            soleOwner: boolean;
-            createdAt: string;
-        }[];
-        resetReason: ("simulation_expired" | "simulation_fingerprint_mismatch" | "version_mismatch" | "catalog_drift" | "role_deleted" | "status_conflict") | null;
-        scheduledFor: string | null;
-        createdAt: string;
-        updatedAt: string;
-        appliedAt: string | null;
-        rolledBackAt: string | null;
-    }, {
-        id: string;
-        scope: {
-            businessId: string;
-            environmentId: string | null;
-            subscriberId: string | null;
-            scopeType: "business" | "environment" | "subscriber";
-        };
-        source: "operate" | "system" | "agent";
-        actorType: string;
-        actorId: string;
-        intent: string;
-        status: "draft" | "previewed" | "approval_required" | "approved" | "scheduled" | "applied" | "failed" | "rolled_back" | "cancelled";
-        riskLevel: "low" | "medium" | "high" | "critical";
-        operations: import("../generated/schemas.js").components["schemas"]["ChangeSetOperation"][];
-        simulation: import("../generated/schemas.js").components["schemas"]["ChangeSetSimulation"] | null;
-        approvalRequirement: {
-            required: boolean;
-            minApprovals: number;
-            distinctFromProposer: boolean;
-            humanApproverRequired: boolean;
-            requiredVerb: string;
-        };
-        approvals: {
-            id: string;
-            approverType: string;
-            approverId: string;
-            decision: "approved" | "rejected";
-            comment: string | null;
-            soleOwner: boolean;
-            createdAt: string;
-        }[];
-        resetReason: ("simulation_expired" | "simulation_fingerprint_mismatch" | "version_mismatch" | "catalog_drift" | "role_deleted" | "status_conflict") | null;
-        scheduledFor: string | null;
-        createdAt: string;
-        updatedAt: string;
-        appliedAt: string | null;
-        rolledBackAt: string | null;
-    }, false>;
     "businesses.list": import("./define.js").OperationEntry<{
         limit?: number;
         offset?: number;
@@ -4679,6 +4185,14 @@ export declare const OPERATION_TABLE: {
                 revokedAt: string | null;
             }[];
         };
+        accessRequests: {
+            organizationId: string;
+            permission: string;
+            note: string | null;
+            status: string;
+            createdAt: string;
+            resolvedAt: string | null;
+        }[];
         recentAudit: {
             limit: number;
             hasMore: boolean;
@@ -4745,6 +4259,14 @@ export declare const OPERATION_TABLE: {
                 revokedAt: string | null;
             }[];
         };
+        accessRequests: {
+            organizationId: string;
+            permission: string;
+            note: string | null;
+            status: string;
+            createdAt: string;
+            resolvedAt: string | null;
+        }[];
         recentAudit: {
             limit: number;
             hasMore: boolean;
@@ -4925,12 +4447,234 @@ export declare const OPERATION_TABLE: {
             security?: boolean;
         };
     }, false>;
+    "applyTimeline.list": import("./define.js").OperationEntry<{
+        businessId: string;
+        env?: string;
+    }, {
+        data: import("../generated/schemas.js").components["schemas"]["ApplyTimelineEntry"][];
+        environmentId: string | null;
+    }, {
+        data: import("../generated/schemas.js").components["schemas"]["ApplyTimelineEntry"][];
+        environmentId: string | null;
+    }, false>;
+    "applyTimeline.read": import("./define.js").OperationEntry<{
+        businessId: string;
+        env?: string;
+    } & {
+        selector: string;
+    }, {
+        id: string;
+        source: "github_pr" | "github_push" | "github_release";
+        status: "pending" | "running" | "passed" | "failed" | "applied" | "deferred" | "stale";
+        branch: string;
+        baseBranch: string | null;
+        defaultBranch: string | null;
+        commitSha: string;
+        repoFullName: string;
+        prNumber: number | null;
+        releaseTag: string | null;
+        environmentId: string | null;
+        createdAt: string;
+        updatedAt: string;
+        semanticDiff: {
+            diffSummary: {
+                hasChanges: boolean;
+                productFieldChanges: number;
+                gatewayFieldChanges: number;
+                billingFieldChanges: number;
+                plansAdded: number;
+                plansRemoved: number;
+                plansModified: number;
+                pricingPoliciesChanged: number;
+                economicChange: boolean;
+            } | null;
+            semanticChanges: {
+                domain: "economic_contract" | "entitlement_surface" | "operational_policy" | "compatibility_lifecycle";
+                kind: string;
+                path: string;
+                from: unknown;
+                to: unknown;
+                additive: boolean;
+                rationale?: string;
+            }[] | null;
+            riskSummary: {
+                level: "safe" | "non_blocking" | "economic_risk" | "blocking";
+                byDomain: {
+                    economic_contract: "safe" | "non_blocking" | "economic_risk" | "blocking";
+                    entitlement_surface: "safe" | "non_blocking" | "economic_risk" | "blocking";
+                    operational_policy: "safe" | "non_blocking" | "economic_risk" | "blocking";
+                    compatibility_lifecycle: "safe" | "non_blocking" | "economic_risk" | "blocking";
+                };
+                blockingReasons: string[];
+            } | null;
+            lifecyclePlan: {
+                requiresSubscriptionMigration: boolean;
+                actions: {
+                    domain: "economic_contract" | "entitlement_surface" | "operational_policy" | "compatibility_lifecycle";
+                    action: "no_op" | "migrate_at_renewal" | "migrate_immediately" | "replay" | "block";
+                    rationale: string;
+                }[];
+            } | null;
+        };
+        checks: {
+            name: string;
+            status: "pending" | "running" | "passed" | "failed" | "skipped";
+            summary: string | null;
+        }[];
+        apply: {
+            id: string;
+            overallStatus: "pending" | "running" | "succeeded" | "failed" | "skipped";
+            phases: {
+                build: {
+                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
+                    startedAt: string | null;
+                    finishedAt: string | null;
+                    error: string | null;
+                };
+                compile: {
+                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
+                    startedAt: string | null;
+                    finishedAt: string | null;
+                    error: string | null;
+                };
+                accept: {
+                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
+                    startedAt: string | null;
+                    finishedAt: string | null;
+                    error: string | null;
+                };
+                publish: {
+                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
+                    startedAt: string | null;
+                    finishedAt: string | null;
+                    error: string | null;
+                };
+                billing: {
+                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
+                    startedAt: string | null;
+                    finishedAt: string | null;
+                    error: string | null;
+                } | null;
+            };
+        } | null;
+        existingSubscribers?: {
+            planKey: string;
+            fromCompiledPlanId: string;
+            toCompiledPlanId: string;
+            timing: "aliased" | "immediate" | "period_end";
+            cohorts: number;
+            reasons: string[];
+        }[];
+    }, {
+        id: string;
+        source: "github_pr" | "github_push" | "github_release";
+        status: "pending" | "running" | "passed" | "failed" | "applied" | "deferred" | "stale";
+        branch: string;
+        baseBranch: string | null;
+        defaultBranch: string | null;
+        commitSha: string;
+        repoFullName: string;
+        prNumber: number | null;
+        releaseTag: string | null;
+        environmentId: string | null;
+        createdAt: string;
+        updatedAt: string;
+        semanticDiff: {
+            diffSummary: {
+                hasChanges: boolean;
+                productFieldChanges: number;
+                gatewayFieldChanges: number;
+                billingFieldChanges: number;
+                plansAdded: number;
+                plansRemoved: number;
+                plansModified: number;
+                pricingPoliciesChanged: number;
+                economicChange: boolean;
+            } | null;
+            semanticChanges: {
+                domain: "economic_contract" | "entitlement_surface" | "operational_policy" | "compatibility_lifecycle";
+                kind: string;
+                path: string;
+                from: unknown;
+                to: unknown;
+                additive: boolean;
+                rationale?: string;
+            }[] | null;
+            riskSummary: {
+                level: "safe" | "non_blocking" | "economic_risk" | "blocking";
+                byDomain: {
+                    economic_contract: "safe" | "non_blocking" | "economic_risk" | "blocking";
+                    entitlement_surface: "safe" | "non_blocking" | "economic_risk" | "blocking";
+                    operational_policy: "safe" | "non_blocking" | "economic_risk" | "blocking";
+                    compatibility_lifecycle: "safe" | "non_blocking" | "economic_risk" | "blocking";
+                };
+                blockingReasons: string[];
+            } | null;
+            lifecyclePlan: {
+                requiresSubscriptionMigration: boolean;
+                actions: {
+                    domain: "economic_contract" | "entitlement_surface" | "operational_policy" | "compatibility_lifecycle";
+                    action: "no_op" | "migrate_at_renewal" | "migrate_immediately" | "replay" | "block";
+                    rationale: string;
+                }[];
+            } | null;
+        };
+        checks: {
+            name: string;
+            status: "pending" | "running" | "passed" | "failed" | "skipped";
+            summary: string | null;
+        }[];
+        apply: {
+            id: string;
+            overallStatus: "pending" | "running" | "succeeded" | "failed" | "skipped";
+            phases: {
+                build: {
+                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
+                    startedAt: string | null;
+                    finishedAt: string | null;
+                    error: string | null;
+                };
+                compile: {
+                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
+                    startedAt: string | null;
+                    finishedAt: string | null;
+                    error: string | null;
+                };
+                accept: {
+                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
+                    startedAt: string | null;
+                    finishedAt: string | null;
+                    error: string | null;
+                };
+                publish: {
+                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
+                    startedAt: string | null;
+                    finishedAt: string | null;
+                    error: string | null;
+                };
+                billing: {
+                    status: "pending" | "running" | "succeeded" | "failed" | "skipped";
+                    startedAt: string | null;
+                    finishedAt: string | null;
+                    error: string | null;
+                } | null;
+            };
+        } | null;
+        existingSubscribers?: {
+            planKey: string;
+            fromCompiledPlanId: string;
+            toCompiledPlanId: string;
+            timing: "aliased" | "immediate" | "period_end";
+            cohorts: number;
+            reasons: string[];
+        }[];
+    }, false>;
     "analytics.catalog": import("./define.js").OperationEntry<import("./analytics-catalog.js").AnalyticsCatalogInput, {
         entries: ({
             kind: "metric" | "dimension" | "table" | "activity" | "event";
             name: string;
             availability: "locked";
-            missing_permissions: ("account_erasure:read" | "account_erasure:request" | "agent:configure" | "agent:read" | "analytics:read" | "analytics_retention:update" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:issue" | "auth_context:read" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "billing:read" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "business:compile" | "business:cors_update" | "business:create" | "business:delete" | "business:docs_update" | "business:preview_env_update" | "business:publish" | "business:rbac_update" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:manage_billing" | "organization:manage_networks" | "organization:ownership_transfer" | "organization:read" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "organization_role:create" | "organization_role:delete" | "organization_role:read" | "organization_role:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "personal_data:export" | "plan:read" | "platform_legal:accept" | "platform_legal:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions: ("account_erasure:read" | "account_erasure:request" | "agent:configure" | "agent:read" | "analytics:read" | "analytics_retention:update" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:issue" | "auth_context:read" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "billing:read" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "business:compile" | "business:cors_update" | "business:create" | "business:delete" | "business:docs_update" | "business:preview_env_update" | "business:publish" | "business:rbac_update" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:manage_billing" | "organization:manage_networks" | "organization:ownership_transfer" | "organization:read" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "organization_role:create" | "organization_role:delete" | "organization_role:read" | "organization_role:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "personal_data:export" | "plan:read" | "platform_legal:accept" | "platform_legal:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
         } | {
             kind: "metric" | "dimension" | "table" | "activity" | "event";
             name: string;
@@ -4950,7 +4694,7 @@ export declare const OPERATION_TABLE: {
             kind: "metric" | "dimension" | "table" | "activity" | "event";
             name: string;
             availability: "locked";
-            missing_permissions: ("account_erasure:read" | "account_erasure:request" | "agent:configure" | "agent:read" | "analytics:read" | "analytics_retention:update" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:issue" | "auth_context:read" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "billing:read" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "business:compile" | "business:cors_update" | "business:create" | "business:delete" | "business:docs_update" | "business:preview_env_update" | "business:publish" | "business:rbac_update" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:manage_billing" | "organization:manage_networks" | "organization:ownership_transfer" | "organization:read" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "organization_role:create" | "organization_role:delete" | "organization_role:read" | "organization_role:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "personal_data:export" | "plan:read" | "platform_legal:accept" | "platform_legal:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions: ("account_erasure:read" | "account_erasure:request" | "agent:configure" | "agent:read" | "analytics:read" | "analytics_retention:update" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:issue" | "auth_context:read" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "billing:read" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "business:compile" | "business:cors_update" | "business:create" | "business:delete" | "business:docs_update" | "business:preview_env_update" | "business:publish" | "business:rbac_update" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:manage_billing" | "organization:manage_networks" | "organization:ownership_transfer" | "organization:read" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "organization_role:create" | "organization_role:delete" | "organization_role:read" | "organization_role:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "personal_data:export" | "plan:read" | "platform_legal:accept" | "platform_legal:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
         } | {
             kind: "metric" | "dimension" | "table" | "activity" | "event";
             name: string;
@@ -4973,7 +4717,7 @@ export declare const OPERATION_TABLE: {
         kind: "metric" | "dimension" | "table" | "activity" | "event";
         name: string;
         availability: "locked";
-        missing_permissions: ("account_erasure:read" | "account_erasure:request" | "agent:configure" | "agent:read" | "analytics:read" | "analytics_retention:update" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:issue" | "auth_context:read" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "billing:read" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "business:compile" | "business:cors_update" | "business:create" | "business:delete" | "business:docs_update" | "business:preview_env_update" | "business:publish" | "business:rbac_update" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:manage_billing" | "organization:manage_networks" | "organization:ownership_transfer" | "organization:read" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "organization_role:create" | "organization_role:delete" | "organization_role:read" | "organization_role:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "personal_data:export" | "plan:read" | "platform_legal:accept" | "platform_legal:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+        missing_permissions: ("account_erasure:read" | "account_erasure:request" | "agent:configure" | "agent:read" | "analytics:read" | "analytics_retention:update" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:issue" | "auth_context:read" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "billing:read" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "business:compile" | "business:cors_update" | "business:create" | "business:delete" | "business:docs_update" | "business:preview_env_update" | "business:publish" | "business:rbac_update" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:manage_billing" | "organization:manage_networks" | "organization:ownership_transfer" | "organization:read" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "organization_role:create" | "organization_role:delete" | "organization_role:read" | "organization_role:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "personal_data:export" | "plan:read" | "platform_legal:accept" | "platform_legal:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
     } | {
         name: string;
         description: string;
@@ -5066,7 +4810,7 @@ export declare const OPERATION_TABLE: {
         kind: "metric" | "dimension" | "table" | "activity" | "event";
         name: string;
         availability: "locked";
-        missing_permissions: ("account_erasure:read" | "account_erasure:request" | "agent:configure" | "agent:read" | "analytics:read" | "analytics_retention:update" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:issue" | "auth_context:read" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "billing:read" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "business:compile" | "business:cors_update" | "business:create" | "business:delete" | "business:docs_update" | "business:preview_env_update" | "business:publish" | "business:rbac_update" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:manage_billing" | "organization:manage_networks" | "organization:ownership_transfer" | "organization:read" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "organization_role:create" | "organization_role:delete" | "organization_role:read" | "organization_role:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "personal_data:export" | "plan:read" | "platform_legal:accept" | "platform_legal:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+        missing_permissions: ("account_erasure:read" | "account_erasure:request" | "agent:configure" | "agent:read" | "analytics:read" | "analytics_retention:update" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:issue" | "auth_context:read" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "billing:read" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "business:compile" | "business:cors_update" | "business:create" | "business:delete" | "business:docs_update" | "business:preview_env_update" | "business:publish" | "business:rbac_update" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:manage_billing" | "organization:manage_networks" | "organization:ownership_transfer" | "organization:read" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "organization_role:create" | "organization_role:delete" | "organization_role:read" | "organization_role:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "personal_data:export" | "plan:read" | "platform_legal:accept" | "platform_legal:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
     } | {
         name: string;
         description: string;
@@ -5201,7 +4945,7 @@ export declare const OPERATION_TABLE: {
         notes: {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5252,7 +4996,7 @@ export declare const OPERATION_TABLE: {
         notes: {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5303,7 +5047,7 @@ export declare const OPERATION_TABLE: {
         notes: {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5348,7 +5092,7 @@ export declare const OPERATION_TABLE: {
         notes: {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5434,7 +5178,7 @@ export declare const OPERATION_TABLE: {
         notes: {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5515,7 +5259,7 @@ export declare const OPERATION_TABLE: {
         notes: {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5551,7 +5295,7 @@ export declare const OPERATION_TABLE: {
         notes: {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5583,7 +5327,7 @@ export declare const OPERATION_TABLE: {
         notes: {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5622,7 +5366,7 @@ export declare const OPERATION_TABLE: {
         notes: (string | {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5667,7 +5411,7 @@ export declare const OPERATION_TABLE: {
         notes: (string | {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5716,7 +5460,7 @@ export declare const OPERATION_TABLE: {
         notes: (string | {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5761,7 +5505,7 @@ export declare const OPERATION_TABLE: {
         notes: (string | {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5810,7 +5554,7 @@ export declare const OPERATION_TABLE: {
         notes: (string | {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -5855,7 +5599,7 @@ export declare const OPERATION_TABLE: {
         notes: (string | {
             code: "unknown_metric" | "unknown_dimension" | "unknown_meter" | "unknown_environment" | "unknown_release" | "range_too_large" | "too_many_groups" | "budget_exceeded" | "query_limit_exceeded" | "forbidden_field" | "forbidden_permission" | "not_yet_complete" | "allowed_only" | "customers_partially_identified" | "unsupported_query" | "analytics_unavailable" | "unknown_step" | "mixed_step_sources";
             message: string;
-            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "change_set:propose" | "change_set:read" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
+            missing_permissions?: ("agent:configure" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "agent:read" | "analytics_retention:update" | "analytics:read" | "billing:read" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:read" | "auth_context:issue" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "account_erasure:request" | "account_erasure:read" | "personal_data:export" | "platform_legal:read" | "platform_legal:accept" | "business:create" | "business:compile" | "business:delete" | "business:docs_update" | "business:rbac_update" | "business:cors_update" | "business:preview_env_update" | "business:publish" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:ownership_transfer" | "organization:read" | "organization:manage_networks" | "organization:manage_billing" | "organization_role:read" | "organization_role:create" | "organization_role:update" | "organization_role:delete" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "plan:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             did_you_mean: string[];
             valid_values: string[];
             steps?: {
@@ -6056,7 +5800,6 @@ export declare const OPERATION_TABLE: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -6070,7 +5813,6 @@ export declare const OPERATION_TABLE: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, false>;
@@ -6089,7 +5831,6 @@ export declare const OPERATION_TABLE: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -6103,7 +5844,6 @@ export declare const OPERATION_TABLE: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, false>;
@@ -6122,7 +5862,6 @@ export declare const OPERATION_TABLE: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -6136,7 +5875,6 @@ export declare const OPERATION_TABLE: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, false>;

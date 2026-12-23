@@ -156,7 +156,6 @@ export declare const agentOperations: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -170,7 +169,6 @@ export declare const agentOperations: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, false>;
@@ -187,7 +185,6 @@ export declare const agentOperations: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -201,7 +198,6 @@ export declare const agentOperations: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, false>;
@@ -218,7 +214,6 @@ export declare const agentOperations: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -232,7 +227,6 @@ export declare const agentOperations: {
         };
         severity: string;
         status: string;
-        changeSetId: string | null;
         createdAt: string;
         updatedAt: string;
     }, false>;

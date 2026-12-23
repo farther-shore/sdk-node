@@ -159,7 +159,7 @@ export declare const platformOperations: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -180,11 +180,6 @@ export declare const platformOperations: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -204,7 +199,7 @@ export declare const platformOperations: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -225,11 +220,6 @@ export declare const platformOperations: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -252,7 +242,7 @@ export declare const platformOperations: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -273,11 +263,6 @@ export declare const platformOperations: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -297,7 +282,7 @@ export declare const platformOperations: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -318,11 +303,6 @@ export declare const platformOperations: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -346,7 +326,7 @@ export declare const platformOperations: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -367,11 +347,6 @@ export declare const platformOperations: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {
@@ -391,7 +366,7 @@ export declare const platformOperations: {
     }, {
         name: string;
         trigger: {
-            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "change_set.created" | "change_set.approved" | "change_set.applied" | "change_set.rolled_back" | "change_set.cancelled" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
+            eventType: "subscription.created" | "subscription.updated" | "subscription.canceled" | "payment.succeeded" | "payment.failed" | "entitlement.changed" | "usage.threshold_reached" | "balance.low" | "balance.exhausted" | "customer.created" | "customer.deleted" | "customer.member.added" | "customer.member.updated" | "customer.member.removed" | "authz.decision" | "repo.changed" | "automation.rule_fired" | "automation.action_succeeded" | "automation.action_failed" | "automation.action_denied" | "automation.notification" | "access_request.created" | "access_request.resolved" | "build.failed" | "product.published" | "pr.review_posted" | "webhook_endpoint.paused" | "api_key.created" | "api_key.revoked" | "api_key.rotated" | "member.invited" | "member.added" | "member.role_changed" | "member.removed" | "release.published" | "release.rolled_back" | "frontend.activated" | "build.queued" | "build.started" | "build.succeeded" | "build.cancelled" | "build.superseded" | "build.cache_hit" | "preview.created" | "preview.deleted" | "segment.entered" | "segment.exited" | "message.queued" | "message.sent" | "message.delivered" | "message.bounced" | "message.complained" | "message.opened" | "message.clicked" | "message.unsubscribed" | "notification_preference.updated" | "operator.data_accessed" | "customer.erased" | "metric.threshold_crossed" | "webhook.delivery_failed" | "meter.renamed" | "plan.version_published" | "usage_unit.rebased" | "analytics.retention_changed";
             filter?: {
                 subjectType?: string;
                 subjectId?: string;
@@ -412,11 +387,6 @@ export declare const platformOperations: {
             kind: "create_notification";
             level: "info" | "warning" | "critical";
             message: string;
-        } | {
-            kind: "propose_change_set";
-            intent: string;
-            roleKey: string;
-            permissions: string[];
         } | {
             kind: "notify_audience";
             audience: {

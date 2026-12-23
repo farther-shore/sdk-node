@@ -155,6 +155,24 @@ export interface FartherShoreApi {
             readonly update: Method<"analytics.retention.update">;
         };
     };
+    readonly applyTimeline: {
+        /**
+         * List a business's Apply Timeline: repo-triggered manifest applies (PRs, pushes, releases), checks, semantic diffs, and apply phases
+         *
+         * List a business's Apply Timeline: repo-triggered manifest applies (PRs, pushes, releases), checks, semantic diffs, and apply phases.
+         *
+         * Operation `apply_timeline.list` · read · requires `apply_timeline:read`.
+         */
+        readonly list: Method<"applyTimeline.list">;
+        /**
+         * Inspect one Apply Timeline entry by id, release tag, PR number, branch, or commit SHA
+         *
+         * Inspect one Apply Timeline entry by id, release tag, PR number, branch, or commit SHA.
+         *
+         * Operation `apply_timeline.read` · read · requires `apply_timeline:read`.
+         */
+        readonly read: Method<"applyTimeline.read">;
+    };
     readonly auditLogs: {
         readonly business: {
             /**
@@ -331,7 +349,7 @@ export interface FartherShoreApi {
         /**
          * Show one bulletin post (full body + data payload)
          *
-         * One bulletin post in full: markdown body, the dataJson payload backing the claim, and for change requests the referenced ChangeSet id + proposal. Read-only.
+         * One bulletin post in full: markdown body, and the dataJson payload backing the claim. Read-only.
          *
          * Operation `bulletin.read` · read · requires `bulletin:read`.
          */
@@ -553,58 +571,6 @@ export interface FartherShoreApi {
              * Operation `business.subdomain_availability.read` · read · requires `business:read`.
              */
             readonly read: Method<"businesses.subdomainAvailability.read">;
-        };
-    };
-    readonly changeSets: {
-        /**
-         * Simulate + store a preview on a proposed ChangeSet (rides the propose authority)
-         *
-         * Simulate the impact of a proposed ChangeSet and store the preview (Agent Proposal Flow). Enforced by the same authority as propose — there is no separate preview permission. Read-shaped but writes the stored simulation; does not apply the change.
-         *
-         * Operation `change_set.preview` · write · requires `change_set:propose` · reconcile an unknown outcome with `change_set.proposal_read`.
-         */
-        readonly preview: Method<"changeSets.preview">;
-        /**
-         * List governed ChangeSets proposed against a subscriber
-         *
-         * List governed ChangeSets proposed against a subscriber (Agent Proposal Flow). Read-only; use it to discover proposal ids + their status before previewing.
-         *
-         * Operation `change_set.proposal_list` · read · requires `change_set:read` · cursor pagination.
-         */
-        readonly proposalList: Method<"changeSets.proposalList">;
-        /**
-         * Read one governed ChangeSet proposed against a subscriber
-         *
-         * Read one governed ChangeSet proposed against a subscriber (Agent Proposal Flow) — its operations, risk, simulation, approvals, and status. Read-only.
-         *
-         * Operation `change_set.proposal_read` · read · requires `change_set:read`.
-         */
-        readonly proposalRead: Method<"changeSets.proposalRead">;
-        /**
-         * Propose a governed ChangeSet against a subscriber (agent/builder proposer; a human approves + applies in the portal)
-         *
-         * Propose a governed ChangeSet against a subscriber's live RBAC state (Agent Proposal Flow). Creates a DRAFT proposal that a HUMAN in the subscriber org must preview, approve, and apply in the portal — an agent can propose but never self-approve or apply. Operate-class live-state action; does not edit repo-authored business behavior.
-         *
-         * Operation `change_set.propose` · write · requires `change_set:propose` · supports `dryRun` · reconcile an unknown outcome with `change_set.proposal_list`.
-         */
-        readonly propose: Method<"changeSets.propose">;
-        readonly timeline: {
-            /**
-             * List a business's Apply Timeline: repo-triggered manifest applies (PRs, pushes, releases), checks, semantic diffs, and apply phases
-             *
-             * List a business's Apply Timeline: repo-triggered manifest applies (PRs, pushes, releases), checks, semantic diffs, and apply phases.
-             *
-             * Operation `apply_timeline.list` · read · requires `apply_timeline:read`.
-             */
-            readonly list: Method<"changeSets.timeline.list">;
-            /**
-             * Inspect one Apply Timeline entry by id, release tag, PR number, branch, or commit SHA
-             *
-             * Inspect one Apply Timeline entry by id, release tag, PR number, branch, or commit SHA.
-             *
-             * Operation `apply_timeline.read` · read · requires `apply_timeline:read`.
-             */
-            readonly read: Method<"changeSets.timeline.read">;
         };
     };
     readonly consumers: {

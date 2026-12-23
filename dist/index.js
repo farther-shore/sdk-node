@@ -48,13 +48,12 @@ var PLATFORM_PERMISSION_NAMES = [
   "business_variable:read",
   "business_variable:revoke",
   "business_variable:rotate",
-  "change_set:propose",
-  "change_set:read",
   "consumer:block",
   "consumer:migrate_latest",
   "consumer:read",
   "consumer:remove",
   "consumer:roles_assign",
+  "customer_notice:send",
   "denial:read",
   "environment:create",
   "environment:delete",
@@ -463,18 +462,6 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: OWNER_ADMIN,
     delegation: "maker_token"
   }),
-  "change_set:propose": permission("change_set:propose", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "change_set:read": permission("change_set:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
   "consumer:block": permission("consumer:block", {
     effect: "write",
     allowedTargetKinds: BUSINESS,
@@ -504,6 +491,14 @@ var PLATFORM_PERMISSION_CATALOG = {
     allowedTargetKinds: BUSINESS,
     defaultRoles: OWNER_ADMIN,
     delegation: "maker_token"
+  }),
+  // Emails every customer, whatever their preferences, and cannot be undone.
+  "customer_notice:send": permission("customer_notice:send", {
+    effect: "write",
+    allowedTargetKinds: BUSINESS,
+    defaultRoles: OWNER_ADMIN,
+    humanOnly: true,
+    delegation: "browser_only"
   }),
   "denial:read": permission("denial:read", {
     effect: "read",
@@ -979,7 +974,7 @@ var TEAM_ADMINISTRATION_IN_DASHBOARD = {
 var WEBHOOKS_DOMAIN = "webhooks";
 var PROMO_CODES_DOMAIN = "promo-codes";
 var VARIABLES_DOMAIN = "variables";
-var CHANGE_SETS_DOMAIN = "change-sets";
+var APPLY_TIMELINE_DOMAIN = "apply-timeline";
 var REPO_AUTHORED = (declaration) => ({
   reason: "repo_authored",
   detail: `Declare ${declaration} in the business repo's business/ folder and push \u2014 the platform applies it.`
@@ -1097,116 +1092,19 @@ var PLATFORM_OPERATION_DEFINITIONS = [
       detail: "POST /portal/businesses/:businessId/me/balance-top-up \u2014 a signed-in subscriber with invoice:pay starts Stripe Checkout from its own portal. Use the public Frontend SDK fs.core() handoff documented in /cookbook/prepaid-credits; builder CLI credentials cannot act as the subscriber."
     }
   },
-  // ── governed ChangeSets: TWO PLANES, one grammar ──────────────────────────
-  //
-  // A governed ChangeSet is reachable from two different sides, by two
-  // different principals, over two different route trees. The opKeys say WHICH
-  // plane, so an agent reading this catalog can never mistake one for the other:
-  //
-  //   BUILDER plane — /businesses/:id/consumers/:subscriberId/change-sets
-  //     Principal: the builder / a maker-token agent. Verbs: propose, preview,
-  //     portal-less list + read. Keys: `change_set.propose`,
-  //     `change_set.preview`, `change_set.proposal_list`,
-  //     `change_set.proposal_read`. ALL FOUR have a CLI command
-  //     (`farthershore proposals create|preview|list|get`).
-  //
-  //   SUBSCRIBER-PORTAL plane — /portal/businesses/:id/me/change-sets/*
-  //     Principal: a human in the SUBSCRIBER org, in a Clerk portal session,
-  //     holding subscriber-plane `change_set:*` permissions. Keys:
-  //     `change_set.portal_list`, `change_set.portal_read`, and the four
-  //     decision verbs. NONE has a CLI command, and none should: the builder's
-  //     maker token cannot act as the subscriber.
-  //
-  // (`change_set.portal_list` / `.portal_read` were named `change_set.list` /
-  // `.read` until the Apply Timeline rename moved the manifest-plane read-model
-  // onto its own `apply_timeline.*` keys — which left the bare names reading as
-  // if they were the builder-plane list/read they are not.)
-  {
-    key: "change_set.portal_list",
-    class: "operate",
-    domain: CHANGE_SETS_DOMAIN,
-    // The `.portal_list` suffix defeats the CLI catalog's `.list` heuristic,
-    // so the read is declared (same below).
-    sideEffect: "read",
-    unavailable: {
-      reason: "subscriber_portal",
-      detail: "GET /portal/businesses/:id/me/change-sets \u2014 the subscriber org's own view of its ChangeSets, reached in the portal. The builder-plane equivalent IS a command: `farthershore proposals list` (change_set.proposal_list)."
-    }
-  },
-  {
-    key: "change_set.portal_read",
-    class: "operate",
-    domain: CHANGE_SETS_DOMAIN,
-    sideEffect: "read",
-    unavailable: {
-      reason: "subscriber_portal",
-      detail: "GET /portal/businesses/:id/me/change-sets/:changeSetId \u2014 the subscriber's own detail view. The builder-plane equivalent IS a command: `farthershore proposals get` (change_set.proposal_read)."
-    }
-  },
   // apply_timeline.list/read: the MANIFEST-plane read-model (repo-triggered
   // apply history — PR validations, pushes, releases, checks, semantic diffs,
-  // apply phases). Read-only, operate-class, domain=change-sets (the underlying
-  // surface family). Back the CLI `apply-timeline list/inspect` commands.
-  { key: "apply_timeline.list", class: "operate", domain: CHANGE_SETS_DOMAIN },
-  { key: "apply_timeline.read", class: "operate", domain: CHANGE_SETS_DOMAIN },
-  // Governed ChangeSet DECISIONS (FAR-714 / Evolution control plane). Runtime
-  // operations on live subscriber/environment/business state — never in the
-  // repo manifest — so operate-class. `request_approval` is NOT a separate
-  // operation: it is a sub-step of `propose` and shares its class.
-  //
-  // These four are the product boundary, not a gap: an agent PROPOSES, a human
-  // in the subscriber org APPROVES + APPLIES in the portal (ADR-0013).
+  // apply phases). Read-only, operate-class. Back the CLI
+  // `apply-timeline list/inspect` commands.
   {
-    key: "change_set.approve",
+    key: "apply_timeline.list",
     class: "operate",
-    domain: CHANGE_SETS_DOMAIN,
-    unavailable: {
-      reason: "human_decision",
-      detail: "Sign-off is human/portal-session-only (ADR-0013). Propose with `farthershore proposals create`, then ask a human in the subscriber org to approve it in the portal."
-    }
+    domain: APPLY_TIMELINE_DOMAIN
   },
   {
-    key: "change_set.apply",
+    key: "apply_timeline.read",
     class: "operate",
-    domain: CHANGE_SETS_DOMAIN,
-    unavailable: {
-      reason: "human_decision",
-      detail: "Execution of a governed ChangeSet is human/portal-session-only (ADR-0013). Poll `farthershore proposals get` for the status a human's apply produces."
-    }
-  },
-  {
-    key: "change_set.rollback",
-    class: "operate",
-    domain: CHANGE_SETS_DOMAIN,
-    unavailable: {
-      reason: "human_decision",
-      detail: "Reverting an applied ChangeSet is human/portal-session-only (ADR-0013). Ask a human in the subscriber org to roll it back in the portal."
-    }
-  },
-  {
-    key: "change_set.cancel",
-    class: "operate",
-    domain: CHANGE_SETS_DOMAIN,
-    unavailable: {
-      reason: "human_decision",
-      detail: "Cancelling a governed ChangeSet is human/portal-session-only (ADR-0013), reserved for the proposer or an approver in the portal."
-    }
-  },
-  // Agent Proposal Flow — the BUILDER-plane (maker/agent) governed proposal
-  // surface. `preview` is enforced by change_set:propose (there is no preview
-  // verb), but it IS a distinct CLI command, so it gets its own
-  // operation key. All four back `farthershore proposals create|preview|list|get`.
-  { key: "change_set.propose", class: "operate", domain: CHANGE_SETS_DOMAIN },
-  { key: "change_set.preview", class: "operate", domain: CHANGE_SETS_DOMAIN },
-  {
-    key: "change_set.proposal_list",
-    class: "operate",
-    domain: CHANGE_SETS_DOMAIN
-  },
-  {
-    key: "change_set.proposal_read",
-    class: "operate",
-    domain: CHANGE_SETS_DOMAIN
+    domain: APPLY_TIMELINE_DOMAIN
   },
   { key: "business.delete", class: "operate", domain: "businesses" },
   {
@@ -1340,7 +1238,7 @@ var PLATFORM_OPERATION_DEFINITIONS = [
     domain: "consumers",
     unavailable: {
       reason: "subscriber_portal",
-      detail: "/portal/businesses/:id/me/rbac/roles \u2014 the subscriber org authors its own roles in its portal (/settings/team). The builder manages the same rows from the builder plane with `farthershore consumers rbac roles list|create|update|delete` (consumer.read / consumer.role.create|update|delete); a role change the subscriber must approve goes through `farthershore proposals create`."
+      detail: "/portal/businesses/:id/me/rbac/roles \u2014 the subscriber org authors its own roles in its portal (/settings/team). The builder manages the same rows from the builder plane with `farthershore consumers rbac roles list|create|update|delete` (consumer.read / consumer.role.create|update|delete)."
     }
   },
   // Builder-plane Managed RBAC for ONE subscriber. One key per verb so the
@@ -2155,22 +2053,6 @@ var AGENT_OPERATION_AUTHORIZATIONS = {
     permission: "business_variable:revoke",
     targetKind: "business"
   },
-  "change_set.preview": {
-    permission: "change_set:propose",
-    targetKind: "business"
-  },
-  "change_set.proposal_list": {
-    permission: "change_set:read",
-    targetKind: "business"
-  },
-  "change_set.proposal_read": {
-    permission: "change_set:read",
-    targetKind: "business"
-  },
-  "change_set.propose": {
-    permission: "change_set:propose",
-    targetKind: "business"
-  },
   "consumer.block": { permission: "consumer:block", targetKind: "business" },
   "consumer.migrate_latest": {
     permission: "consumer:migrate_latest",
@@ -2911,37 +2793,6 @@ var SPECS = {
     oneTimeSecret: false,
     preview: false
   },
-  "change_set.propose": {
-    summary: "Propose a governed ChangeSet against a subscriber (agent/builder proposer; a human approves + applies in the portal)",
-    description: "Propose a governed ChangeSet against a subscriber's live RBAC state (Agent Proposal Flow). Creates a DRAFT proposal that a HUMAN in the subscriber org must preview, approve, and apply in the portal \u2014 an agent can propose but never self-approve or apply. Operate-class live-state action; does not edit repo-authored business behavior.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: true,
-    reconcile: { op: "change_set.proposal_list" }
-  },
-  "change_set.preview": {
-    summary: "Simulate + store a preview on a proposed ChangeSet (rides the propose authority)",
-    description: "Simulate the impact of a proposed ChangeSet and store the preview (Agent Proposal Flow). Enforced by the same authority as propose \u2014 there is no separate preview permission. Read-shaped but writes the stored simulation; does not apply the change.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
-    reconcile: { op: "change_set.proposal_read" }
-  },
-  "change_set.proposal_list": {
-    summary: "List governed ChangeSets proposed against a subscriber",
-    description: "List governed ChangeSets proposed against a subscriber (Agent Proposal Flow). Read-only; use it to discover proposal ids + their status before previewing.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
-    pagination: "cursor"
-  },
-  "change_set.proposal_read": {
-    summary: "Read one governed ChangeSet proposed against a subscriber",
-    description: "Read one governed ChangeSet proposed against a subscriber (Agent Proposal Flow) \u2014 its operations, risk, simulation, approvals, and status. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
-  },
   "plan.read": {
     summary: "List plans for a business",
     description: "List a business's pricing plans (read-only). Plans are managed as code in the business's GitHub repo \u2014 to add/change/remove a plan, edit business/ and push; this tool only reads the current state. Without environmentId the PRODUCTION plans are returned; pass environmentId to see what a preview environment serves. Pass the business id from fs_business_list.",
@@ -3205,7 +3056,7 @@ var SPECS = {
   },
   "bulletin.read": {
     summary: "Show one bulletin post (full body + data payload)",
-    description: "One bulletin post in full: markdown body, the dataJson payload backing the claim, and for change requests the referenced ChangeSet id + proposal. Read-only.",
+    description: "One bulletin post in full: markdown body, and the dataJson payload backing the claim. Read-only.",
     destructive: false,
     oneTimeSecret: false,
     preview: false
@@ -4027,7 +3878,7 @@ var ROOT_NAMESPACES = {
   platform_legal: ["platform", "legal"],
   analytics: ["analytics"],
   activity: ["activity"],
-  apply_timeline: ["changeSets", "timeline"],
+  apply_timeline: ["applyTimeline"],
   auth: ["auth"],
   auth_strategy: ["gateway", "authStrategy"],
   brand: ["businesses", "brand"],
@@ -4442,27 +4293,9 @@ var ERROR_CODES = {
   LOGO_DELETE_FAILED: "LOGO_DELETE_FAILED",
   LOGO_UPLOAD_FAILED: "LOGO_UPLOAD_FAILED",
   INVALID_LOGO_FORMAT: "INVALID_LOGO_FORMAT",
-  // --- Evolution control plane (FAR-714, governed ChangeSets) --------
-  // CHANGE_SET_STALE (409): the ChangeSet's optimistic-concurrency guard
-  //   (a GovernedResourceVersion expectedVersion) no longer matches the
-  //   live resource — it was mutated since the proposer read it. Re-preview.
-  // SIMULATION_STALE (409): apply refused because the attached simulation's
-  //   inputsFingerprint no longer matches current inputs — re-preview so the
-  //   approver reviews the real impact.
-  // SELF_APPROVAL_FORBIDDEN (403): the approver is the proposer and the
-  //   requirement is distinctFromProposer.
-  // HUMAN_APPROVAL_REQUIRED (403): a non-human principal (api key / persona)
-  //   tried to satisfy a humanApproverRequired gate.
-  // GOVERNED_BY_CHANGE_SET (409): a direct write was refused because the
-  //   resource is governed — it must be mutated through a ChangeSet.
-  CHANGE_SET_STALE: "CHANGE_SET_STALE",
-  SIMULATION_STALE: "SIMULATION_STALE",
   // Backend create can have externally visible connector state before a
   // handoff/rollback failure. Reconcile current state before repeating.
-  BACKEND_PROVISIONING_OUTCOME_UNKNOWN: "BACKEND_PROVISIONING_OUTCOME_UNKNOWN",
-  SELF_APPROVAL_FORBIDDEN: "SELF_APPROVAL_FORBIDDEN",
-  HUMAN_APPROVAL_REQUIRED: "HUMAN_APPROVAL_REQUIRED",
-  GOVERNED_BY_CHANGE_SET: "GOVERNED_BY_CHANGE_SET"
+  BACKEND_PROVISIONING_OUTCOME_UNKNOWN: "BACKEND_PROVISIONING_OUTCOME_UNKNOWN"
 };
 var RUNTIME_ERROR_CODE_TO_ERROR_CODE = {
   // Credential / token presentation faults → UNAUTHORIZED (401).
@@ -4892,6 +4725,39 @@ var analyticsOperations = {
   })
 };
 
+// src/operations/apply-timeline.ts
+var listTimeline = (ctx, { businessId, env }) => send(
+  ctx,
+  "GET",
+  withQuery(`/businesses/${seg(businessId)}/apply-timeline`, { env })
+);
+function selectTimelineEntry(entries, selector) {
+  return entries.find((entry) => entry.id === selector) ?? entries.find((entry) => entry.releaseTag === selector) ?? entries.find(
+    (entry) => entry.prNumber !== null && String(entry.prNumber) === selector
+  ) ?? entries.find((entry) => entry.branch === selector) ?? entries.find((entry) => entry.commitSha.startsWith(selector));
+}
+var applyTimelineOperations = {
+  "applyTimeline.list": operation({
+    op: "apply_timeline.list",
+    run: listTimeline
+  }),
+  "applyTimeline.read": operation({
+    op: "apply_timeline.read",
+    run: async (ctx, { businessId, env, selector }) => {
+      const { data } = await listTimeline(ctx, { businessId, env });
+      const entry = selectTimelineEntry(data, selector);
+      if (!entry) {
+        throw new FartherShoreError(
+          `Apply timeline entry ${selector} was not found.`,
+          404,
+          { code: "APPLY_TIMELINE_ENTRY_NOT_FOUND", retryable: false }
+        );
+      }
+      return entry;
+    }
+  })
+};
+
 // src/operations/audit-notifications.ts
 var orgAudit = (organizationId) => `/builder/organizations/${seg(organizationId)}`;
 var businessAudit = (organizationId, businessId) => `${orgAudit(organizationId)}/businesses/${seg(businessId)}`;
@@ -5301,85 +5167,6 @@ var businessOperations = {
   "businesses.rbac.subjects.read": operation({
     op: "rbac.subjects.read",
     run: (ctx, { businessId }) => send(ctx, "GET", `${business(businessId)}/rbac/subjects`)
-  })
-};
-
-// src/operations/change-sets.ts
-var changeSets = (businessId, subscriberId) => `/businesses/${seg(businessId)}/consumers/${seg(subscriberId)}/change-sets`;
-var listTimeline = (ctx, { businessId, env }) => send(
-  ctx,
-  "GET",
-  withQuery(`/businesses/${seg(businessId)}/apply-timeline`, { env })
-);
-function selectTimelineEntry(entries, selector) {
-  return entries.find((entry) => entry.id === selector) ?? entries.find((entry) => entry.releaseTag === selector) ?? entries.find(
-    (entry) => entry.prNumber !== null && String(entry.prNumber) === selector
-  ) ?? entries.find((entry) => entry.branch === selector) ?? entries.find((entry) => entry.commitSha.startsWith(selector));
-}
-var changeSetOperations = {
-  "changeSets.timeline.list": operation({
-    op: "apply_timeline.list",
-    run: listTimeline
-  }),
-  "changeSets.timeline.read": operation({
-    op: "apply_timeline.read",
-    run: async (ctx, { businessId, env, selector }) => {
-      const { data } = await listTimeline(ctx, { businessId, env });
-      const entry = selectTimelineEntry(data, selector);
-      if (!entry) {
-        throw new FartherShoreError(
-          `Apply timeline entry ${selector} was not found.`,
-          404,
-          { code: "APPLY_TIMELINE_ENTRY_NOT_FOUND", retryable: false }
-        );
-      }
-      return entry;
-    }
-  }),
-  "changeSets.propose": previewOperation({
-    op: "change_set.propose",
-    run: (ctx, { businessId, subscriberId, env, ...body }) => send(
-      ctx,
-      "POST",
-      withQuery(changeSets(businessId, subscriberId), { env }),
-      body
-    )
-  }),
-  // Stores a simulation: a write, never repeated after a lost response.
-  "changeSets.preview": operation({
-    op: "change_set.preview",
-    run: (ctx, { businessId, subscriberId, changeSetId, env }) => send(
-      ctx,
-      "POST",
-      withQuery(
-        `${changeSets(businessId, subscriberId)}/${seg(changeSetId)}/preview`,
-        { env }
-      )
-    )
-  }),
-  "changeSets.proposalList": operation({
-    op: "change_set.proposal_list",
-    run: (ctx, { businessId, subscriberId, env, status, cursor, limit }) => send(
-      ctx,
-      "GET",
-      withQuery(changeSets(businessId, subscriberId), {
-        env,
-        status,
-        cursor,
-        limit: num(limit)
-      })
-    )
-  }),
-  "changeSets.proposalRead": operation({
-    op: "change_set.proposal_read",
-    run: (ctx, { businessId, subscriberId, changeSetId, env }) => send(
-      ctx,
-      "GET",
-      withQuery(
-        `${changeSets(businessId, subscriberId)}/${seg(changeSetId)}`,
-        { env }
-      )
-    )
   })
 };
 
@@ -6212,12 +5999,12 @@ var OPERATION_TABLE = {
   ...analyticsQueryOperations,
   ...activityOperations,
   ...analyticsCatalogOperations,
+  ...applyTimelineOperations,
   ...auditNotificationOperations,
   ...authOperations,
   ...backendOperations,
   ...billingOperations,
   ...businessOperations,
-  ...changeSetOperations,
   ...consumerOperations,
   ...environmentOperations,
   ...frontendOperations,
@@ -6773,7 +6560,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.18.0";
+var SDK_VERSION = "0.19.0";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -6827,7 +6614,7 @@ function supportsReadOnlyDryRun(method, path2) {
   if (method.toUpperCase() !== "POST") return false;
   return /^\/(?:businesses|agent\/v1\/businesses)\/[^/]+\/backends\/?$/.test(
     pathname
-  ) || /^\/businesses\/[^/]+\/publish\/?$/.test(pathname) || /^\/businesses\/[^/]+\/release\/?$/.test(pathname) || /^\/businesses\/[^/]+\/frontend\/rollback\/?$/.test(pathname) || /^\/businesses\/[^/]+\/consumers\/[^/]+\/change-sets\/?$/.test(pathname) || /^\/agent\/v1\/(?:replay|rollback-to-config)\/?$/.test(pathname);
+  ) || /^\/businesses\/[^/]+\/publish\/?$/.test(pathname) || /^\/businesses\/[^/]+\/release\/?$/.test(pathname) || /^\/businesses\/[^/]+\/frontend\/rollback\/?$/.test(pathname) || /^\/agent\/v1\/(?:replay|rollback-to-config)\/?$/.test(pathname);
 }
 function retryPolicyFor(method, path2, options) {
   if (options?.retry === "write") return "write";
@@ -8041,6 +7828,16 @@ var TRACKED_PACKAGES = [
       "0.57.0": {
         summary: "usage limits accept a spend limit on the whole organization",
         breaking: []
+      },
+      "0.58.0": {
+        summary: "adds interactive flows, journeys and charts to managed docs and custom React pages",
+        breaking: []
+      },
+      "0.59.0": {
+        summary: "members can ask for a permission wherever one is missing; billing and security email is shown as always sent",
+        breaking: [
+          "role and component access changes no longer go through a change proposal; the governed error and its messages are removed."
+        ]
       }
     }
   },
@@ -8226,6 +8023,16 @@ var TRACKED_PACKAGES = [
       },
       "0.57.0": {
         summary: "scaffolds named services in Node, Go, Python or Rust and routes chosen webhook events to one backend",
+        breaking: []
+      },
+      "0.62.0": {
+        summary: "required by the current platform; governed change sets are gone",
+        breaking: [
+          "farthershore proposals and its create, preview, list and get commands are removed."
+        ]
+      },
+      "0.62.1": {
+        summary: "notifications help says billing and security email is always sent",
         breaking: []
       },
       "0.60.1": {
