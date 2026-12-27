@@ -155,13 +155,26 @@ function permission(key, definition) {
   const description = definition.effect === "read" ? `View ${humanize(subject)} ${humanize(action)} data through authorized platform surfaces.` : `Perform ${humanize(subject)} ${humanize(action)} operations through authorized platform surfaces.`;
   return { ...definition, domain, title, description };
 }
+var businessAdminWrite = {
+  effect: "write",
+  allowedTargetKinds: BUSINESS,
+  defaultRoles: OWNER_ADMIN,
+  delegation: "maker_token"
+};
+var businessBuilderRead = {
+  effect: "read",
+  allowedTargetKinds: BUSINESS,
+  defaultRoles: BUILDER_ROLES,
+  delegation: "maker_token"
+};
+var organizationAdminBrowserWrite = {
+  effect: "write",
+  allowedTargetKinds: ORGANIZATION,
+  defaultRoles: OWNER_ADMIN,
+  delegation: "browser_only"
+};
 var PLATFORM_PERMISSION_CATALOG = {
-  "agent:configure": permission("agent:configure", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
+  "agent:configure": permission("agent:configure", businessAdminWrite),
   "auth_provider_connection:create": permission("auth_provider_connection:create", {
     effect: "write",
     allowedTargetKinds: BUSINESS,
@@ -186,36 +199,16 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: OWNER_ONLY,
     delegation: "browser_only"
   }),
-  "agent:read": permission("agent:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "analytics_retention:update": permission("analytics_retention:update", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "analytics:read": permission("analytics:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
+  "agent:read": permission("agent:read", businessBuilderRead),
+  "analytics_retention:update": permission("analytics_retention:update", businessAdminWrite),
+  "analytics:read": permission("analytics:read", businessBuilderRead),
   "billing:read": permission("billing:read", {
     effect: "read",
     allowedTargetKinds: BUSINESS,
     defaultRoles: OWNER_ADMIN,
     delegation: "maker_token"
   }),
-  "apply_timeline:read": permission("apply_timeline:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
+  "apply_timeline:read": permission("apply_timeline:read", businessBuilderRead),
   "audit_log:export": permission("audit_log:export", {
     effect: "read",
     allowedTargetKinds: BUSINESS_OR_ORGANIZATION,
@@ -234,70 +227,20 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: BUILDER_ROLES_AND_SUBSCRIBER,
     delegation: "maker_token"
   }),
-  "auth_context:issue": permission("auth_context:issue", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "automation_rule:create": permission("automation_rule:create", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "automation_rule:delete": permission("automation_rule:delete", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "automation_rule:read": permission("automation_rule:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "automation_rule:update": permission("automation_rule:update", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "backend:bind": permission("backend:bind", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "backend:create": permission("backend:create", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "backend:delete": permission("backend:delete", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "backend:read": permission("backend:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
+  "auth_context:issue": permission("auth_context:issue", businessAdminWrite),
+  "automation_rule:create": permission("automation_rule:create", businessAdminWrite),
+  "automation_rule:delete": permission("automation_rule:delete", businessAdminWrite),
+  "automation_rule:read": permission("automation_rule:read", businessBuilderRead),
+  "automation_rule:update": permission("automation_rule:update", businessAdminWrite),
+  "backend:bind": permission("backend:bind", businessAdminWrite),
+  "backend:create": permission("backend:create", businessAdminWrite),
+  "backend:delete": permission("backend:delete", businessAdminWrite),
+  "backend:read": permission("backend:read", businessBuilderRead),
   // CI spec upload (FAR-1490): the one authority a CI maker token needs to
   // push a business's backend spec. Business-targeted, so a token holding it
   // is also limited to the businesses it selects; it carries no plan, price,
   // customer or secret authority.
-  "backend_spec:write": permission("backend_spec:write", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
+  "backend_spec:write": permission("backend_spec:write", businessAdminWrite),
   // Business presentation and the organization's seller details.
   "brand:update": permission("brand:update", {
     effect: "write",
@@ -305,24 +248,9 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: OWNER_ADMIN,
     delegation: "maker_token"
   }),
-  "bulletin:ack": permission("bulletin:ack", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "bulletin:read": permission("bulletin:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "bulletin:resolve": permission("bulletin:resolve", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
+  "bulletin:ack": permission("bulletin:ack", businessAdminWrite),
+  "bulletin:read": permission("bulletin:read", businessBuilderRead),
+  "bulletin:resolve": permission("bulletin:resolve", businessAdminWrite),
   "account_erasure:request": permission("account_erasure:request", {
     selfService: true,
     effect: "write",
@@ -382,116 +310,31 @@ var PLATFORM_PERMISSION_CATALOG = {
     humanOnly: true,
     delegation: "browser_only"
   }),
-  "business:docs_update": permission("business:docs_update", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
+  "business:docs_update": permission("business:docs_update", businessAdminWrite),
   // Managed-RBAC enablement — the platform-owned `rbacEnabled` Business flag
   // (PUT /businesses/:id/rbac), a runtime knob like docsEnabled.
-  "business:rbac_update": permission("business:rbac_update", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "business:cors_update": permission("business:cors_update", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "business:preview_env_update": permission("business:preview_env_update", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "business:publish": permission("business:publish", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
+  "business:rbac_update": permission("business:rbac_update", businessAdminWrite),
+  "business:cors_update": permission("business:cors_update", businessAdminWrite),
+  "business:preview_env_update": permission("business:preview_env_update", businessAdminWrite),
+  "business:publish": permission("business:publish", businessAdminWrite),
   "business:read": permission("business:read", {
     effect: "read",
     allowedTargetKinds: BUSINESS_OR_ORGANIZATION,
     defaultRoles: BUILDER_ROLES,
     delegation: "maker_token"
   }),
-  "business_dependents:read": permission("business_dependents:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "business_variable:create": permission("business_variable:create", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "business_variable:delete": permission("business_variable:delete", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "business_variable:operation_read": permission("business_variable:operation_read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "business_variable:read": permission("business_variable:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "business_variable:revoke": permission("business_variable:revoke", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "business_variable:rotate": permission("business_variable:rotate", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "consumer:block": permission("consumer:block", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "consumer:migrate_latest": permission("consumer:migrate_latest", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "consumer:read": permission("consumer:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "consumer:remove": permission("consumer:remove", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "consumer:roles_assign": permission("consumer:roles_assign", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
+  "business_dependents:read": permission("business_dependents:read", businessBuilderRead),
+  "business_variable:create": permission("business_variable:create", businessAdminWrite),
+  "business_variable:delete": permission("business_variable:delete", businessAdminWrite),
+  "business_variable:operation_read": permission("business_variable:operation_read", businessBuilderRead),
+  "business_variable:read": permission("business_variable:read", businessBuilderRead),
+  "business_variable:revoke": permission("business_variable:revoke", businessAdminWrite),
+  "business_variable:rotate": permission("business_variable:rotate", businessAdminWrite),
+  "consumer:block": permission("consumer:block", businessAdminWrite),
+  "consumer:migrate_latest": permission("consumer:migrate_latest", businessAdminWrite),
+  "consumer:read": permission("consumer:read", businessBuilderRead),
+  "consumer:remove": permission("consumer:remove", businessAdminWrite),
+  "consumer:roles_assign": permission("consumer:roles_assign", businessAdminWrite),
   // Emails every customer, whatever their preferences, and cannot be undone.
   "customer_notice:send": permission("customer_notice:send", {
     effect: "write",
@@ -500,54 +343,14 @@ var PLATFORM_PERMISSION_CATALOG = {
     humanOnly: true,
     delegation: "browser_only"
   }),
-  "denial:read": permission("denial:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "environment:create": permission("environment:create", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "environment:delete": permission("environment:delete", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "environment:read": permission("environment:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "frontend:read": permission("frontend:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "frontend:rollback": permission("frontend:rollback", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "git_connection:create": permission("git_connection:create", {
-    effect: "write",
-    allowedTargetKinds: ORGANIZATION,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "browser_only"
-  }),
-  "git_connection:delete": permission("git_connection:delete", {
-    effect: "write",
-    allowedTargetKinds: ORGANIZATION,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "browser_only"
-  }),
+  "denial:read": permission("denial:read", businessBuilderRead),
+  "environment:create": permission("environment:create", businessAdminWrite),
+  "environment:delete": permission("environment:delete", businessAdminWrite),
+  "environment:read": permission("environment:read", businessBuilderRead),
+  "frontend:read": permission("frontend:read", businessBuilderRead),
+  "frontend:rollback": permission("frontend:rollback", businessAdminWrite),
+  "git_connection:create": permission("git_connection:create", organizationAdminBrowserWrite),
+  "git_connection:delete": permission("git_connection:delete", organizationAdminBrowserWrite),
   // Connecting GitHub is a browser-only install handshake, but a person's CLI
   // sign-in may read whether the organization is connected (login setup).
   "git_connection:read": permission("git_connection:read", {
@@ -556,24 +359,14 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: OWNER_ADMIN,
     delegation: "user_session_only"
   }),
-  "git_connection:update": permission("git_connection:update", {
-    effect: "write",
-    allowedTargetKinds: ORGANIZATION,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "browser_only"
-  }),
+  "git_connection:update": permission("git_connection:update", organizationAdminBrowserWrite),
   "knowledge:read": permission("knowledge:read", {
     effect: "read",
     allowedTargetKinds: BUSINESS_OR_SELF,
     defaultRoles: BUILDER_ROLES,
     delegation: "maker_token"
   }),
-  "maker_token:create_org": permission("maker_token:create_org", {
-    effect: "write",
-    allowedTargetKinds: ORGANIZATION,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "browser_only"
-  }),
+  "maker_token:create_org": permission("maker_token:create_org", organizationAdminBrowserWrite),
   "maker_token:read": permission("maker_token:read", {
     effect: "read",
     allowedTargetKinds: ORGANIZATION,
@@ -646,24 +439,9 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: BUILDER_ROLES,
     delegation: "user_session_only"
   }),
-  "organization_role:create": permission("organization_role:create", {
-    effect: "write",
-    allowedTargetKinds: ORGANIZATION,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "browser_only"
-  }),
-  "organization_role:update": permission("organization_role:update", {
-    effect: "write",
-    allowedTargetKinds: ORGANIZATION,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "browser_only"
-  }),
-  "organization_role:delete": permission("organization_role:delete", {
-    effect: "write",
-    allowedTargetKinds: ORGANIZATION,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "browser_only"
-  }),
+  "organization_role:create": permission("organization_role:create", organizationAdminBrowserWrite),
+  "organization_role:update": permission("organization_role:update", organizationAdminBrowserWrite),
+  "organization_role:delete": permission("organization_role:delete", organizationAdminBrowserWrite),
   "organization_bulletin:read": permission("organization_bulletin:read", {
     effect: "read",
     allowedTargetKinds: ORGANIZATION,
@@ -676,12 +454,7 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: BUILDER_ROLES_AND_SUBSCRIBER,
     delegation: "user_session_only"
   }),
-  "organization_invitation:create": permission("organization_invitation:create", {
-    effect: "write",
-    allowedTargetKinds: ORGANIZATION,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "browser_only"
-  }),
+  "organization_invitation:create": permission("organization_invitation:create", organizationAdminBrowserWrite),
   "organization_invitation:list": permission("organization_invitation:list", {
     effect: "read",
     // `self` — invitations sent TO the caller (GET /builder/invitations).
@@ -691,12 +464,7 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: BUILDER_ROLES,
     delegation: "user_session_only"
   }),
-  "organization_invitation:revoke": permission("organization_invitation:revoke", {
-    effect: "write",
-    allowedTargetKinds: ORGANIZATION,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "browser_only"
-  }),
+  "organization_invitation:revoke": permission("organization_invitation:revoke", organizationAdminBrowserWrite),
   "organization_member:list": permission("organization_member:list", {
     effect: "read",
     allowedTargetKinds: ORGANIZATION,
@@ -717,36 +485,11 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: OWNER_ADMIN,
     delegation: "browser_only"
   }),
-  "persona:issue": permission("persona:issue", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "persona:read": permission("persona:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "persona:revoke": permission("persona:revoke", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "persona:rotate": permission("persona:rotate", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "plan:read": permission("plan:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
+  "persona:issue": permission("persona:issue", businessAdminWrite),
+  "persona:read": permission("persona:read", businessBuilderRead),
+  "persona:revoke": permission("persona:revoke", businessAdminWrite),
+  "persona:rotate": permission("persona:rotate", businessAdminWrite),
+  "plan:read": permission("plan:read", businessBuilderRead),
   // Subscriber-RBAC R1 — subscribing the ORG to an external product commits
   // it to spend, so it is a PLATFORM-plane decision: only an org owner, or an
   // admin holding this permission, may create the org's first Subscription to
@@ -767,72 +510,17 @@ var PLATFORM_PERMISSION_CATALOG = {
     // (isBuilderActionGranted); delegation only scopes who can EXERCISE it.
     delegation: "browser_only"
   }),
-  "promo_code:archive": permission("promo_code:archive", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "promo_code:create": permission("promo_code:create", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "promo_code:reactivate": permission("promo_code:reactivate", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "promo_code:read": permission("promo_code:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "promo_code:update": permission("promo_code:update", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "rbac:read": permission("rbac:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "resource_count:report": permission("resource_count:report", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "secret_key:mint": permission("secret_key:mint", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "secret_key:read": permission("secret_key:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "secret_key:revoke": permission("secret_key:revoke", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "secret_key:rotate": permission("secret_key:rotate", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
+  "promo_code:archive": permission("promo_code:archive", businessAdminWrite),
+  "promo_code:create": permission("promo_code:create", businessAdminWrite),
+  "promo_code:reactivate": permission("promo_code:reactivate", businessAdminWrite),
+  "promo_code:read": permission("promo_code:read", businessBuilderRead),
+  "promo_code:update": permission("promo_code:update", businessAdminWrite),
+  "rbac:read": permission("rbac:read", businessBuilderRead),
+  "resource_count:report": permission("resource_count:report", businessAdminWrite),
+  "secret_key:mint": permission("secret_key:mint", businessAdminWrite),
+  "secret_key:read": permission("secret_key:read", businessBuilderRead),
+  "secret_key:revoke": permission("secret_key:revoke", businessAdminWrite),
+  "secret_key:rotate": permission("secret_key:rotate", businessAdminWrite),
   // Permanently closing (deleting) the organization Stripe Connect account
   // is an irreversible, money-adjacent decision kept
   // for a signed-in human owner in the dashboard: no sign-in token,
@@ -860,78 +548,23 @@ var PLATFORM_PERMISSION_CATALOG = {
     defaultRoles: OWNER_ONLY,
     delegation: "user_session_only"
   }),
-  "tax_settings:read": permission("tax_settings:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "tax_settings:update": permission("tax_settings:update", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "usage:read": permission("usage:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "webhook:create": permission("webhook:create", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "webhook:delete": permission("webhook:delete", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
+  "tax_settings:read": permission("tax_settings:read", businessBuilderRead),
+  "tax_settings:update": permission("tax_settings:update", businessAdminWrite),
+  "usage:read": permission("usage:read", businessBuilderRead),
+  "webhook:create": permission("webhook:create", businessAdminWrite),
+  "webhook:delete": permission("webhook:delete", businessAdminWrite),
   "webhook:delivery_payload_read": permission("webhook:delivery_payload_read", {
     effect: "read",
     allowedTargetKinds: BUSINESS,
     defaultRoles: OWNER_ADMIN,
     delegation: "user_session_only"
   }),
-  "webhook:delivery_read": permission("webhook:delivery_read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "webhook:read": permission("webhook:read", {
-    effect: "read",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: BUILDER_ROLES,
-    delegation: "maker_token"
-  }),
-  "webhook:test": permission("webhook:test", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "webhook:update": permission("webhook:update", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "workflow:replay": permission("workflow:replay", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  }),
-  "workflow:rollback": permission("workflow:rollback", {
-    effect: "write",
-    allowedTargetKinds: BUSINESS,
-    defaultRoles: OWNER_ADMIN,
-    delegation: "maker_token"
-  })
+  "webhook:delivery_read": permission("webhook:delivery_read", businessBuilderRead),
+  "webhook:read": permission("webhook:read", businessBuilderRead),
+  "webhook:test": permission("webhook:test", businessAdminWrite),
+  "webhook:update": permission("webhook:update", businessAdminWrite),
+  "workflow:replay": permission("workflow:replay", businessAdminWrite),
+  "workflow:rollback": permission("workflow:rollback", businessAdminWrite)
 };
 {
   const keys = Object.keys(PLATFORM_PERMISSION_CATALOG);
@@ -1793,649 +1426,214 @@ var MAKER_TOKEN_CREATE_ORG_PERMISSION = "maker_token:create_org";
 var MAKER_TOKEN_REVOKE_ORG_PERMISSION = "maker_token:revoke_org";
 var BUSINESS_READ_PERMISSION = "business:read";
 var LOCAL_REPOSITORY_WRITE_PERMISSION = "local_repository:write";
+var forTarget = (targetKind) => (permission2) => ({ permission: permission2, targetKind });
+var onBusiness = forTarget("business");
+var onOrganization = forTarget("organization");
+var onSelf = forTarget("self");
+var onLocalRepository = forTarget("local_repository");
+var ANALYTICS_READ_PERMISSION = "analytics:read";
+var CONSUMER_ROLES_ASSIGN_PERMISSION = "consumer:roles_assign";
+var ORGANIZATION_MANAGE_NETWORKS_PERMISSION = "organization:manage_networks";
+var PERSONA_ISSUE_PERMISSION = "persona:issue";
 var AGENT_OPERATION_AUTHORIZATIONS = {
-  "account_erasure.request": {
-    permission: "account_erasure:request",
-    targetKind: "self"
-  },
-  "account_erasure.read": {
-    permission: "account_erasure:read",
-    targetKind: "self"
-  },
-  "personal_data.export": {
-    permission: "personal_data:export",
-    targetKind: "self"
-  },
-  "platform_legal.read": {
-    permission: "platform_legal:read",
-    targetKind: "self"
-  },
-  "platform_legal.accept": {
-    permission: "platform_legal:accept",
-    targetKind: "self"
-  },
-  "auth.context.issue": {
-    permission: "auth_context:issue",
-    targetKind: "business"
-  },
-  "auth.context.read": {
-    permission: "auth_context:read",
-    targetKind: "self"
-  },
-  "org_maker_token.create": {
-    permission: MAKER_TOKEN_CREATE_ORG_PERMISSION,
-    targetKind: "organization"
-  },
-  "org_maker_token.list": {
-    permission: "maker_token:read",
-    targetKind: "organization"
-  },
-  "org_maker_token.permission_catalog.read": {
-    permission: "maker_token:read",
-    targetKind: "organization"
-  },
-  "org_maker_token.update": {
-    permission: MAKER_TOKEN_CREATE_ORG_PERMISSION,
-    targetKind: "organization"
-  },
-  "org_maker_token.rotate": {
-    permission: MAKER_TOKEN_CREATE_ORG_PERMISSION,
-    targetKind: "organization"
-  },
-  "org_maker_token.revoke": {
-    permission: MAKER_TOKEN_REVOKE_ORG_PERMISSION,
-    targetKind: "organization"
-  },
-  "git_connection.create": {
-    permission: "git_connection:create",
-    targetKind: "organization"
-  },
-  "git_connection.delete": {
-    permission: "git_connection:delete",
-    targetKind: "organization"
-  },
-  "git_connection.read": {
-    permission: "git_connection:read",
-    targetKind: "organization"
-  },
-  "git_connection.update": {
-    permission: "git_connection:update",
-    targetKind: "organization"
-  },
-  "stripe_connection.payout.update": {
-    permission: "stripe_connection:create",
-    targetKind: "organization"
-  },
-  "stripe_connection.close": {
-    permission: "stripe_connection:close",
-    targetKind: "organization"
-  },
-  "stripe_connection.create": {
-    permission: "stripe_connection:create",
-    targetKind: "organization"
-  },
-  "stripe_connection.read": {
-    permission: "stripe_connection:read",
-    targetKind: "organization"
-  },
-  "agents.disable": { permission: "agent:configure", targetKind: "business" },
-  "agents.enable": { permission: "agent:configure", targetKind: "business" },
-  "agents.list": { permission: "agent:read", targetKind: "business" },
-  "agents.runs.show": { permission: "agent:read", targetKind: "business" },
-  "agents.status": { permission: "agent:read", targetKind: "business" },
-  "activity.list": { permission: "analytics:read", targetKind: "business" },
-  "activity.retrieve": { permission: "analytics:read", targetKind: "business" },
-  "activity.trace": { permission: "analytics:read", targetKind: "business" },
-  "analytics.requests": {
-    permission: "analytics:read",
-    targetKind: "business"
-  },
-  "analytics.query": { permission: "analytics:read", targetKind: "business" },
-  "analytics.funnel": { permission: "analytics:read", targetKind: "business" },
-  "analytics.cohorts": { permission: "analytics:read", targetKind: "business" },
-  "analytics.retention.read": {
-    permission: "analytics:read",
-    targetKind: "business"
-  },
-  "analytics.retention.update": {
-    permission: "analytics_retention:update",
-    targetKind: "business"
-  },
-  "analytics.catalog": { permission: "analytics:read", targetKind: "business" },
-  "apply_timeline.list": {
-    permission: "apply_timeline:read",
-    targetKind: "business"
-  },
-  "apply_timeline.read": {
-    permission: "apply_timeline:read",
-    targetKind: "business"
-  },
-  "audit_log.export": {
-    permission: "audit_log:export",
-    targetKind: "organization"
-  },
-  "audit_log.read": {
-    permission: "audit_log:read",
-    targetKind: "organization"
-  },
-  "audit_log.business.read": {
-    permission: "audit_log:read",
-    targetKind: "business"
-  },
-  "audit_log.business.export": {
-    permission: "audit_log:export",
-    targetKind: "business"
-  },
-  "backend.bind": { permission: "backend:bind", targetKind: "business" },
-  "backend.create": { permission: "backend:create", targetKind: "business" },
-  "backend.delete": { permission: "backend:delete", targetKind: "business" },
-  "backend.read": { permission: "backend:read", targetKind: "business" },
-  "automation_rule.create": {
-    permission: "automation_rule:create",
-    targetKind: "business"
-  },
-  "automation_rule.delete": {
-    permission: "automation_rule:delete",
-    targetKind: "business"
-  },
-  "automation_rule.read": {
-    permission: "automation_rule:read",
-    targetKind: "business"
-  },
-  "automation_rule.update": {
-    permission: "automation_rule:update",
-    targetKind: "business"
-  },
-  "bulletin.ack": { permission: "bulletin:ack", targetKind: "business" },
-  "bulletin.list": { permission: "bulletin:read", targetKind: "business" },
-  "bulletin.read": { permission: "bulletin:read", targetKind: "business" },
-  "bulletin.resolve": {
-    permission: "bulletin:resolve",
-    targetKind: "business"
-  },
-  "business.create": {
-    permission: "business:create",
-    targetKind: "organization"
-  },
-  "business.compile": {
-    permission: "business:compile",
-    targetKind: "business"
-  },
+  "account_erasure.request": onSelf("account_erasure:request"),
+  "account_erasure.read": onSelf("account_erasure:read"),
+  "personal_data.export": onSelf("personal_data:export"),
+  "platform_legal.read": onSelf("platform_legal:read"),
+  "platform_legal.accept": onSelf("platform_legal:accept"),
+  "auth.context.issue": onBusiness("auth_context:issue"),
+  "auth.context.read": onSelf("auth_context:read"),
+  "org_maker_token.create": onOrganization(MAKER_TOKEN_CREATE_ORG_PERMISSION),
+  "org_maker_token.list": onOrganization("maker_token:read"),
+  "org_maker_token.permission_catalog.read": onOrganization("maker_token:read"),
+  "org_maker_token.update": onOrganization(MAKER_TOKEN_CREATE_ORG_PERMISSION),
+  "org_maker_token.rotate": onOrganization(MAKER_TOKEN_CREATE_ORG_PERMISSION),
+  "org_maker_token.revoke": onOrganization(MAKER_TOKEN_REVOKE_ORG_PERMISSION),
+  "git_connection.create": onOrganization("git_connection:create"),
+  "git_connection.delete": onOrganization("git_connection:delete"),
+  "git_connection.read": onOrganization("git_connection:read"),
+  "git_connection.update": onOrganization("git_connection:update"),
+  "stripe_connection.payout.update": onOrganization("stripe_connection:create"),
+  "stripe_connection.close": onOrganization("stripe_connection:close"),
+  "stripe_connection.create": onOrganization("stripe_connection:create"),
+  "stripe_connection.read": onOrganization("stripe_connection:read"),
+  "agents.disable": onBusiness("agent:configure"),
+  "agents.enable": onBusiness("agent:configure"),
+  "agents.list": onBusiness("agent:read"),
+  "agents.runs.show": onBusiness("agent:read"),
+  "agents.status": onBusiness("agent:read"),
+  "activity.list": onBusiness(ANALYTICS_READ_PERMISSION),
+  "activity.retrieve": onBusiness(ANALYTICS_READ_PERMISSION),
+  "activity.trace": onBusiness(ANALYTICS_READ_PERMISSION),
+  "analytics.requests": onBusiness(ANALYTICS_READ_PERMISSION),
+  "analytics.query": onBusiness(ANALYTICS_READ_PERMISSION),
+  "analytics.funnel": onBusiness(ANALYTICS_READ_PERMISSION),
+  "analytics.cohorts": onBusiness(ANALYTICS_READ_PERMISSION),
+  "analytics.retention.read": onBusiness(ANALYTICS_READ_PERMISSION),
+  "analytics.retention.update": onBusiness("analytics_retention:update"),
+  "analytics.catalog": onBusiness(ANALYTICS_READ_PERMISSION),
+  "apply_timeline.list": onBusiness("apply_timeline:read"),
+  "apply_timeline.read": onBusiness("apply_timeline:read"),
+  "audit_log.export": onOrganization("audit_log:export"),
+  "audit_log.read": onOrganization("audit_log:read"),
+  "audit_log.business.read": onBusiness("audit_log:read"),
+  "audit_log.business.export": onBusiness("audit_log:export"),
+  "backend.bind": onBusiness("backend:bind"),
+  "backend.create": onBusiness("backend:create"),
+  "backend.delete": onBusiness("backend:delete"),
+  "backend.read": onBusiness("backend:read"),
+  "automation_rule.create": onBusiness("automation_rule:create"),
+  "automation_rule.delete": onBusiness("automation_rule:delete"),
+  "automation_rule.read": onBusiness("automation_rule:read"),
+  "automation_rule.update": onBusiness("automation_rule:update"),
+  "bulletin.ack": onBusiness("bulletin:ack"),
+  "bulletin.list": onBusiness("bulletin:read"),
+  "bulletin.read": onBusiness("bulletin:read"),
+  "bulletin.resolve": onBusiness("bulletin:resolve"),
+  "business.create": onOrganization("business:create"),
+  "business.compile": onBusiness("business:compile"),
   // Same read-effect authority as the manifest dry run: both are halves of
   // `farthershore validate`. (`business:docs_update` is the write permission
   // that toggles docs, not a check.)
-  "business.docs.validate": {
-    permission: "business:compile",
-    targetKind: "business"
-  },
-  "business.delete": { permission: "business:delete", targetKind: "business" },
-  "business.docs.disable": {
-    permission: "business:docs_update",
-    targetKind: "business"
-  },
-  "business.docs.enable": {
-    permission: "business:docs_update",
-    targetKind: "business"
-  },
-  "business.list": {
-    permission: BUSINESS_READ_PERMISSION,
-    targetKind: "organization"
-  },
-  "business.cors.update": {
-    permission: "business:cors_update",
-    targetKind: "business"
-  },
-  "business.preview_env.set": {
-    permission: "business:preview_env_update",
-    targetKind: "business"
-  },
-  "business.publish": {
-    permission: "business:publish",
-    targetKind: "business"
-  },
-  "business.release": {
-    permission: "business:publish",
-    targetKind: "business"
-  },
-  "business.release_tag.set": {
-    permission: "business:publish",
-    targetKind: "business"
-  },
-  "business.read": {
-    permission: BUSINESS_READ_PERMISSION,
-    targetKind: "business"
-  },
-  "business.routes.read": {
-    permission: BUSINESS_READ_PERMISSION,
-    targetKind: "business"
-  },
-  "business.contract.read": {
-    permission: BUSINESS_READ_PERMISSION,
-    targetKind: "business"
-  },
-  "business.config_attempts.read": {
-    permission: BUSINESS_READ_PERMISSION,
-    targetKind: "business"
-  },
-  "business.subdomain_availability.read": {
-    permission: BUSINESS_READ_PERMISSION,
-    targetKind: "organization"
-  },
-  "business.status": {
-    permission: BUSINESS_READ_PERMISSION,
-    targetKind: "business"
-  },
-  "business_dependents.read": {
-    permission: "business_dependents:read",
-    targetKind: "business"
-  },
-  "business_variable.delete": {
-    permission: "business_variable:delete",
-    targetKind: "business"
-  },
-  "business_variable.create": {
-    permission: "business_variable:create",
-    targetKind: "business"
-  },
-  "business_variable.operation.read": {
-    permission: "business_variable:operation_read",
-    targetKind: "business"
-  },
-  "business_variable.read": {
-    permission: "business_variable:read",
-    targetKind: "business"
-  },
-  "business_variable.rotate": {
-    permission: "business_variable:rotate",
-    targetKind: "business"
-  },
-  "business_variable.revoke": {
-    permission: "business_variable:revoke",
-    targetKind: "business"
-  },
-  "consumer.block": { permission: "consumer:block", targetKind: "business" },
-  "consumer.migrate_latest": {
-    permission: "consumer:migrate_latest",
-    targetKind: "business"
-  },
-  "consumer.data.erase": {
-    permission: "consumer:remove",
-    targetKind: "business"
-  },
-  "consumer.data.erasure.read": {
-    permission: "consumer:read",
-    targetKind: "business"
-  },
-  "consumer.data.export": {
-    permission: "consumer:read",
-    targetKind: "business"
-  },
-  "consumer.read": { permission: "consumer:read", targetKind: "business" },
-  "consumer.remove": { permission: "consumer:remove", targetKind: "business" },
-  "consumer.roles.assign": {
-    permission: "consumer:roles_assign",
-    targetKind: "business"
-  },
-  "consumer.rbac.enable": {
-    permission: "consumer:roles_assign",
-    targetKind: "business"
-  },
-  "consumer.rbac.disable": {
-    permission: "consumer:roles_assign",
-    targetKind: "business"
-  },
-  "consumer.role.create": {
-    permission: "consumer:roles_assign",
-    targetKind: "business"
-  },
-  "consumer.role.update": {
-    permission: "consumer:roles_assign",
-    targetKind: "business"
-  },
-  "consumer.role.delete": {
-    permission: "consumer:roles_assign",
-    targetKind: "business"
-  },
-  "environment.create": {
-    permission: "environment:create",
-    targetKind: "business"
-  },
-  "environment.delete": {
-    permission: "environment:delete",
-    targetKind: "business"
-  },
-  "denial.read": { permission: "denial:read", targetKind: "business" },
-  "environment.read": {
-    permission: "environment:read",
-    targetKind: "business"
-  },
-  "frontend.rollback": {
-    permission: "frontend:rollback",
-    targetKind: "business"
-  },
-  "frontend.status": { permission: "frontend:read", targetKind: "business" },
-  "notification.preferences.read": {
-    permission: "notification:preferences_read",
-    targetKind: "business"
-  },
-  "notification.preferences.update": {
-    permission: "notification:preferences_update",
-    targetKind: "business"
-  },
-  "knowledge.guide.read": {
-    permission: "knowledge:read",
-    targetKind: "self"
-  },
-  "knowledge.business.read": {
-    permission: "knowledge:read",
-    targetKind: "business"
-  },
-  "organization.bulletin.read": {
-    permission: "organization_bulletin:read",
-    targetKind: "organization"
-  },
-  "organization.billing.manage": {
-    permission: "organization:manage_billing",
-    targetKind: "organization"
-  },
-  "organization.create": {
-    permission: "organization:create",
-    targetKind: "self"
-  },
-  "network.list": {
-    permission: "organization:manage_networks",
-    targetKind: "organization"
-  },
-  "network.create": {
-    permission: "organization:manage_networks",
-    targetKind: "organization"
-  },
-  "network.delete": {
-    permission: "organization:manage_networks",
-    targetKind: "organization"
-  },
-  "network.rules.list": {
-    permission: "organization:manage_networks",
-    targetKind: "organization"
-  },
-  "network.enrollment.issue": {
-    permission: "organization:manage_networks",
-    targetKind: "organization"
-  },
-  "network.connector.revoke": {
-    permission: "organization:manage_networks",
-    targetKind: "organization"
-  },
-  "organization.delete": {
-    permission: "organization:delete",
-    targetKind: "organization"
-  },
-  "organization.invitation.accept": {
-    permission: "organization_invitation:accept",
-    targetKind: "self"
-  },
-  "organization.invitation.create": {
-    permission: "organization_invitation:create",
-    targetKind: "organization"
-  },
-  "organization.invitation.list": {
-    permission: "organization_invitation:list",
-    targetKind: "self"
-  },
-  "organization.invitation.list_sent": {
-    permission: "organization_invitation:list",
-    targetKind: "organization"
-  },
-  "organization.invitation.revoke": {
-    permission: "organization_invitation:revoke",
-    targetKind: "organization"
-  },
-  "organization.list": { permission: "organization:read", targetKind: "self" },
-  "organization.role.list": {
-    permission: "organization_role:read",
-    targetKind: "organization"
-  },
-  "organization.role.show": {
-    permission: "organization_role:read",
-    targetKind: "organization"
-  },
-  "organization.role.create": {
-    permission: "organization_role:create",
-    targetKind: "organization"
-  },
-  "organization.role.update": {
-    permission: "organization_role:update",
-    targetKind: "organization"
-  },
-  "organization.role.delete": {
-    permission: "organization_role:delete",
-    targetKind: "organization"
-  },
-  "organization.member.list": {
-    permission: "organization_member:list",
-    targetKind: "organization"
-  },
-  "organization.member.remove": {
-    permission: "organization_member:remove",
-    targetKind: "organization"
-  },
-  "organization.member.update": {
-    permission: "organization_member:update",
-    targetKind: "organization"
-  },
-  "organization.overview.read": {
-    permission: "organization:read",
-    targetKind: "organization"
-  },
-  "organization.seller_details.read": {
-    permission: "organization:read",
-    targetKind: "organization"
-  },
-  "organization.ownership.transfer": {
-    permission: "organization:ownership_transfer",
-    targetKind: "organization"
-  },
-  "organization.active.select": {
-    permission: "organization:read",
-    targetKind: "organization"
-  },
-  "persona.bootstrap": { permission: "persona:issue", targetKind: "business" },
-  "persona.read": { permission: "persona:read", targetKind: "business" },
-  "persona.login": { permission: "persona:issue", targetKind: "business" },
-  "persona.local_preview.issue": {
-    permission: "persona:issue",
-    targetKind: "business"
-  },
-  "persona.local_preview.renew": {
-    permission: "persona:issue",
-    targetKind: "business"
-  },
-  "persona.local_preview.revoke": {
-    permission: "persona:issue",
-    targetKind: "business"
-  },
-  "persona.delete": { permission: "persona:revoke", targetKind: "business" },
-  "persona.rotate": { permission: "persona:rotate", targetKind: "business" },
-  "plan.create": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "plan.read": { permission: "plan:read", targetKind: "business" },
-  "auth_provider_connection.create": {
-    permission: "auth_provider_connection:create",
-    targetKind: "business"
-  },
-  "auth_provider_connection.delete": {
-    permission: "auth_provider_connection:delete",
-    targetKind: "business"
-  },
-  "auth_provider_connection.read": {
-    permission: "auth_provider_connection:read",
-    targetKind: "business"
-  },
-  "auth_provider_connection.update": {
-    permission: "auth_provider_connection:update",
-    targetKind: "business"
-  },
-  "promo_code.archive": {
-    permission: "promo_code:archive",
-    targetKind: "business"
-  },
-  "promo_code.create": {
-    permission: "promo_code:create",
-    targetKind: "business"
-  },
-  "promo_code.reactivate": {
-    permission: "promo_code:reactivate",
-    targetKind: "business"
-  },
-  "promo_code.read": { permission: "promo_code:read", targetKind: "business" },
-  "promo_code.update": {
-    permission: "promo_code:update",
-    targetKind: "business"
-  },
+  "business.docs.validate": onBusiness("business:compile"),
+  "business.delete": onBusiness("business:delete"),
+  "business.docs.disable": onBusiness("business:docs_update"),
+  "business.docs.enable": onBusiness("business:docs_update"),
+  "business.list": onOrganization(BUSINESS_READ_PERMISSION),
+  "business.cors.update": onBusiness("business:cors_update"),
+  "business.preview_env.set": onBusiness("business:preview_env_update"),
+  "business.publish": onBusiness("business:publish"),
+  "business.release": onBusiness("business:publish"),
+  "business.release_tag.set": onBusiness("business:publish"),
+  "business.read": onBusiness(BUSINESS_READ_PERMISSION),
+  "business.routes.read": onBusiness(BUSINESS_READ_PERMISSION),
+  "business.contract.read": onBusiness(BUSINESS_READ_PERMISSION),
+  "business.config_attempts.read": onBusiness(BUSINESS_READ_PERMISSION),
+  "business.subdomain_availability.read": onOrganization(BUSINESS_READ_PERMISSION),
+  "business.status": onBusiness(BUSINESS_READ_PERMISSION),
+  "business_dependents.read": onBusiness("business_dependents:read"),
+  "business_variable.delete": onBusiness("business_variable:delete"),
+  "business_variable.create": onBusiness("business_variable:create"),
+  "business_variable.operation.read": onBusiness("business_variable:operation_read"),
+  "business_variable.read": onBusiness("business_variable:read"),
+  "business_variable.rotate": onBusiness("business_variable:rotate"),
+  "business_variable.revoke": onBusiness("business_variable:revoke"),
+  "consumer.block": onBusiness("consumer:block"),
+  "consumer.migrate_latest": onBusiness("consumer:migrate_latest"),
+  "consumer.data.erase": onBusiness("consumer:remove"),
+  "consumer.data.erasure.read": onBusiness("consumer:read"),
+  "consumer.data.export": onBusiness("consumer:read"),
+  "consumer.read": onBusiness("consumer:read"),
+  "consumer.remove": onBusiness("consumer:remove"),
+  "consumer.roles.assign": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
+  "consumer.rbac.enable": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
+  "consumer.rbac.disable": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
+  "consumer.role.create": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
+  "consumer.role.update": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
+  "consumer.role.delete": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
+  "environment.create": onBusiness("environment:create"),
+  "environment.delete": onBusiness("environment:delete"),
+  "denial.read": onBusiness("denial:read"),
+  "environment.read": onBusiness("environment:read"),
+  "frontend.rollback": onBusiness("frontend:rollback"),
+  "frontend.status": onBusiness("frontend:read"),
+  "notification.preferences.read": onBusiness("notification:preferences_read"),
+  "notification.preferences.update": onBusiness("notification:preferences_update"),
+  "knowledge.guide.read": onSelf("knowledge:read"),
+  "knowledge.business.read": onBusiness("knowledge:read"),
+  "organization.bulletin.read": onOrganization("organization_bulletin:read"),
+  "organization.billing.manage": onOrganization("organization:manage_billing"),
+  "organization.create": onSelf("organization:create"),
+  "network.list": onOrganization(ORGANIZATION_MANAGE_NETWORKS_PERMISSION),
+  "network.create": onOrganization(ORGANIZATION_MANAGE_NETWORKS_PERMISSION),
+  "network.delete": onOrganization(ORGANIZATION_MANAGE_NETWORKS_PERMISSION),
+  "network.rules.list": onOrganization(ORGANIZATION_MANAGE_NETWORKS_PERMISSION),
+  "network.enrollment.issue": onOrganization(ORGANIZATION_MANAGE_NETWORKS_PERMISSION),
+  "network.connector.revoke": onOrganization(ORGANIZATION_MANAGE_NETWORKS_PERMISSION),
+  "organization.delete": onOrganization("organization:delete"),
+  "organization.invitation.accept": onSelf("organization_invitation:accept"),
+  "organization.invitation.create": onOrganization("organization_invitation:create"),
+  "organization.invitation.list": onSelf("organization_invitation:list"),
+  "organization.invitation.list_sent": onOrganization("organization_invitation:list"),
+  "organization.invitation.revoke": onOrganization("organization_invitation:revoke"),
+  "organization.list": onSelf("organization:read"),
+  "organization.role.list": onOrganization("organization_role:read"),
+  "organization.role.show": onOrganization("organization_role:read"),
+  "organization.role.create": onOrganization("organization_role:create"),
+  "organization.role.update": onOrganization("organization_role:update"),
+  "organization.role.delete": onOrganization("organization_role:delete"),
+  "organization.member.list": onOrganization("organization_member:list"),
+  "organization.member.remove": onOrganization("organization_member:remove"),
+  "organization.member.update": onOrganization("organization_member:update"),
+  "organization.overview.read": onOrganization("organization:read"),
+  "organization.seller_details.read": onOrganization("organization:read"),
+  "organization.ownership.transfer": onOrganization("organization:ownership_transfer"),
+  "organization.active.select": onOrganization("organization:read"),
+  "persona.bootstrap": onBusiness(PERSONA_ISSUE_PERMISSION),
+  "persona.read": onBusiness("persona:read"),
+  "persona.login": onBusiness(PERSONA_ISSUE_PERMISSION),
+  "persona.local_preview.issue": onBusiness(PERSONA_ISSUE_PERMISSION),
+  "persona.local_preview.renew": onBusiness(PERSONA_ISSUE_PERMISSION),
+  "persona.local_preview.revoke": onBusiness(PERSONA_ISSUE_PERMISSION),
+  "persona.delete": onBusiness("persona:revoke"),
+  "persona.rotate": onBusiness("persona:rotate"),
+  "plan.create": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "plan.read": onBusiness("plan:read"),
+  "auth_provider_connection.create": onBusiness("auth_provider_connection:create"),
+  "auth_provider_connection.delete": onBusiness("auth_provider_connection:delete"),
+  "auth_provider_connection.read": onBusiness("auth_provider_connection:read"),
+  "auth_provider_connection.update": onBusiness("auth_provider_connection:update"),
+  "promo_code.archive": onBusiness("promo_code:archive"),
+  "promo_code.create": onBusiness("promo_code:create"),
+  "promo_code.reactivate": onBusiness("promo_code:reactivate"),
+  "promo_code.read": onBusiness("promo_code:read"),
+  "promo_code.update": onBusiness("promo_code:update"),
   // The Managed-RBAC flag is a field of the business record and the route
   // bound to this key serves the accepted business config, so reading either
   // is a business read (`rbac:read` stays the subject/role catalog authority).
-  "rbac.read": { permission: BUSINESS_READ_PERMISSION, targetKind: "business" },
-  "secret_key.mint": {
-    permission: "secret_key:mint",
-    targetKind: "business"
-  },
-  "secret_key.read": {
-    permission: "secret_key:read",
-    targetKind: "business"
-  },
-  "secret_key.revoke": {
-    permission: "secret_key:revoke",
-    targetKind: "business"
-  },
-  "secret_key.rotate": {
-    permission: "secret_key:rotate",
-    targetKind: "business"
-  },
-  "resource_count.report": {
-    permission: "resource_count:report",
-    targetKind: "business"
-  },
-  "tax_settings.read": {
-    permission: "tax_settings:read",
-    targetKind: "business"
-  },
-  "tax_settings.update": {
-    permission: "tax_settings:update",
-    targetKind: "business"
-  },
-  "usage.read": { permission: "usage:read", targetKind: "business" },
-  "workflow.replay": {
-    permission: "workflow:replay",
-    targetKind: "business"
-  },
-  "workflow.rollback": {
-    permission: "workflow:rollback",
-    targetKind: "business"
-  },
-  "webhook.create": { permission: "webhook:create", targetKind: "business" },
-  "webhook.delete": { permission: "webhook:delete", targetKind: "business" },
-  "webhook.delivery.payload.read": {
-    permission: "webhook:delivery_payload_read",
-    targetKind: "business"
-  },
-  "webhook.delivery.read": {
-    permission: "webhook:delivery_read",
-    targetKind: "business"
-  },
-  "webhook.read": { permission: "webhook:read", targetKind: "business" },
-  "webhook.test": { permission: "webhook:test", targetKind: "business" },
-  "webhook.trigger": { permission: "webhook:test", targetKind: "business" },
-  "webhook.listen": { permission: "webhook:create", targetKind: "business" },
-  "webhook.update": { permission: "webhook:update", targetKind: "business" },
-  "webhook.delivery.redeliver": {
-    permission: "webhook:update",
-    targetKind: "business"
-  },
-  "webhook.redeliver": {
-    permission: "webhook:update",
-    targetKind: "business"
-  },
-  "webhook.event_type.read": {
-    permission: "webhook:read",
-    targetKind: "business"
-  },
-  "plan.update": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "plan.delete": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "plan.variant.create": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "plan.promote": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "plan.rollback": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "route.define": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "gateway.config": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "auth_strategy.update": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "rate_limit.update": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "meter.define": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "backend.define": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "business.contract_field.update": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "rbac.enable": {
-    permission: "business:rbac_update",
-    targetKind: "business"
-  },
-  "rbac.disable": {
-    permission: "business:rbac_update",
-    targetKind: "business"
-  },
+  "rbac.read": onBusiness(BUSINESS_READ_PERMISSION),
+  "secret_key.mint": onBusiness("secret_key:mint"),
+  "secret_key.read": onBusiness("secret_key:read"),
+  "secret_key.revoke": onBusiness("secret_key:revoke"),
+  "secret_key.rotate": onBusiness("secret_key:rotate"),
+  "resource_count.report": onBusiness("resource_count:report"),
+  "tax_settings.read": onBusiness("tax_settings:read"),
+  "tax_settings.update": onBusiness("tax_settings:update"),
+  "usage.read": onBusiness("usage:read"),
+  "workflow.replay": onBusiness("workflow:replay"),
+  "workflow.rollback": onBusiness("workflow:rollback"),
+  "webhook.create": onBusiness("webhook:create"),
+  "webhook.delete": onBusiness("webhook:delete"),
+  "webhook.delivery.payload.read": onBusiness("webhook:delivery_payload_read"),
+  "webhook.delivery.read": onBusiness("webhook:delivery_read"),
+  "webhook.read": onBusiness("webhook:read"),
+  "webhook.test": onBusiness("webhook:test"),
+  "webhook.trigger": onBusiness("webhook:test"),
+  "webhook.listen": onBusiness("webhook:create"),
+  "webhook.update": onBusiness("webhook:update"),
+  "webhook.delivery.redeliver": onBusiness("webhook:update"),
+  "webhook.redeliver": onBusiness("webhook:update"),
+  "webhook.event_type.read": onBusiness("webhook:read"),
+  "plan.update": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "plan.delete": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "plan.variant.create": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "plan.promote": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "plan.rollback": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "route.define": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "gateway.config": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "auth_strategy.update": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "rate_limit.update": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "meter.define": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "backend.define": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "business.contract_field.update": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "rbac.enable": onBusiness("business:rbac_update"),
+  "rbac.disable": onBusiness("business:rbac_update"),
   // FAR-852 — custom permission subjects are repo-owned; the read-only API
   // surface rides the existing rbac:read authority.
-  "rbac.subjects.read": {
-    permission: "rbac:read",
-    targetKind: "business"
-  },
-  "manifest.apply": {
-    permission: LOCAL_REPOSITORY_WRITE_PERMISSION,
-    targetKind: "local_repository"
-  },
-  "backend.status.read": {
-    permission: "backend:read",
-    targetKind: "business"
-  },
-  "brand.update": {
-    permission: "brand:update",
-    targetKind: "business"
-  }
+  "rbac.subjects.read": onBusiness("rbac:read"),
+  "manifest.apply": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
+  "backend.status.read": onBusiness("backend:read"),
+  "brand.update": onBusiness("brand:update")
 };
 var EXCLUDED_AGENT_REASONS = /* @__PURE__ */ new Set([
   "subscriber_portal",
@@ -2564,146 +1762,118 @@ function isHumanOnlyOperation(key) {
 }
 
 // ../contracts/dist/operation-spec.js
+var STANDARD_FLAGS = {
+  destructive: false,
+  oneTimeSecret: false,
+  preview: false
+};
+var DESTRUCTIVE_FLAGS = {
+  destructive: true,
+  oneTimeSecret: false,
+  preview: false
+};
 var SPECS = {
   "account_erasure.request": {
     summary: "Delete your account",
     description: "Request account erasure in the dashboard after typing your account email. Transfer or delete shared organizations and published businesses, and settle money first.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "account_erasure.read" }
   },
   "account_erasure.read": {
     summary: "Read your account deletion status",
     description: "Read progress or refusal for your own account deletion request.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "consumer.data.erase": {
     summary: "Erase customer data",
     description: "Erase one customer relationship after settlement and dashboard confirmation. Retain financial, usage, legal and audit evidence.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "consumer.data.erasure.read" }
   },
   "consumer.data.erasure.read": {
     summary: "Read customer erasure status",
     description: "Read the progress or refusal of customer data erasure for one business.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "consumer.data.export": {
     summary: "Export a customer's data",
     description: "Export one customer's data for one business as JSON.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "personal_data.export": {
     summary: "Export your personal data",
     description: "Download your own account data as JSON. Organization credentials cannot export personal data.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "git_connection.read": {
     summary: "Show whether the organization has connected GitHub",
     description: "Read whether the organization has a GitHub connection, which hosts its business repositories. Read-only. Connecting GitHub happens in the browser; `farthershore github connect` opens it and waits.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "platform_legal.read": {
     summary: "Read required legal document acceptance",
     description: "Read which current platform legal documents the signed-in person has accepted and the dashboard link for outstanding documents. Acceptance is a human decision in the dashboard.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business.list": {
     summary: "List businesses in the current org",
     description: "List every business in the authenticated FartherShore workspace (id, name, status). Read-only; use this to discover business ids for the other tools.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "offset"
   },
   "business.read": {
     summary: "Show a business",
     description: "Show a business",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business.routes.read": {
     summary: "List a business's compiled routes",
     description: "List a business's compiled routes",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business.subdomain_availability.read": {
     summary: "Check whether a slug is free to use as a business subdomain before creating it",
     description: "Check whether a candidate slug is free to use as a business subdomain (normalized, blocked-word and collision checked). Read-only; run before fs_business_create.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business.config_attempts.read": {
     summary: "List rejected configuration attempts for a business",
     description: "List rejected configuration attempts for a business",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business.contract.read": {
     summary: "Show a business's accepted contract synopsis",
     description: "Show a business's accepted contract synopsis",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business.status": {
     summary: "Show whether one environment is fully live: its lifecycle, release, and whether every part serves that release",
     description: "Check one environment of a business, by id or slug: its lifecycle state, the release it should serve, and whether every part of the environment is serving exactly that release yet. Use it to prove a publish is fully live. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "rbac.read": {
     summary: "Show a business's Managed-RBAC state: the platform `rbacEnabled` flag",
     description: "Show a business's Managed-RBAC state: the platform `rbacEnabled` flag.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   // DECISION: Stays NOT destructive: enforcement is reversible and denials are retryable.
   "rbac.enable": {
     summary: "Enable Managed RBAC for a business",
     description: "Enable Managed RBAC for a business. Subscriber organizations can then manage roles in their portal. Safe to repeat: enabling it when already enabled changes nothing.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "rbac.read" }
   },
   // DECISION: NEITHER side → destructive. Disabling Managed RBAC for the business is an access expansion for every subscriber; requests authorized while it is off cannot be undone.
   "rbac.disable": {
     summary: "Disable Managed RBAC for a business",
     description: "Disable Managed RBAC for a business. Subscriber roles and assignments are kept, so enabling it again restores them. Safe to repeat: disabling it when already disabled changes nothing.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "rbac.read" }
   },
   "rbac.subjects.read": {
     summary: "List the raw permission subjects subscriber organizations can assemble into their own roles (repo-owned: authored via fs.group permission config in business/)",
     description: "List a business's raw permission vocabulary (subject, verbs, escalatory verbs, description). The SDK/compiler do not create roles: each subscribing organization assembles this catalog into its own CUSTOM roles, default, and assignments. Subjects are declared via permission-carrying `fs.group(id, routes, { permission })` in the business/ repo; run `farthershore validate` and push to change them. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business.create": {
     summary: "Create a new business and provision its managed GitHub repo",
@@ -2716,9 +1886,7 @@ var SPECS = {
   "brand.update": {
     summary: "Update business presentation metadata",
     description: "Update a business's brand and presentation \u2014 display name, description, icon, logo (wordmark), key prefix, and organization-page visibility. Plans, pricing, routes, and backend origins are managed through their dedicated surfaces. Only the fields you pass are changed.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "business.read" }
   },
   // Publish keeps its explicit preview and the CLI confirmation prompt.
@@ -2741,96 +1909,72 @@ var SPECS = {
   "business.delete": {
     summary: "Permanently delete a business (stage only)",
     description: "(stage only) Permanently delete a business. Requires --yes. Registered only in the stage channel (`make cli-stage`); production businesses are deleted from the dashboard.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "business.list" }
   },
   "business.preview_env.set": {
     summary: "Configure automatic preview-environment creation for a business",
     description: "Configure automatic preview environment creation for a business. Modes: BRANCH_PREFIX creates previews from matching env branches, PULL_REQUEST creates previews for PRs against the default branch, and DISABLED stops automatic creation while explicit `farthershore environments create` continues to work. Pass envBranchPrefix to customize the branch-prefix mode, or null to reset to env/.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "environment.read" }
   },
   "business.release_tag.set": {
     summary: "Choose the prefix of a business's release tags",
     description: "Choose the prefix of a business's release tags. Releases are tagged `<prefix>X.Y.Z`: `v` by default, or for example `release-`, `prod/` or an empty prefix for bare numbers. Changing the prefix continues the version numbers and never renames existing tags.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "business.read" }
   },
   "business.docs.enable": {
     summary: "Enable docs for a business (publish/serve docs scaffold)",
     description: "Enable docs for a business \u2014 published docs become available in the portal. Safe to repeat: enabling them when already enabled changes nothing.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "business.read" }
   },
   // DECISION: Stays NOT destructive: docs stop serving but the scaffold is kept and `business.docs.enable` restores them.
   "business.docs.disable": {
     summary: "Disable docs for a business (stop publishing/serving docs; scaffold kept in the repo)",
     description: "Disable docs for a business \u2014 docs are no longer shown in the portal. The docs scaffold stays in the repo, so enabling them again restores them. Safe to repeat: disabling them when already disabled changes nothing.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "business.read" }
   },
   "apply_timeline.list": {
     summary: "List a business's Apply Timeline: repo-triggered manifest applies (PRs, pushes, releases), checks, semantic diffs, and apply phases",
     description: "List a business's Apply Timeline: repo-triggered manifest applies (PRs, pushes, releases), checks, semantic diffs, and apply phases.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "apply_timeline.read": {
     summary: "Inspect one Apply Timeline entry by id, release tag, PR number, branch, or commit SHA",
     description: "Inspect one Apply Timeline entry by id, release tag, PR number, branch, or commit SHA.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "plan.read": {
     summary: "List plans for a business",
     description: "List a business's pricing plans (read-only). Plans are managed as code in the business's GitHub repo \u2014 to add/change/remove a plan, edit business/ and push; this tool only reads the current state. Without environmentId the PRODUCTION plans are returned; pass environmentId to see what a preview environment serves. Pass the business id from fs_business_list.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "offset"
   },
   "environment.read": {
     summary: "List environments for a business",
     description: "List a business's preview environments (name, branch, hostnames). Production is not an environment row: it is the live business, addressed with `--env production` (or by omitting the environment) on every verb that takes one. The API returns only preview environment rows; the CLI listing prepends a synthetic `production` row with `id: null` and no branch. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "offset"
   },
   "environment.create": {
     summary: "Create a preview environment bound to a git branch",
     description: "Create a preview environment from its env/NAME branch. The environment name is derived from the branch; names are lowercase slugs of at most 63 characters.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "environment.read" }
   },
   "environment.delete": {
     summary: "Delete an environment by name",
     description: "Delete an environment by name. Requires --yes.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "environment.read" }
   },
   "backend.read": {
     summary: "List backends for a business (id, scope, name, transport, status)",
     description: "List a business's backend deployments \u2014 id, scope (all | production | non-production | kind:<kind> | env:<environment>), name, slug, transport (direct|tunnel), default flag, and derived status. A backend has one deployment per scope; each environment is served by the most specific one. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "offset"
   },
   "backend.create": {
@@ -2852,17 +1996,13 @@ var SPECS = {
   "backend.delete": {
     summary: "Delete a backend (revokes its secret keys)",
     description: "Delete a backend (origin). Traffic routed to it stops; re-create to restore.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "backend.read" }
   },
   "secret_key.read": {
     summary: "List secret keys for a business",
     description: "List a business's secret keys (fsrt_) \u2014 id, last-four, operations, status, and env scope. Read-only; secrets are never shown.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "offset"
   },
   "secret_key.mint": {
@@ -2885,17 +2025,13 @@ var SPECS = {
   "secret_key.revoke": {
     summary: "Revoke a secret key",
     description: "Revoke a secret key. The backend using it stops verifying.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "secret_key.read" }
   },
   "frontend.status": {
     summary: "Show the current frontend release, recent releases, and recent builds (incl. failure reasons)",
     description: "Read a business's current frontend serve state (uiMode, active release id + producing build, pin flag), the recent SUCCEEDED releases (rollback targets), and the recent builds \u2014 a FAILED build's `error` explains why a deploy didn't go live. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   // DECISION: NEITHER side → destructive. Rollbacks are destructive: they re-activate an older frontend release for every visitor.
   "frontend.rollback": {
@@ -2909,49 +2045,37 @@ var SPECS = {
   "webhook.read": {
     summary: "List API-managed webhook endpoints",
     description: "List API-managed outbound webhook endpoints for a business. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "offset"
   },
   "webhook.create": {
     summary: "Create an API-managed webhook endpoint",
     description: "Create an outbound webhook endpoint for a business. Deliveries are signed by the platform; the receiver verifies them with its secret key.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "webhook.read" }
   },
   "webhook.update": {
     summary: "Update a webhook endpoint's URL, events, environment or enabled state",
     description: "Update an API-managed webhook endpoint's URL, event list, environment scope and/or enabled state.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "webhook.read" }
   },
   "webhook.delete": {
     summary: "Delete an API-managed webhook endpoint",
     description: "Delete an outbound webhook endpoint.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "webhook.read" }
   },
   "webhook.test": {
     summary: "Send a signed test event to a webhook endpoint",
     description: "Send a signed test event to an API-managed webhook endpoint and persist the delivery result.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "webhook.delivery.read" }
   },
   "webhook.trigger": {
     summary: "Send a signed sample of a specific event (e.g. payment.failed) to a webhook endpoint",
     description: "Send a signed sample of a specific event (e.g. payment.failed) to a webhook endpoint",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "webhook.delivery.read" }
   },
   // Creates a temporary endpoint; nothing secret is returned and nothing is
@@ -2959,9 +2083,7 @@ var SPECS = {
   "webhook.listen": {
     summary: "Tunnel platform webhooks to a local receiver and tail deliveries until Ctrl-C",
     description: "Tunnel platform webhooks to a local receiver and tail deliveries until Ctrl-C",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     // The listener's temporary endpoint id arrives only in the create
     // response. If that is lost, find the endpoint by its tunnel URL in the
     // webhook list and delete it; deliveries need the id it never received.
@@ -2973,237 +2095,177 @@ var SPECS = {
   "webhook.delivery.redeliver": {
     summary: "Send one webhook delivery again",
     description: "Queue one delivery to be sent again right away, with the same webhook-id and payload. Works for a delivered, failed or dead delivery; one still being sent is refused. It gets a fresh 72-hour retry window.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "webhook.delivery.read" }
   },
   "webhook.redeliver": {
     summary: "Send every failed or dead delivery of a webhook endpoint in a time range again",
     description: "Queue every failed or dead delivery of one webhook endpoint created in [since, until) to be sent again right away, each with its own webhook-id and a fresh 72-hour retry window. Returns how many were queued.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "webhook.delivery.read" }
   },
   "webhook.event_type.read": {
     summary: "List the event names a webhook endpoint can subscribe to",
     description: "List the event names a webhook endpoint can subscribe to, with descriptions.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "webhook.delivery.payload.read": {
     summary: "Read a webhook delivery payload and response",
     description: "Read the exact webhook event envelope and the last response diagnostic. Requires webhook:delivery_payload_read, available to owner and admin user sessions only. Response diagnostics are capped at 4096 characters; unreachable endpoints get a plain-language reason that never names a host or IP.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "webhook.delivery.read": {
     summary: "List recent delivery attempts for a webhook endpoint",
     description: "List recent delivery attempts for a webhook endpoint. Lists omit payloads and response bodies. Single-delivery reads include them only with webhook:delivery_payload_read.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "offset"
   },
   "agents.list": {
     summary: "List saved agent settings + enableable roles",
     description: "The agent roster for a business: the enabled/disabled Operator plus any roles that can still be enabled. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "agents.status": {
     summary: "The Operator's activation state, recent runs, and usage totals",
     description: "The Operator's activation state, recent run history (newest-first), and lifetime usage totals (LLM tokens + actions). Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "agents.runs.show": {
     summary: "One run's full paper trail: trace, launches, action receipts",
     description: "One run's full audit view: the orchestrator's trace summary (composed launches, verify flags, catalog changes), the per-launch performance ledger, and every platform-action receipt. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "agents.enable": {
     summary: "Save the retired Operator's enabled setting",
     description: "Save the enabled setting. The Operator is retired and no longer runs or publishes Bulletin posts.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "agents.status" }
   },
   // DECISION: NEITHER side → stays NOT destructive. Turning the Operator off removes nothing and is re-enabled at any time.
   "agents.disable": {
     summary: "Save the retired Operator's disabled setting",
     description: "Save the disabled setting without deleting past runs or Bulletin posts.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "agents.status" }
   },
   "bulletin.list": {
     summary: "List the agents' bulletin feed (trends + change requests)",
     description: "The agents' bulletin feed for a business: trend/insight posts (aggregated data + deltas) and change_request posts (the coding agent's backlog \u2014 filter --kind change_request --status open). Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "cursor"
   },
   "bulletin.read": {
     summary: "Show one bulletin post (full body + data payload)",
     description: "One bulletin post in full: markdown body, and the dataJson payload backing the claim. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "bulletin.ack": {
     summary: "Acknowledge a post (the coding agent picked it up)",
     description: "Mark a bulletin post acknowledged \u2014 the hand-off signal that the coding agent (or builder) has picked the item up. Forward-only; acknowledging an already-acknowledged post changes nothing.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "bulletin.read" }
   },
   "bulletin.resolve": {
     summary: "Resolve a post (the work landed)",
     description: "Mark a bulletin post resolved \u2014 the referenced work landed (or the trend was addressed). Terminal state.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "bulletin.read" }
   },
   "promo_code.read": {
     summary: "List API-managed promo codes for checkout",
     description: "List API-managed promo codes for a business. Promo codes are checkout operational state, not repo-authored Business SDK state.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "promo_code.create": {
     summary: "Create an API-managed checkout promo code",
     description: "Create an API-managed checkout promo code. Use percent for percent_off, amountCents for amount_off, and no amount for free_months.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "promo_code.read" }
   },
   "promo_code.update": {
     summary: "Update an API-managed checkout promo code",
     description: "Update an API-managed checkout promo code. Spec changes rotate the Stripe coupon/promotion code behind the scenes.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "promo_code.read" }
   },
   // DECISION: MISMATCH (CLI no, MCP yes) → NOT destructive. Archiving is reversible with `promo_code.reactivate`; it removes nothing and revokes no credential.
   "promo_code.archive": {
     summary: "Archive a checkout promo code",
     description: "Archive an API-managed checkout promo code.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "promo_code.read" }
   },
   "promo_code.reactivate": {
     summary: "Reactivate an archived checkout promo code",
     description: "Reactivate an archived API-managed checkout promo code.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "promo_code.read" }
   },
   "consumer.read": {
     summary: "List a business's consumers, or read one consumer's API keys, balances or Managed-RBAC roles",
     description: "Reads a business's consumers (subscribers). The same capability lists one consumer's API keys (metadata only; key material is never returned), reads its usage-unit balances (exact amounts, with whether each read is live or an estimate), and lists one subscriber's Managed-RBAC roles.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "consumer.block": {
     summary: "Block a consumer (revoking every API key) or revoke one of its API keys",
     description: "Blocks a consumer and revokes every active API key, or surgically revokes ONE of the consumer's API keys. Revoked keys stop authenticating.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "consumer.read" }
   },
   // DECISION: NEITHER side → destructive. Moving a consumer to the head of its plan lineage irreversibly changes its live pricing and entitlements (there is no move back).
   "consumer.migrate_latest": {
     summary: "Move one consumer to the active head of their plan lineage",
     description: "Move one consumer onto the current head of their plan lineage immediately. Operates on live subscription state.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "consumer.read" }
   },
   "consumer.remove": {
     summary: "Remove a user from live business access",
     description: "Remove a user/consumer from live business access: cancel subscriptions, revoke credentials, purge related live state, and archive the subscriber while retaining billing/audit history. Destructive and convergent on retry; it does not edit repo-authored business behavior.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "consumer.read" }
   },
   "consumer.roles.assign": {
     summary: "Replace a client-org member's Managed-RBAC business roles (builder support override)",
     description: "Support override: replace a client-org member's Managed-RBAC business-role assignment on a business (set-replace \u2014 the given list becomes the member's full assignment; an empty list clears it). Role keys must exist in the org's role set. Live-state operation; it does not edit repo-authored business behavior.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "consumer.read" }
   },
   "consumer.rbac.enable": {
     summary: "Turn Managed-RBAC enforcement on for one subscriber",
     description: "Turn Managed-RBAC enforcement ON for ONE subscriber, and optionally set the org's default role. Enforcement requires BOTH this flag and the product flag (rbac.enable). Safe to repeat. Live-state operation; it does not edit repo-authored business behavior.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "consumer.read" }
   },
   // DECISION: destructive, like rbac.disable. Switching one subscriber's enforcement off is an access expansion (credential permission resolution can return ['*']); requests authorized while it is off cannot be undone.
   "consumer.rbac.disable": {
     summary: "Turn Managed-RBAC enforcement off for one subscriber",
     description: "Turn Managed-RBAC enforcement OFF for ONE subscriber. This is an ACCESS EXPANSION \u2014 with enforcement off, credential permission resolution can return ['*']. Role definitions are preserved for re-enable. Live-state operation; it does not edit repo-authored business behavior.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "consumer.read" }
   },
   "consumer.role.create": {
     summary: "Create a CUSTOM Managed-RBAC role for one subscriber",
     description: "Create a CUSTOM Managed-RBAC role for ONE subscriber from the business's derived permission catalog. A duplicate role key is refused. Live-state operation; it does not edit repo-authored business behavior.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "consumer.read" }
   },
   "consumer.role.update": {
     summary: "Rename or re-permission one subscriber Managed-RBAC role",
     description: "Rename and/or re-permission ONE subscriber Managed-RBAC role. `permissions` is set-replace \u2014 the given list becomes the role's full grant. Live-state operation; it does not edit repo-authored business behavior.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "consumer.read" }
   },
   "consumer.role.delete": {
     summary: "Delete one subscriber Managed-RBAC role",
     description: "Delete ONE subscriber Managed-RBAC role. The key is stripped from every member and credential that holds it and cleared as the org default. Live-state operation; it does not edit repo-authored business behavior.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "consumer.read" }
   },
   "business_variable.read": {
     summary: "List variables: FS_PUBLIC_* values, secret metadata only",
     description: "Lists variables. Returns readable FS_PUBLIC_* values; every other variable is a write-only secret and only its lifecycle metadata is returned. Each entry includes its business or environment scope and source environmentId.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   // Variable writes reconcile through the variable list: it shows the named
   // variable's scope, generation and lifecycle state from inputs the caller
@@ -3212,49 +2274,37 @@ var SPECS = {
   "business_variable.create": {
     summary: "Create a variable from stdin (secret unless named FS_PUBLIC_*)",
     description: "Creates an immutable variable generation. An FS_PUBLIC_-prefixed name is public (inlined into the frontend bundle); any other name is a write-only secret whose plaintext is accepted once and never returned.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "business_variable.read" }
   },
   // DECISION: Stays NOT destructive and not oneTimeSecret: the caller supplies the new value (write-only, never returned) as a new immutable generation.
   "business_variable.rotate": {
     summary: "Rotate a variable from stdin (the name, and so the class, is unchanged)",
     description: "Creates an immutable variable generation. An FS_PUBLIC_-prefixed name is public (inlined into the frontend bundle); any other name is a write-only secret whose plaintext is accepted once and never returned.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "business_variable.read" }
   },
   "business_variable.revoke": {
     summary: "Revoke runtime access to a secret",
     description: "Revokes runtime access after explicit confirmation and returns a durable operation.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "business_variable.read" }
   },
   "business_variable.delete": {
     summary: "Destroy a revoked secret in Main or preview",
     description: "Permanently destroys ciphertext after acknowledged revocation. Main and preview use the same contract.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "business_variable.read" }
   },
   "business_variable.operation.read": {
     summary: "Read a durable secret mutation operation",
     description: "Reads publication status and frozen impact metadata.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "usage.read": {
     summary: "Show usage summary for the last 30 days",
     description: "Read a business's usage summary \u2014 request counts (all time and the last 30 days), active API keys, a per-member breakdown, and served requests that can never be rated. Without environmentId this rolls up EVERY environment. Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     // The summary is one object; the operation's list endpoint (usage limits)
     // returns `{ data, pagination }`.
     pagination: "offset"
@@ -3270,9 +2320,7 @@ var SPECS = {
   "persona.read": {
     summary: "List personas for a test environment",
     description: "List a business environment's test personas (id, label, status). Read-only.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   // DECISION: oneTimeSecret. Each call mints a fresh single-use, 60-second
   // browser handoff bearer that the response alone carries, the same shape as
@@ -3297,179 +2345,131 @@ var SPECS = {
   "persona.delete": {
     summary: "Delete a temporary persona and its test-owned identity state",
     description: "Delete a temporary test persona, including its credential, browser access, and test-owned identity state.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "persona.read" }
   },
   "activity.list": {
     summary: "List activity",
     description: "Read business activity and its freshness.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "activity.retrieve": {
     summary: "Retrieve activity",
     description: "Read business activity and its freshness.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "activity.trace": {
     summary: "Trace activity",
     description: "Read business activity and its freshness.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "analytics.query": {
     summary: "Query analytics",
     description: "Query metrics with comparison and change detection. Analytics data is not region-pinned.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "analytics.requests": {
     summary: "Read request rows",
     description: "Read individual production requests with selected columns, filters and a cursor. Analytics data is not region-pinned.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "analytics.funnel": {
     summary: "Run an analytics funnel",
     description: "Count customers through ordered steps (activity or requests) within a window. Analytics data is not region-pinned.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "analytics.cohorts": {
     summary: "Run an analytics cohort retention analysis",
     description: "Group customers by the period of a start step and report the share returning with a return step in each later period. Analytics data is not region-pinned.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "analytics.retention.read": {
     summary: "List analytics retention windows",
     description: "Read the default, chosen and effective retention windows for one business.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "analytics.retention.update": {
     summary: "Change analytics retention",
     description: "Choose a shorter finite analytics retention window or restore its default. Read the current setting after an uncertain result before repeating.",
     // Shortening retention deletes data at the next purge: confirm with --yes.
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "analytics.retention.read" }
   },
   "analytics.catalog": {
     summary: "Discover analytics metrics, dimensions, tables, activity and events",
     description: "Read the analytics catalog and release-aware dimension values for one business.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "organization.list": {
     summary: "List builder organizations available to the caller",
     description: "List builder organizations available to the caller",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "organization.create": {
     summary: "Create a team or company organization",
     description: "Create a team or company organization",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "organization.list" }
   },
   "organization.role.list": {
     summary: "List the roles available in an organization",
     description: "List the roles available in an organization",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "organization.role.show": {
     summary: "Show one organization role and its exact permissions",
     description: "Show one organization role and its exact permissions",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "organization.member.list": {
     summary: "List organization members",
     description: "List organization members",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "offset"
   },
   "organization.invitation.list": {
     summary: "List the caller's pending organization invitations",
     description: "List the caller's pending organization invitations",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "organization.invitation.list_sent": {
     summary: "List an organization's outstanding sent invitations",
     description: "List an organization's outstanding sent invitations",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "organization.invitation.accept": {
     summary: "Accept an organization invitation",
     description: "Accept an organization invitation",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "organization.list" }
   },
   "organization.ownership.transfer": {
     summary: "Transfer primary ownership of a team or company organization to another member",
     description: "Transfer primary ownership of a team or company organization to another existing member. Destructive and irreversible for the caller; requires the signed-in owner's session.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "organization.overview.read" }
   },
   "network.list": {
     summary: "List organization tunnel networks",
     description: "List private tunnel networks, active rules, connectors, and plan capacity for this organization.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "network.create": {
     summary: "Create a tunnel network",
     description: "Create a named organization-scoped or Scale business-scoped tunnel network.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "network.list" }
   },
   "network.delete": {
     summary: "Delete a tunnel network",
     description: "Soft-delete a tunnel network, withdraw its ingress rules, and retire its connector generation.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "network.list" }
   },
   "network.rules.list": {
     summary: "List ingress rules on a tunnel network",
     description: "List exact (business, backend, environment, epoch) ingress rules attached to a tunnel network.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "network.enrollment.issue": {
     summary: "Issue a network enrollment",
@@ -3481,113 +2481,83 @@ var SPECS = {
   "network.connector.revoke": {
     summary: "Revoke a network connector",
     description: "Stop network rules and revoke connector authority.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false
+    ...DESTRUCTIVE_FLAGS
   },
   "organization.delete": {
     summary: "Delete an organization and its managed state",
     description: "Delete an organization and its managed state",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "organization.list" }
   },
   "organization.overview.read": {
     summary: "Read the organization overview shown on the dashboard",
     description: "Read the organization overview shown on the dashboard",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "organization.bulletin.read": {
     summary: "List the consolidated bulletin across the organization",
     description: "List the consolidated bulletin across the organization",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "cursor"
   },
   "organization.seller_details.read": {
     summary: "Read the organization's seller details",
     description: "Read the public seller details every business in the organization shows customers on its site, at checkout, on receipts and in emails. They come from the organization's payment account (legal name, support email, postal address, support URL); a business cannot go live until the account has them.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "org_maker_token.permission_catalog.read": {
     summary: "List the exact permissions a human may delegate to an org access token",
     description: "List the exact permissions a human may delegate to an org access token",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "org_maker_token.list": {
     summary: "List organization-owned access tokens",
     description: "List organization-owned access tokens",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "offset"
   },
   "org_maker_token.revoke": {
     summary: "Permanently revoke an org access token",
     description: "Permanently revoke an org access token",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "org_maker_token.list" }
   },
   "stripe_connection.read": {
     summary: "Show the organization Stripe connection a business bills through",
     description: "Read whether a business bills through its organization connected Stripe account and whether that account can take charges and card payments. Read-only. Connecting Stripe is browser-only and has no tool.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "audit_log.read": {
     summary: "List organization or business-scoped audit-log rows",
     description: "List organization or business-scoped audit-log rows",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "cursor"
   },
   "audit_log.business.read": {
     summary: "List one business's audit-log rows",
     description: "List one business's audit-log rows",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "cursor"
   },
   "audit_log.export": {
     summary: "Export organization or business-scoped audit logs as CSV",
     description: "Export organization or business-scoped audit logs as CSV",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "audit_log.business.export": {
     summary: "Export one business's audit logs as CSV",
     description: "Export one business's audit logs as CSV",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "notification.preferences.read": {
     summary: "Get notification (email) opt-out preferences",
     description: "Get notification (email) opt-out preferences",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "notification.preferences.update": {
     summary: "Patch notification (email) opt-out preferences",
     description: "Patch notification (email) opt-out preferences",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "notification.preferences.read" }
   },
   // DECISION: oneTimeSecret (CLI-only op, never declared): the response carries a bearer context token.
@@ -3601,201 +2571,147 @@ var SPECS = {
   "tax_settings.read": {
     summary: "Show a business's Stripe Tax settings",
     description: "Show a business's Stripe Tax settings",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "tax_settings.update": {
     summary: "Update a business's Stripe Tax settings",
     description: "Update a business's Stripe Tax settings",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "tax_settings.read" }
   },
   "resource_count.report": {
     summary: "Report a subscription resource count",
     description: "Report a subscription resource count",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "usage.read" }
   },
   "denial.read": {
     summary: "Explain a denied request",
     description: "Explain a denied request",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business_dependents.read": {
     summary: "List active dependents for a business route",
     description: "List active dependents for a business route",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "workflow.replay": {
     summary: "Preview a historical billing replay",
     description: "Preview a historical billing replay",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "workflow.rollback": {
     summary: "Preview restoring a business config commit",
     description: "Preview restoring a business config commit",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "automation_rule.read": {
     summary: "List automation rules",
     description: "List automation rules",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "cursor"
   },
   "automation_rule.create": {
     summary: "Create an automation rule",
     description: "Create an automation rule",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "automation_rule.read" }
   },
   "automation_rule.update": {
     summary: "Update an automation rule",
     description: "Update an automation rule",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "automation_rule.read" }
   },
   "automation_rule.delete": {
     summary: "Delete an automation rule",
     description: "Delete an automation rule",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false,
+    ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "automation_rule.read" }
   },
   "knowledge.guide.read": {
     summary: "List platform guide resources",
     description: "List platform guide resources",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "cursor"
   },
   "knowledge.business.read": {
     summary: "List one business's knowledge resources",
     description: "List one business's knowledge resources",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     pagination: "cursor"
   },
   "plan.create": {
     summary: "Create a plan (repo-authored)",
     description: "Declare the plan with `fs.plan()` in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "plan.update": {
     summary: "Change a plan's shape (repo-authored)",
     description: "Declare the plan's new shape with `fs.plan()` in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   // DECISION: destructive by the rule (removes a plan). Repo-authored: not callable through the CLI or MCP.
   "plan.delete": {
     summary: "Delete a plan (repo-authored)",
     description: "Declare the removal (delete the `fs.plan()` call) in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false
+    ...DESTRUCTIVE_FLAGS
   },
   "plan.variant.create": {
     summary: "Create a plan variant (repo-authored)",
     description: "Declare the plan variant with `fs.plan()` in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "plan.promote": {
     summary: "Promote a plan version (repo-authored)",
     description: "Declare the promoted plan version in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   // DECISION: destructive by the rule (rollbacks are destructive). Repo-authored: not callable through the CLI or MCP.
   "plan.rollback": {
     summary: "Roll a plan back to a prior shape (repo-authored)",
     description: "Declare the prior plan shape (revert the commit) in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false
+    ...DESTRUCTIVE_FLAGS
   },
   "route.define": {
     summary: "Define a route (repo-authored)",
     description: "Declare the route with `fs.route()` in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "gateway.config": {
     summary: "Configure the gateway (repo-authored)",
     description: "Declare the gateway block on `fs.business()` in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "auth_strategy.update": {
     summary: "Change the auth strategy (repo-authored)",
     description: "Declare the auth strategy on `fs.business()` in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "rate_limit.update": {
     summary: "Change plan or route limits (repo-authored)",
     description: "Declare the limits on the plan or route in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "meter.define": {
     summary: "Define a meter (repo-authored)",
     description: "Declare the meter with `fs.meter()` in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "backend.define": {
     summary: "Declare a backend (repo-authored)",
     description: "Declare the backend with `fs.backend()` in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business.contract_field.update": {
     summary: "Change a contractual business field (repo-authored)",
     description: "Declare the field (name / meters / subscriberChangePolicy) on `fs.business()` in the business repo's business/ folder and push \u2014 the platform applies it.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "backend.status.read": {
     summary: "Return the last-persisted readiness verdict for a backend",
     description: "Return the last-persisted readiness verdict for a backend",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   // DECISION: oneTimeSecret. The response is the only copy of the one-time
   // handoff and the opaque proxy lease.
@@ -3820,52 +2736,38 @@ var SPECS = {
   "persona.local_preview.revoke": {
     summary: "Revoke a CLI local-preview proxy lease",
     description: "Revoke a CLI local-preview proxy lease",
-    destructive: true,
-    oneTimeSecret: false,
-    preview: false
+    ...DESTRUCTIVE_FLAGS
   },
   "organization.active.select": {
     summary: "Select the active organization",
     description: "Run `farthershore auth organization use <id-or-slug>` to change the stored default organization, or pass `--organization <id-or-slug>` on any command for a one-off selection. The dashboard's active-organization cookie is browser-local and is not emulated.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business.cors.update": {
     summary: "Update a business's CORS settings",
     description: "Updates the business's platform-owned CORS settings through the business PATCH surface.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false,
+    ...STANDARD_FLAGS,
     reconcile: { op: "business.read" }
   },
   "business.compile": {
     summary: "Validate a business-as-code Manifest IR envelope (dry-run compile)",
     description: "Validate a business-as-code Manifest IR envelope (dry-run compile)",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "business.docs.validate": {
     summary: "Check docs files the way a pull request's docs check does",
     description: "Runs the same docs check a pull request gets on the docs/ files sent, and returns the issues its Docs comment would show. Nothing is saved or published; a repeat returns a fresh result.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "manifest.apply": {
     summary: "Apply a compiled business manifest (git-triggered)",
     description: "The repo pipeline applies the compiled IR on a push/release through the same neutral apply service. `farthershore validate` runs the identical verdict locally WITHOUT applying; `farthershore timeline list` shows what the platform applied.",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   },
   "auth.context.read": {
     summary: "Read the authenticated caller's identity and runtime context",
     description: "Returns metadata about the authenticated credential and the caller's resolved runtime context (never secrets).",
-    destructive: false,
-    oneTimeSecret: false,
-    preview: false
+    ...STANDARD_FLAGS
   }
 };
 var OPERATION_SPECS = SPECS;
@@ -6560,7 +5462,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.19.0";
+var SDK_VERSION = "0.19.1";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -7924,6 +6826,15 @@ var TRACKED_PACKAGES = [
         summary: "fs.reportBackgroundUsage() reports usage that no request caused and says when the customer's work should stop",
         breaking: []
       },
+      "0.35.0": {
+        summary: "adapters for Fastify, Koa, Hono, node:http and Fetch hosts, a signature check before any body is read, and fs.flush() for hosts that freeze after answering",
+        breaking: [
+          'the Express middleware reads the body itself and sets req.body and req.rawBody: remove express.raw() from in front of it, or raise its limit to "10mb"',
+          "CloudflaredSupervisor, nodeSpawn and REDACTED_TOKEN are imported from @farthershore/backend/tunnel",
+          "Node.js 22.12 or later is required",
+          "the responseSink option of fs.verifyRequest() is renamed responseHeaders"
+        ]
+      },
       "0.31.1": {
         summary: "a malformed permission (an empty action, a starred subject or an empty string) grants and requires nothing, the same rule as every other SDK",
         breaking: []
@@ -8033,6 +6944,10 @@ var TRACKED_PACKAGES = [
       },
       "0.62.1": {
         summary: "notifications help says billing and security email is always sent",
+        breaking: []
+      },
+      "0.63.0": {
+        summary: "backends check says why a deployed backend is not serving, and backends scaffold warns when a template's SDK is too old",
         breaking: []
       },
       "0.60.1": {

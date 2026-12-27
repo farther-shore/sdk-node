@@ -67,10 +67,6 @@ export type OperationEntry<I, O, W = O, P extends boolean = boolean> = {
 export declare function operation<I, O, W = O>(entry: Omit<OperationEntry<I, O, W, false>, "preview">): OperationEntry<I, O, W, false>;
 /** Declare a primary method whose operation spec supports dry-run previews. */
 export declare function previewOperation<I, O, W = O>(entry: Omit<OperationEntry<I, O, W, true>, "preview">): OperationEntry<I, O, W, true>;
-/** Input type of an entry. */
-export type InputOf<E> = E extends OperationEntry<infer I, unknown> ? I : never;
-/** Output type of an entry. */
-export type OutputOf<E> = E extends OperationEntry<never, infer O, any> ? O : never;
 /**
  * Encode one caller-supplied value without letting it alter the path shape.
  * `encodeURIComponent` leaves `.` and `..` intact, and URL normalization would

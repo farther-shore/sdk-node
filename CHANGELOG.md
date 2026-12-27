@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.19.1] - 2026-12-27
+
+- `checkOutdated` describes backend SDK 0.35.0 and CLI 0.63.0.
+
 ## [0.19.0] - 2026-12-23
 
 - Breaking: governed change sets are removed. `changeSets.propose`, `preview`, `proposalList` and `proposalRead` and the `ChangeSet`, `ChangeSetList` and `ChangeSetProposePreview` types are gone. Requires the matching platform release.
