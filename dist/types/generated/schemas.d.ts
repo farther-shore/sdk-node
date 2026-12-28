@@ -839,7 +839,7 @@ export interface components {
         };
         AnalyticsCatalogEntry: {
             /** @enum {string} */
-            kind: "metric" | "dimension" | "table" | "activity" | "event";
+            kind: "metric" | "dimension" | "table" | "activity";
             name: string;
             /** @constant */
             availability: "locked";
@@ -880,6 +880,7 @@ export interface components {
             values: {
                 value: string | number;
                 name: string;
+                measures?: string[];
                 available_since_release_id: string | null;
                 retired_after_release_id: string | null;
                 availability: string;
@@ -925,39 +926,18 @@ export interface components {
             example_payload: {
                 [key: string]: unknown;
             };
-        } | {
-            name: string;
-            description: string;
-            notes?: string[];
-            availability: string;
-            /** @enum {string} */
-            trust: "measured" | "reported" | "allocated" | "mirrored" | "derived" | "declared";
-            freshness: string;
-            example: string;
-            /** @constant */
-            kind: "event";
-            slot_map_version: number;
-            properties: {
-                key: string;
-                type: string;
-                slot: string | null;
-                availability?: string;
-                privacy?: string;
-                unit?: string;
-                values?: string[];
-            }[];
         });
         AnalyticsCatalogIndex: {
             entries: ({
                 /** @enum {string} */
-                kind: "metric" | "dimension" | "table" | "activity" | "event";
+                kind: "metric" | "dimension" | "table" | "activity";
                 name: string;
                 /** @constant */
                 availability: "locked";
                 missing_permissions: ("account_erasure:read" | "account_erasure:request" | "agent:configure" | "agent:read" | "analytics:read" | "analytics_retention:update" | "apply_timeline:read" | "audit_log:export" | "audit_log:read" | "auth_context:issue" | "auth_context:read" | "auth_provider_connection:create" | "auth_provider_connection:delete" | "auth_provider_connection:read" | "auth_provider_connection:update" | "automation_rule:create" | "automation_rule:delete" | "automation_rule:read" | "automation_rule:update" | "backend:bind" | "backend:create" | "backend:delete" | "backend:read" | "backend_spec:write" | "billing:read" | "brand:update" | "bulletin:ack" | "bulletin:read" | "bulletin:resolve" | "business:compile" | "business:cors_update" | "business:create" | "business:delete" | "business:docs_update" | "business:preview_env_update" | "business:publish" | "business:rbac_update" | "business:read" | "business_dependents:read" | "business_variable:create" | "business_variable:delete" | "business_variable:operation_read" | "business_variable:read" | "business_variable:revoke" | "business_variable:rotate" | "consumer:block" | "consumer:migrate_latest" | "consumer:read" | "consumer:remove" | "consumer:roles_assign" | "customer_notice:send" | "denial:read" | "environment:create" | "environment:delete" | "environment:read" | "frontend:read" | "frontend:rollback" | "git_connection:create" | "git_connection:delete" | "git_connection:read" | "git_connection:update" | "knowledge:read" | "maker_token:create_org" | "maker_token:read" | "maker_token:revoke_org" | "notification:preferences_read" | "notification:preferences_update" | "organization:create" | "organization:delete" | "organization:manage_billing" | "organization:manage_networks" | "organization:ownership_transfer" | "organization:read" | "organization_bulletin:read" | "organization_invitation:accept" | "organization_invitation:create" | "organization_invitation:list" | "organization_invitation:revoke" | "organization_member:list" | "organization_member:remove" | "organization_member:update" | "organization_role:create" | "organization_role:delete" | "organization_role:read" | "organization_role:update" | "persona:issue" | "persona:read" | "persona:revoke" | "persona:rotate" | "personal_data:export" | "plan:read" | "platform_legal:accept" | "platform_legal:read" | "product_subscription:create" | "promo_code:archive" | "promo_code:create" | "promo_code:reactivate" | "promo_code:read" | "promo_code:update" | "rbac:read" | "resource_count:report" | "secret_key:mint" | "secret_key:read" | "secret_key:revoke" | "secret_key:rotate" | "stripe_connection:close" | "stripe_connection:create" | "stripe_connection:read" | "tax_settings:read" | "tax_settings:update" | "usage:read" | "webhook:create" | "webhook:delete" | "webhook:delivery_payload_read" | "webhook:delivery_read" | "webhook:read" | "webhook:test" | "webhook:update" | "workflow:replay" | "workflow:rollback")[];
             } | {
                 /** @enum {string} */
-                kind: "metric" | "dimension" | "table" | "activity" | "event";
+                kind: "metric" | "dimension" | "table" | "activity";
                 name: string;
                 summary?: string;
                 notes?: string[];
@@ -973,6 +953,33 @@ export interface components {
                 to: string;
             };
             retired_count: number;
+        };
+        AnalyticsFields: {
+            fields: {
+                name: string;
+                /** @enum {string} */
+                kind: "measure" | "property" | "event" | "event_property";
+                /** @enum {string} */
+                type: "number" | "text" | "event";
+                /** @enum {string} */
+                source: "declared" | "sent";
+                meter: string | null;
+                event: string | null;
+                reports: number;
+                distinct_values: number | null;
+                last_seen: string | null;
+                example: string;
+            }[];
+            range: {
+                /** Format: date-time */
+                from: string;
+                /** Format: date-time */
+                to: string;
+            };
+            /** Format: date-time */
+            as_of: string;
+            truncated: boolean;
+            notes: string[];
         };
         AnalyticsResponseV2: {
             query_id: string;

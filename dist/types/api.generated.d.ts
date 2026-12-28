@@ -107,6 +107,12 @@ export interface FartherShoreApi {
          */
         readonly cohorts: Method<"analytics.cohorts">;
         /**
+         * List the measures, properties and events a business can chart
+         *
+         * Operation `analytics.catalog` · read · requires `analytics:read`.
+         */
+        readonly fields: Method<"analytics.fields">;
+        /**
          * Run an analytics funnel
          *
          * Count customers through ordered steps (activity or requests) within a window. Analytics data is not region-pinned.

@@ -3593,6 +3593,17 @@ function path(input, suffix = "") {
   );
 }
 var analyticsCatalogOperations = {
+  "analytics.fields": operation({
+    op: "analytics.catalog",
+    summary: "List the measures, properties and events a business can chart",
+    run: (ctx, input) => send(
+      ctx,
+      "GET",
+      `/businesses/${seg(input.businessId)}/analytics/fields`,
+      void 0,
+      readOnly(ctx)
+    )
+  }),
   "analytics.catalog": operation({
     op: "analytics.catalog",
     run: (ctx, input) => send(ctx, "GET", path(input), void 0, readOnly(ctx))
@@ -5462,7 +5473,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.19.1";
+var SDK_VERSION = "0.20.0";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -6948,6 +6959,10 @@ var TRACKED_PACKAGES = [
       },
       "0.63.0": {
         summary: "backends check says why a deployed backend is not serving, and backends scaffold warns when a template's SDK is too old",
+        breaking: []
+      },
+      "0.64.0": {
+        summary: "required by the current platform; analytics catalog fields lists the events and properties your backend sent, and analytics query charts them",
         breaking: []
       },
       "0.60.1": {

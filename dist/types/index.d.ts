@@ -32,6 +32,6 @@ export { cliMinimumProbe, npmLatestVersion, OUTDATED_LOOKUP_TIMEOUT_MS, } from "
 export { TRACKED_PACKAGES } from "./outdated/highlights.js";
 export type { TrackedPackage, TrackedPackageId, VersionHighlight, } from "./outdated/highlights.js";
 export { compareVersions } from "./outdated/semver.js";
-export type { AnalyticsCatalogInput, AnalyticsCatalogIndex, AnalyticsCatalogEntry, CatalogKind, } from "./operations/analytics-catalog.js";
+export type { AnalyticsCatalogInput, AnalyticsCatalogIndex, AnalyticsCatalogEntry, AnalyticsFields, CatalogKind, } from "./operations/analytics-catalog.js";
 export type { AnalyticsRetentionWindow, AnalyticsRetentionList, } from "./operations/analytics.js";
 export type { AnalyticsRequestsInput, AnalyticsRequestsResult, AnalyticsFunnelInput, AnalyticsCohortInput, AnalyticsQueryV2Input, AnalyticsQueryV2Result, } from "./operations/analytics-query.js";

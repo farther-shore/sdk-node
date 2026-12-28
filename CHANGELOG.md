@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-27
+
+- `analytics.fields` lists the measures a business declares, and the properties, events and event properties its backend sent in the last 30 days, each with a query that charts it. Requires the matching platform release.
+- `checkOutdated` describes CLI 0.64.0.
+
 ## [0.19.1] - 2026-12-27
 
 - `checkOutdated` describes backend SDK 0.35.0 and CLI 0.63.0.
