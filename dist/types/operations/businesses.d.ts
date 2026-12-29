@@ -446,6 +446,20 @@ export declare const businessOperations: {
     "businesses.compile": import("./define.js").OperationEntry<BusinessRef & {
         ir: unknown;
         env?: string;
+        localHeadSha?: string | null;
+        review?: {
+            localHeadSha?: string | null;
+            baseBranch?: string;
+            headBranch?: string;
+            headSha?: string;
+            baseSha?: string;
+            number?: number;
+        };
+        openApi?: {
+            file: string;
+            contentBase64: string;
+            alsoPresent?: string[];
+        };
     }, {
         success: boolean;
         environment: {
@@ -454,6 +468,7 @@ export declare const businessOperations: {
         };
         errors: import("../generated/schemas.js").components["schemas"]["BusinessDiagnostic"][];
         warnings: import("../generated/schemas.js").components["schemas"]["BusinessDiagnostic"][];
+        notes?: import("../generated/schemas.js").components["schemas"]["BusinessDiagnostic"][];
         lifecyclePlan: {
             requiresSubscriptionMigration: boolean;
             actions: {
@@ -464,8 +479,36 @@ export declare const businessOperations: {
         } | null;
         economicChange: boolean;
         changes: {
+            liveContract?: {
+                behind: boolean;
+                section: string;
+            };
+            review?: {
+                comments?: string[];
+                baseBranch: string;
+                against: string;
+                blocking: boolean;
+                number?: number;
+                headSha?: string;
+            };
             riskLevel: "safe" | "non_blocking" | "economic_risk" | "blocking" | "unknown";
             hasChanges: boolean;
+            apiCompatibility?: {
+                file: "business/openapi.json" | "business/openapi.yaml" | "business/openapi.yml";
+                rerun: string;
+                findings: {
+                    severity: "warning";
+                    code: "response_field_removed" | "response_field_type_changed" | "response_field_optional";
+                    method: "GET";
+                    path: string;
+                    field: string;
+                    before: string;
+                    after: string;
+                    message: string;
+                    fix: string;
+                }[];
+                omitted: number;
+            };
             semanticChanges: {
                 domain: "economic_contract" | "entitlement_surface" | "operational_policy" | "compatibility_lifecycle";
                 kind: string;
@@ -485,6 +528,7 @@ export declare const businessOperations: {
         };
         errors: import("../generated/schemas.js").components["schemas"]["BusinessDiagnostic"][];
         warnings: import("../generated/schemas.js").components["schemas"]["BusinessDiagnostic"][];
+        notes?: import("../generated/schemas.js").components["schemas"]["BusinessDiagnostic"][];
         lifecyclePlan: {
             requiresSubscriptionMigration: boolean;
             actions: {
@@ -495,8 +539,36 @@ export declare const businessOperations: {
         } | null;
         economicChange: boolean;
         changes: {
+            liveContract?: {
+                behind: boolean;
+                section: string;
+            };
+            review?: {
+                comments?: string[];
+                baseBranch: string;
+                against: string;
+                blocking: boolean;
+                number?: number;
+                headSha?: string;
+            };
             riskLevel: "safe" | "non_blocking" | "economic_risk" | "blocking" | "unknown";
             hasChanges: boolean;
+            apiCompatibility?: {
+                file: "business/openapi.json" | "business/openapi.yaml" | "business/openapi.yml";
+                rerun: string;
+                findings: {
+                    severity: "warning";
+                    code: "response_field_removed" | "response_field_type_changed" | "response_field_optional";
+                    method: "GET";
+                    path: string;
+                    field: string;
+                    before: string;
+                    after: string;
+                    message: string;
+                    fix: string;
+                }[];
+                omitted: number;
+            };
             semanticChanges: {
                 domain: "economic_contract" | "entitlement_surface" | "operational_policy" | "compatibility_lifecycle";
                 kind: string;
@@ -919,99 +991,6 @@ export declare const businessOperations: {
         releaseTagPrefix: string;
         createdAt: string;
         updatedAt: string;
-    }, false>;
-    "businesses.rbac.read": import("./define.js").OperationEntry<BusinessRef, {
-        id: string;
-        organizationId: string | null;
-        name: string;
-        displayName: string | null;
-        description: string | null;
-        status: "DRAFT" | "ACTIVE";
-        visibility: "PUBLIC" | "PRIVATE";
-        runtimeHostname: string | null;
-        portalHostname: string | null;
-        iconUrl: string | null;
-        logoUrl: string | null;
-        keyPrefix: string | null;
-        allowedOrigins: string[];
-        docsEnabled: boolean;
-        listedOnOrganizationPage: boolean;
-        rbacEnabled: boolean;
-        meters: import("../generated/schemas.js").components["schemas"]["BusinessMeter"][];
-        plans: import("../generated/schemas.js").components["schemas"]["BusinessPlan"][];
-        unreadablePlans?: import("../generated/schemas.js").components["schemas"]["BusinessUnreadablePlan"][];
-        rateLimitConfig: import("../generated/schemas.js").components["schemas"]["BusinessRateLimit"] | null;
-        publishedRevisionId: string | null;
-        latestRevisionId: string | null;
-        latestRevisionNumber: number | null;
-        latestReleaseVersion: string | null;
-        gitRepoFullName: string | null;
-        envBranchPrefix: string | null;
-        previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
-        releaseTagPrefix: string;
-        createdAt: string;
-        updatedAt: string;
-        environments: import("../generated/schemas.js").components["schemas"]["BusinessEnvironment"][];
-        launchRequirements: {
-            obligation: "account.agreements_accepted" | "seller.details_complete";
-            summary: string;
-            missing: string[];
-            fix: {
-                label: string;
-                url: string;
-            };
-        }[];
-    }, {
-        id: string;
-        organizationId: string | null;
-        name: string;
-        displayName: string | null;
-        description: string | null;
-        status: "DRAFT" | "ACTIVE";
-        visibility: "PUBLIC" | "PRIVATE";
-        runtimeHostname: string | null;
-        portalHostname: string | null;
-        iconUrl: string | null;
-        logoUrl: string | null;
-        keyPrefix: string | null;
-        allowedOrigins: string[];
-        docsEnabled: boolean;
-        listedOnOrganizationPage: boolean;
-        rbacEnabled: boolean;
-        meters: import("../generated/schemas.js").components["schemas"]["BusinessMeter"][];
-        plans: import("../generated/schemas.js").components["schemas"]["BusinessPlan"][];
-        unreadablePlans?: import("../generated/schemas.js").components["schemas"]["BusinessUnreadablePlan"][];
-        rateLimitConfig: import("../generated/schemas.js").components["schemas"]["BusinessRateLimit"] | null;
-        publishedRevisionId: string | null;
-        latestRevisionId: string | null;
-        latestRevisionNumber: number | null;
-        latestReleaseVersion: string | null;
-        gitRepoFullName: string | null;
-        envBranchPrefix: string | null;
-        previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
-        releaseTagPrefix: string;
-        createdAt: string;
-        updatedAt: string;
-        environments: import("../generated/schemas.js").components["schemas"]["BusinessEnvironment"][];
-        launchRequirements: {
-            obligation: "account.agreements_accepted" | "seller.details_complete";
-            summary: string;
-            missing: string[];
-            fix: {
-                label: string;
-                url: string;
-            };
-        }[];
-    }, false>;
-    "businesses.rbac.enable": import("./define.js").OperationEntry<BusinessRef, {
-        rbacEnabled: boolean;
-    }, {
-        rbacEnabled: boolean;
-    }, false>;
-    "businesses.rbac.disable": import("./define.js").OperationEntry<BusinessRef, {
-        rbacEnabled: boolean;
-    }, {
-        rbacEnabled: boolean;
     }, false>;
     "businesses.rbac.subjects.read": import("./define.js").OperationEntry<BusinessRef, {
         subjects: import("../generated/schemas.js").components["schemas"]["CustomPermissionSubject"][];

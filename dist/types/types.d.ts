@@ -58,12 +58,16 @@ export type EnvironmentListResult = Schemas["BusinessEnvironmentList"];
 export type SemverBump = "major" | "minor" | "patch";
 /** Release overrides a publish MAY carry (all optional). */
 export type PublishBusinessBody = {
+    /** Required for a cut. Copy from the dry run of this request. */
+    reviewDigest?: string;
     bump?: SemverBump;
     version?: string;
     acceptBreaking?: boolean;
 };
 /** Overrides a release MAY carry; `version` is the numbers only (X.Y.Z). */
 export type ReleaseBusinessBody = {
+    /** Required for a cut. Copy from the dry run of this request. */
+    reviewDigest?: string;
     bump?: SemverBump;
     version?: string;
     acceptBreaking?: boolean;
@@ -105,8 +109,6 @@ export type BusinessDiagnostic = Schemas["BusinessDiagnostic"];
 export type BusinessValidateResult = Schemas["BusinessValidateResponse"];
 /** `businesses.rbac.subjects.read`: builder-defined permission subjects. */
 export type CustomPermissionSubjectList = Schemas["CustomPermissionSubjectListResponse"];
-/** `businesses.rbac.enable` / `disable`: the resulting flag. */
-export type BusinessRbacUpdateResult = Schemas["BusinessRbacUpdateResponse"];
 /** `businesses.brand.uploadAsset`: the uploaded icon's or logo's URL. */
 export type BrandAssetUploadResult = Schemas["BusinessIconUploadResponse"] | Schemas["BusinessLogoUploadResponse"];
 /** A webhook endpoint as the API returns it. */
@@ -432,4 +434,22 @@ export type PersonaLocalPreviewLease = {
 };
 /** Platform-owned business metadata update. */
 export type BusinessUpdateInput = components["schemas"]["BusinessUpdateRequest"];
+import type { components as ContractComponents } from "./generated/contract.js";
+type ContractSchemas = ContractComponents["schemas"];
+/** One commit compared with a production revision. Only exact true confirms a match. Null means no verified build is available. */
+export type ContractComparison = ContractSchemas["ContractComparison"];
+/** Verified production values, their sources and any pending publication. */
+export type LiveContract = ContractSchemas["LiveContract"];
+/** Complete set of desired overrides for the production contract. */
+export type ContractEditSet = LiveContract["editSet"];
+/** Progress, failure or completed review for a proposed set of edits. */
+export type ContractPreview = ContractSchemas["ContractPreview"];
+/** Difference and customer impact of going back to the released code. */
+export type ContractDiscardPreview = ContractSchemas["ContractDiscardPreview"];
+/** Publication progress through acceptance, activation and verified delivery. */
+export type ContractOperation = ContractSchemas["ContractOperation"];
+/** Versioned changes from live to candidate, with a digest over the entire document. */
+export type ContractDifference = ContractSchemas["ContractDifference"];
+/** Subscriber and open checkout counts affected by the proposed change, grouped by plan. */
+export type ContractImpact = ContractSchemas["ContractImpact"];
 export {};

@@ -9,6 +9,8 @@ export type PageItem<O> = O extends readonly (infer T)[] ? T : O extends {
     data: readonly (infer T)[];
 } ? T : O extends {
     items: readonly (infer T)[];
+} ? T : O extends {
+    candidates: readonly (infer T)[];
 } ? T : unknown;
 export type PaginateOptions = {
     /** Stop after this many items (across pages). */

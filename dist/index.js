@@ -36,7 +36,6 @@ var PLATFORM_PERMISSION_NAMES = [
   "business:compile",
   "business:delete",
   "business:docs_update",
-  "business:rbac_update",
   "business:cors_update",
   "business:preview_env_update",
   "business:publish",
@@ -311,9 +310,6 @@ var PLATFORM_PERMISSION_CATALOG = {
     delegation: "browser_only"
   }),
   "business:docs_update": permission("business:docs_update", businessAdminWrite),
-  // Managed-RBAC enablement — the platform-owned `rbacEnabled` Business flag
-  // (PUT /businesses/:id/rbac), a runtime knob like docsEnabled.
-  "business:rbac_update": permission("business:rbac_update", businessAdminWrite),
   "business:cors_update": permission("business:cors_update", businessAdminWrite),
   "business:preview_env_update": permission("business:preview_env_update", businessAdminWrite),
   "business:publish": permission("business:publish", businessAdminWrite),
@@ -701,14 +697,13 @@ var PLATFORM_OPERATION_DEFINITIONS = [
     domain: "backends",
     unavailable: REPO_AUTHORED("the backend with `fs.backend()`")
   },
-  // The CONTRACTUAL_BUSINESS_FIELDS PATCH (name/meters/subscriberChangePolicy/rbac). Guarded.
+  // The CONTRACTUAL_BUSINESS_FIELDS PATCH (name/meters/subscriberChangePolicy). Guarded.
   {
     key: "business.contract_field.update",
     class: "contract",
     domain: "businesses",
     unavailable: REPO_AUTHORED("the field (name / meters / subscriberChangePolicy) on `fs.business()`")
   },
-  { key: "rbac.read", class: "contract", domain: "products" },
   // ── operate — runtime operations; never in the repo ───────
   { key: "business.list", class: "operate", domain: "businesses" },
   // Lifecycle/release/live verification — reads runtime deployment state (never
@@ -845,24 +840,18 @@ var PLATFORM_OPERATION_DEFINITIONS = [
     domain: "consumers"
   },
   { key: "consumer.remove", class: "operate", domain: "consumers" },
-  // Managed-RBAC runtime surfaces (Lane E). Settings/roles/assignments are
-  // backend-owned lifecycle state — never in the repo manifest — so they are
-  // operate (as is the platform-owned enable flag; see rbac.enable above).
-  //
-  // These two keys name the CONSUMER-SESSION portal routes (/me/rbac/*), which
-  // a builder/maker token still cannot call. Since FAR-1057 the same STATE is
-  // builder-reachable through the parallel /businesses/:id/consumers/:sid/rbac
-  // routes, which bind to `consumer.read` and the `consumer.rbac.*` /
-  // `consumer.role.*` / `consumer.roles.assign` keys below — so the CLI surface
-  // exists (`farthershore consumers rbac …`); it is these portal ENDPOINTS that
-  // remain subscriber-only.
+  // Managed-RBAC runtime state (settings, roles, assignments) is operate-class.
+  // These two keys name the subscriber-only portal routes (/me/rbac/*); the
+  // builder plane manages the same state through the consumer routes below
+  // (`consumer.read`, `consumer.rbac.enable`, `consumer.role.*`,
+  // `consumer.roles.assign`).
   {
     key: "consumer.rbac.settings",
     class: "operate",
     domain: "consumers",
     unavailable: {
       reason: "subscriber_portal",
-      detail: "GET/PUT /portal/businesses/:id/me/rbac/settings \u2014 the subscriber org toggles its own RBAC flag and default role in its portal (/settings/team). The builder drives the SAME per-subscriber flag from the builder plane with `farthershore consumers rbac enable|disable` (consumer.rbac.enable / consumer.rbac.disable), and owns the product-wide flag via `farthershore businesses rbac enable` (rbac.enable); `farthershore businesses rbac` VERIFIES it (rbac.read). Enforcement requires BOTH flags."
+      detail: "GET/PUT /portal/businesses/:id/me/rbac/settings \u2014 the subscriber org toggles its own RBAC flag and default role in its portal (/settings/team). The builder may turn the SAME per-subscriber flag on from the builder plane with `farthershore consumers rbac enable` (consumer.rbac.enable); only the subscriber organization's owner, signed in to their portal (never with a token), turns it off. Role-based access is on for the business once it declares a route permission, and never turns off."
     }
   },
   {
@@ -874,13 +863,12 @@ var PLATFORM_OPERATION_DEFINITIONS = [
       detail: "/portal/businesses/:id/me/rbac/roles \u2014 the subscriber org authors its own roles in its portal (/settings/team). The builder manages the same rows from the builder plane with `farthershore consumers rbac roles list|create|update|delete` (consumer.read / consumer.role.create|update|delete)."
     }
   },
-  // Builder-plane Managed RBAC for ONE subscriber. One key per verb so the
-  // approval gate (`OPERATION_SPECS[key].destructive`) can single out the two
-  // verbs that remove access control: switching enforcement off and deleting a
-  // role definition. All six share the `consumer:roles_assign` permission.
+  // Builder-plane Managed RBAC for one subscriber. One key per verb so the
+  // approval gate (`OPERATION_SPECS[key].destructive`) singles out
+  // `consumer.rbac.enable` (one-way for the builder) and `consumer.role.delete`.
+  // All five share `consumer:roles_assign`.
   { key: "consumer.roles.assign", class: "operate", domain: "consumers" },
   { key: "consumer.rbac.enable", class: "operate", domain: "consumers" },
-  { key: "consumer.rbac.disable", class: "operate", domain: "consumers" },
   { key: "consumer.role.create", class: "operate", domain: "consumers" },
   { key: "consumer.role.update", class: "operate", domain: "consumers" },
   { key: "consumer.role.delete", class: "operate", domain: "consumers" },
@@ -1245,16 +1233,6 @@ var PLATFORM_OPERATION_DEFINITIONS = [
   // docsEnabled = true
   { key: "business.docs.disable", class: "operate", domain: "businesses" },
   // docsEnabled = false
-  // Managed-RBAC enablement is a platform-owned Business flag (`rbacEnabled`,
-  // like docsEnabled/keyPrefix) toggled via PUT /businesses/:id/rbac — the
-  // `rbac()` SDK verb and the spec's `business.rbac` flag were deleted, so
-  // this is an operate-class runtime knob, not a repo-authored contract write.
-  // `rbac.read` above stays the separate contract-class READ backing
-  // `farthershore businesses rbac`.
-  { key: "rbac.enable", class: "operate", domain: "businesses" },
-  // rbacEnabled = true
-  { key: "rbac.disable", class: "operate", domain: "businesses" },
-  // rbacEnabled = false
   // FAR-852 — builder-extensible permission vocabulary. CustomPermissionSubject
   // rows are REPO-OWNED (declared via permission-carrying `fs.group` in
   // business/; synced from the accepted spec on manifest accept), so the only
@@ -1299,6 +1277,48 @@ var PLATFORM_OPERATION_DEFINITIONS = [
   { key: "business.routes.read", class: "contract", domain: "businesses" },
   { key: "business.contract.read", class: "contract", domain: "businesses" },
   { key: "business.publish", class: "operate", domain: "lifecycle" },
+  {
+    key: "business.contract.live_read",
+    class: "operate",
+    domain: "lifecycle",
+    sideEffect: "read"
+  },
+  {
+    key: "business.contract.compare",
+    class: "operate",
+    domain: "lifecycle",
+    sideEffect: "read"
+  },
+  {
+    key: "business.contract.preview",
+    class: "operate",
+    domain: "lifecycle",
+    sideEffect: "read"
+  },
+  {
+    key: "business.contract.preview_read",
+    class: "operate",
+    domain: "lifecycle",
+    sideEffect: "read"
+  },
+  {
+    key: "business.contract.apply",
+    class: "operate",
+    domain: "lifecycle",
+    sideEffect: "write"
+  },
+  {
+    key: "business.contract.operation_read",
+    class: "operate",
+    domain: "lifecycle",
+    sideEffect: "read"
+  },
+  {
+    key: "business.contract.discard",
+    class: "operate",
+    domain: "lifecycle",
+    sideEffect: "read"
+  },
   { key: "business.release", class: "operate", domain: "lifecycle" },
   {
     key: "manifest.apply",
@@ -1424,6 +1444,7 @@ var PLATFORM_OPERATION_DEFINITIONS = [
 ];
 var MAKER_TOKEN_CREATE_ORG_PERMISSION = "maker_token:create_org";
 var MAKER_TOKEN_REVOKE_ORG_PERMISSION = "maker_token:revoke_org";
+var BUSINESS_PUBLISH_PERMISSION = "business:publish";
 var BUSINESS_READ_PERMISSION = "business:read";
 var LOCAL_REPOSITORY_WRITE_PERMISSION = "local_repository:write";
 var forTarget = (targetKind) => (permission2) => ({ permission: permission2, targetKind });
@@ -1502,9 +1523,16 @@ var AGENT_OPERATION_AUTHORIZATIONS = {
   "business.list": onOrganization(BUSINESS_READ_PERMISSION),
   "business.cors.update": onBusiness("business:cors_update"),
   "business.preview_env.set": onBusiness("business:preview_env_update"),
-  "business.publish": onBusiness("business:publish"),
-  "business.release": onBusiness("business:publish"),
-  "business.release_tag.set": onBusiness("business:publish"),
+  "business.publish": onBusiness(BUSINESS_PUBLISH_PERMISSION),
+  "business.contract.live_read": onBusiness(BUSINESS_READ_PERMISSION),
+  "business.contract.compare": onBusiness(BUSINESS_READ_PERMISSION),
+  "business.contract.preview": onBusiness("business:compile"),
+  "business.contract.preview_read": onBusiness(BUSINESS_READ_PERMISSION),
+  "business.contract.apply": onBusiness(BUSINESS_PUBLISH_PERMISSION),
+  "business.contract.discard": onBusiness(BUSINESS_PUBLISH_PERMISSION),
+  "business.contract.operation_read": onBusiness(BUSINESS_READ_PERMISSION),
+  "business.release": onBusiness(BUSINESS_PUBLISH_PERMISSION),
+  "business.release_tag.set": onBusiness(BUSINESS_PUBLISH_PERMISSION),
   "business.read": onBusiness(BUSINESS_READ_PERMISSION),
   "business.routes.read": onBusiness(BUSINESS_READ_PERMISSION),
   "business.contract.read": onBusiness(BUSINESS_READ_PERMISSION),
@@ -1527,7 +1555,6 @@ var AGENT_OPERATION_AUTHORIZATIONS = {
   "consumer.remove": onBusiness("consumer:remove"),
   "consumer.roles.assign": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
   "consumer.rbac.enable": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
-  "consumer.rbac.disable": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
   "consumer.role.create": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
   "consumer.role.update": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
   "consumer.role.delete": onBusiness(CONSUMER_ROLES_ASSIGN_PERMISSION),
@@ -1588,10 +1615,6 @@ var AGENT_OPERATION_AUTHORIZATIONS = {
   "promo_code.reactivate": onBusiness("promo_code:reactivate"),
   "promo_code.read": onBusiness("promo_code:read"),
   "promo_code.update": onBusiness("promo_code:update"),
-  // The Managed-RBAC flag is a field of the business record and the route
-  // bound to this key serves the accepted business config, so reading either
-  // is a business read (`rbac:read` stays the subject/role catalog authority).
-  "rbac.read": onBusiness(BUSINESS_READ_PERMISSION),
   "secret_key.mint": onBusiness("secret_key:mint"),
   "secret_key.read": onBusiness("secret_key:read"),
   "secret_key.revoke": onBusiness("secret_key:revoke"),
@@ -1626,8 +1649,6 @@ var AGENT_OPERATION_AUTHORIZATIONS = {
   "meter.define": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
   "backend.define": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
   "business.contract_field.update": onLocalRepository(LOCAL_REPOSITORY_WRITE_PERMISSION),
-  "rbac.enable": onBusiness("business:rbac_update"),
-  "rbac.disable": onBusiness("business:rbac_update"),
   // FAR-852 — custom permission subjects are repo-owned; the read-only API
   // surface rides the existing rbac:read authority.
   "rbac.subjects.read": onBusiness("rbac:read"),
@@ -1851,25 +1872,6 @@ var SPECS = {
     description: "Check one environment of a business, by id or slug: its lifecycle state, the release it should serve, and whether every part of the environment is serving exactly that release yet. Use it to prove a publish is fully live. Read-only.",
     ...STANDARD_FLAGS
   },
-  "rbac.read": {
-    summary: "Show a business's Managed-RBAC state: the platform `rbacEnabled` flag",
-    description: "Show a business's Managed-RBAC state: the platform `rbacEnabled` flag.",
-    ...STANDARD_FLAGS
-  },
-  // DECISION: Stays NOT destructive: enforcement is reversible and denials are retryable.
-  "rbac.enable": {
-    summary: "Enable Managed RBAC for a business",
-    description: "Enable Managed RBAC for a business. Subscriber organizations can then manage roles in their portal. Safe to repeat: enabling it when already enabled changes nothing.",
-    ...STANDARD_FLAGS,
-    reconcile: { op: "rbac.read" }
-  },
-  // DECISION: NEITHER side → destructive. Disabling Managed RBAC for the business is an access expansion for every subscriber; requests authorized while it is off cannot be undone.
-  "rbac.disable": {
-    summary: "Disable Managed RBAC for a business",
-    description: "Disable Managed RBAC for a business. Subscriber roles and assignments are kept, so enabling it again restores them. Safe to repeat: disabling it when already disabled changes nothing.",
-    ...DESTRUCTIVE_FLAGS,
-    reconcile: { op: "rbac.read" }
-  },
   "rbac.subjects.read": {
     summary: "List the raw permission subjects subscriber organizations can assemble into their own roles (repo-owned: authored via fs.group permission config in business/)",
     description: "List a business's raw permission vocabulary (subject, verbs, escalatory verbs, description). The SDK/compiler do not create roles: each subscribing organization assembles this catalog into its own CUSTOM roles, default, and assignments. Subjects are declared via permission-carrying `fs.group(id, routes, { permission })` in the business/ repo; run `farthershore validate` and push to change them. Read-only.",
@@ -1897,6 +1899,56 @@ var SPECS = {
     oneTimeSecret: false,
     preview: true,
     reconcile: { op: "business.status" }
+  },
+  "business.contract.live_read": {
+    summary: "Read the live contract",
+    description: "Inspect the last verified values, edits and pending publication.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "business.contract.compare": {
+    summary: "Compare a commit with production",
+    description: "Compare a verified commit with the platform values that the next production release will replace. Returns the complete difference and production revision without starting a build.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "business.contract.preview": {
+    summary: "Preview a complete set of live edits",
+    description: "Build the complete desired edit set against the production revision. Poll the returned preview until ready.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "business.contract.preview_read": {
+    summary: "Read a contract preview",
+    description: "Inspect the build checks, exact difference and customer impact before applying.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "business.contract.apply": {
+    summary: "Publish a reviewed preview",
+    description: "Publish the exact edits or discard you reviewed. Published values are live edits kept by the platform; nothing is written to your repository. Repeat the same confirmation to recover the operation.",
+    destructive: true,
+    oneTimeSecret: false,
+    preview: false,
+    reconcile: { op: "business.contract.live_read" }
+  },
+  "business.contract.operation_read": {
+    summary: "Read contract publication progress",
+    description: "Only serving confirms that customers receive the change.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
+  },
+  "business.contract.discard": {
+    summary: "Preview going back to the prices in the repository",
+    description: "Review removing every live edit, so customers get the values in the released code again. Send the returned previewId and differenceDigest to applyContractPreview to publish it.",
+    destructive: false,
+    oneTimeSecret: false,
+    preview: false
   },
   "business.release": {
     summary: "Release what is on the default branch of a live business, with the version picked from what changed",
@@ -2233,14 +2285,8 @@ var SPECS = {
   },
   "consumer.rbac.enable": {
     summary: "Turn Managed-RBAC enforcement on for one subscriber",
-    description: "Turn Managed-RBAC enforcement ON for ONE subscriber, and optionally set the org's default role. Enforcement requires BOTH this flag and the product flag (rbac.enable). Safe to repeat. Live-state operation; it does not edit repo-authored business behavior.",
-    ...STANDARD_FLAGS,
-    reconcile: { op: "consumer.read" }
-  },
-  // DECISION: destructive, like rbac.disable. Switching one subscriber's enforcement off is an access expansion (credential permission resolution can return ['*']); requests authorized while it is off cannot be undone.
-  "consumer.rbac.disable": {
-    summary: "Turn Managed-RBAC enforcement off for one subscriber",
-    description: "Turn Managed-RBAC enforcement OFF for ONE subscriber. This is an ACCESS EXPANSION \u2014 with enforcement off, credential permission resolution can return ['*']. Role definitions are preserved for re-enable. Live-state operation; it does not edit repo-authored business behavior.",
+    description: "Turn Managed-RBAC enforcement ON for ONE subscriber, and optionally set the org's default role. Members with no role and no default role lose API access. Only the subscriber organization's owner, signed in to their portal (never with a token), can turn it off again. Refused until the business declares a route permission. Safe to repeat. Live-state operation; it does not edit repo-authored business behavior.",
+    // DECISION: destructive. The builder cannot undo it, and it can lock out members with no role.
     ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "consumer.read" }
   },
@@ -3001,14 +3047,11 @@ var ERROR_CODES = {
   ACCOUNT_ROLE_PROTECTED: "ACCOUNT_ROLE_PROTECTED",
   INVALID_PLATFORM_PERMISSION: "INVALID_PLATFORM_PERMISSION",
   INVALID_ROLE_KEY: "INVALID_ROLE_KEY",
-  // --- Managed RBAC (Lane E, FAR-698) --------------------------------
-  // Org-facing RBAC management APIs (/portal/.../me/rbac/*). All three
-  // gates return before any RBAC state is read or written:
-  //   - RBAC_NOT_ENABLED_BY_PRODUCT (400): the accepted spec's
-  //     `product.rbac` is absent/false — the product never compiled the
-  //     `permission` constraint, so org role config would be inert.
-  // UNKNOWN_PERMISSION (400) rejects role permissions outside the derived
-  // catalog (`routePermission` grammar; `"*"` is always allowed).
+  // --- Managed RBAC --------------------------------------------------
+  // RBAC_NOT_ENABLED_BY_PRODUCT (400): the business has not declared a route
+  // permission, so role-based access is not on.
+  // UNKNOWN_PERMISSION (400): role permission outside the derived catalog
+  // (`routePermission` grammar; `"*"` is always allowed).
   RBAC_NOT_ENABLED_BY_PRODUCT: "RBAC_NOT_ENABLED_BY_PRODUCT",
   UNKNOWN_PERMISSION: "UNKNOWN_PERMISSION",
   // FAR-852 — a custom permission subject write collides with a reserved
@@ -3034,7 +3077,7 @@ var ERROR_CODES = {
   PLAN_UPGRADE_REQUIRED: "PLAN_UPGRADE_REQUIRED",
   // Managed Stripe Price Integrity (E2): a checkout/free-activation carried an
   // `offerFingerprint` that no longer matches the target plan's current
-  // billing fingerprint — the offer the subscriber consented to has changed
+  // release and plan — the offer the subscriber consented to has changed
   // economically. Remedy: refetch /me/plan-offers and re-present the price.
   PLAN_OFFER_CHANGED: "PLAN_OFFER_CHANGED",
   // The selected immutable CompiledPlan is no longer purchasable because the
@@ -3171,6 +3214,15 @@ var ERROR_CODES = {
   // gateway config / meters) is managed in the product's repo; core write
   // routes for it 409 once the product leaves its DRAFT creation window.
   // Body carries `repoFullName` + `manifestEntry` so callers can deep-link.
+  PRODUCTION_MOVED: "PRODUCTION_MOVED",
+  OPERATION_IN_PROGRESS: "OPERATION_IN_PROGRESS",
+  CONTRACT_EDIT_INVALID: "CONTRACT_EDIT_INVALID",
+  CONTRACT_SDK_UPGRADE_REQUIRED: "CONTRACT_SDK_UPGRADE_REQUIRED",
+  CONTRACT_REVIEW_CHANGED: "CONTRACT_REVIEW_CHANGED",
+  CONTRACT_RELEASE_REFUSED: "CONTRACT_RELEASE_REFUSED",
+  CONTRACT_BREAKING_CHANGE: "CONTRACT_BREAKING_CHANGE",
+  CONTRACT_KEY_REUSED: "CONTRACT_KEY_REUSED",
+  CONTRACT_UNAVAILABLE: "CONTRACT_UNAVAILABLE",
   MANAGED_BY_CODE: "MANAGED_BY_CODE",
   // --- GitHub / git provider ----------------------------------------
   GITHUB_CONNECTION_NOT_FOUND: "GITHUB_CONNECTION_NOT_FOUND",
@@ -3402,7 +3454,7 @@ function seg(value) {
     );
   return encodeURIComponent(value);
 }
-function withQuery(path2, params) {
+function withQuery(path3, params) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (typeof value === "string") {
@@ -3414,7 +3466,7 @@ function withQuery(path2, params) {
     }
   }
   const queryString2 = query.toString();
-  return queryString2 ? `${path2}?${queryString2}` : path2;
+  return queryString2 ? `${path3}?${queryString2}` : path3;
 }
 function num(value) {
   return value === void 0 ? void 0 : String(value);
@@ -3429,8 +3481,8 @@ function listQueryParams(query) {
 function readOnly(ctx) {
   return { ...ctx.options, readOnly: true };
 }
-function send(ctx, method, path2, body, options = ctx.options) {
-  return ctx.transport.request(method, path2, body, options);
+function send(ctx, method, path3, body, options = ctx.options) {
+  return ctx.transport.request(method, path3, body, options);
 }
 
 // src/operations/activity.ts
@@ -3964,9 +4016,8 @@ var businessOperations = {
     op: "business.contract.read",
     run: (ctx, { businessId, env }) => send(ctx, "GET", withQuery(`${business(businessId)}/contract`, { env }))
   }),
-  // Core authorizes `GET /businesses/:id/config` as `rbac.read`.
   "businesses.config.read": operation({
-    op: "rbac.read",
+    op: "business.contract.read",
     summary: "Show a business's accepted configuration as JSON",
     run: (ctx, { businessId, env }) => send(
       ctx,
@@ -4020,11 +4071,17 @@ var businessOperations = {
   // applies or publishes the contract.
   "businesses.compile": operation({
     op: "business.compile",
-    run: (ctx, { businessId, ir, env }) => send(
+    run: (ctx, { businessId, ir, env, openApi, review, localHeadSha }) => send(
       ctx,
       "POST",
       `${business(businessId)}/manifest/compile`,
-      { ir, ...env ? { env } : {} },
+      {
+        ir,
+        ...env ? { env } : {},
+        ...openApi ? { openApi } : {},
+        ...localHeadSha !== void 0 ? { localHeadSha } : {},
+        ...review ? { review } : {}
+      },
       readOnly(ctx)
     )
   }),
@@ -4063,36 +4120,64 @@ var businessOperations = {
   "businesses.docs.enable": setDocs("business.docs.enable", true),
   "businesses.docs.disable": setDocs("business.docs.disable", false),
   "businesses.cors.update": patchBusiness("business.cors.update"),
-  "businesses.rbac.read": operation({
-    op: "rbac.read",
-    run: (ctx, { businessId }) => send(ctx, "GET", business(businessId))
-  }),
-  "businesses.rbac.enable": operation({
-    op: "rbac.enable",
-    run: (ctx, { businessId }) => send(ctx, "PUT", `${business(businessId)}/rbac`, { rbacEnabled: true })
-  }),
-  "businesses.rbac.disable": operation({
-    op: "rbac.disable",
-    run: (ctx, { businessId }) => send(ctx, "PUT", `${business(businessId)}/rbac`, {
-      rbacEnabled: false
-    })
-  }),
   "businesses.rbac.subjects.read": operation({
     op: "rbac.subjects.read",
     run: (ctx, { businessId }) => send(ctx, "GET", `${business(businessId)}/rbac/subjects`)
   })
 };
 
+// src/operations/contract.ts
+var path2 = (id) => `/businesses/${seg(id)}/contract`;
+var contractOperations = {
+  "businesses.contract.liveRead": operation({
+    op: "business.contract.live_read",
+    run: (ctx, { businessId }) => send(ctx, "GET", path2(businessId) + "/live")
+  }),
+  "businesses.contract.compare": operation({
+    op: "business.contract.compare",
+    run: (ctx, { businessId, commit }) => send(ctx, "GET", path2(businessId) + "/compare/" + seg(commit))
+  }),
+  "businesses.contract.preview": operation({
+    op: "business.contract.preview",
+    // Each request starts a new build, even though it only needs compile access.
+    sideEffect: "write",
+    run: (ctx, { businessId, productionRevisionId, editSet, removeOmittedEdits }) => send(ctx, "POST", path2(businessId) + "/previews", {
+      productionRevisionId,
+      editSet,
+      removeOmittedEdits
+    })
+  }),
+  "businesses.contract.previewRead": operation({
+    op: "business.contract.preview_read",
+    run: (ctx, { businessId, previewId }) => send(ctx, "GET", path2(businessId) + "/previews/" + seg(previewId))
+  }),
+  "businesses.contract.apply": operation({
+    op: "business.contract.apply",
+    run: (ctx, { businessId, previewId, differenceDigest, acceptBreaking }) => send(ctx, "POST", path2(businessId) + "/apply", {
+      previewId,
+      differenceDigest,
+      acceptBreaking
+    })
+  }),
+  "businesses.contract.discard": operation({
+    op: "business.contract.discard",
+    run: (ctx, { businessId, productionRevisionId }) => send(
+      ctx,
+      "POST",
+      path2(businessId) + "/discard",
+      { productionRevisionId },
+      readOnly(ctx)
+    )
+  }),
+  "businesses.contract.operationRead": operation({
+    op: "business.contract.operation_read",
+    run: (ctx, { businessId, operationId }) => send(ctx, "GET", path2(businessId) + "/operations/" + seg(operationId))
+  })
+};
+
 // src/operations/consumers.ts
 var consumer = (businessId, subscriberId) => `/businesses/${seg(businessId)}/consumers/${seg(subscriberId)}`;
 var rbacRoles = (businessId, subscriberId) => `${consumer(businessId, subscriberId)}/rbac/roles`;
-var setRbac = (op, enabled) => operation({
-  op,
-  run: (ctx, { businessId, subscriberId, ...rest }) => send(ctx, "PUT", `${consumer(businessId, subscriberId)}/rbac`, {
-    enabled,
-    ...rest
-  })
-});
 var consumerOperations = {
   "consumers.data.export": operation({
     op: "consumer.data.export",
@@ -4134,10 +4219,16 @@ var consumerOperations = {
       { roles }
     )
   }),
-  // The per-subscriber Managed-RBAC flag. Enforcement also needs the
-  // business-level flag (`businesses.rbac.enable`).
-  "consumers.rbac.enable": setRbac("consumer.rbac.enable", true),
-  "consumers.rbac.disable": setRbac("consumer.rbac.disable", false),
+  // Turns one customer's roles on. The builder cannot turn them off: only
+  // that customer's owner can, signed in to their portal. Enforcement also
+  // needs the business to have declared a route permission.
+  "consumers.rbac.enable": operation({
+    op: "consumer.rbac.enable",
+    run: (ctx, { businessId, subscriberId, ...rest }) => send(ctx, "PUT", `${consumer(businessId, subscriberId)}/rbac`, {
+      enabled: true,
+      ...rest
+    })
+  }),
   "consumers.role.list": operation({
     op: "consumer.read",
     summary: "List one subscriber's own roles",
@@ -4555,10 +4646,10 @@ var platformOperations = {
 
 // src/operations/portal.ts
 var me = (businessId) => `/portal/businesses/${seg(businessId)}/me`;
-async function portal(ctx, method, path2, body) {
+async function portal(ctx, method, path3, body) {
   const parsed = await ctx.transport.request(
     method,
-    path2,
+    path3,
     body,
     ctx.options
   );
@@ -4568,7 +4659,7 @@ async function portal(ctx, method, path2, body) {
   return parsed;
 }
 var PORTAL_PAGE_MAX = 100;
-var paged = (path2, { limit, offset }) => withQuery(path2, { limit: num(limit), offset: num(offset) });
+var paged = (path3, { limit, offset }) => withQuery(path3, { limit: num(limit), offset: num(offset) });
 var portalOperations = {
   "portal.serviceAccounts.list": operation({
     op: null,
@@ -4919,6 +5010,7 @@ var OPERATION_TABLE = {
   ...billingOperations,
   ...businessOperations,
   ...consumerOperations,
+  ...contractOperations,
   ...environmentOperations,
   ...frontendOperations,
   ...makerTokenOperations,
@@ -4948,13 +5040,13 @@ var SIDE_EFFECTS = new Map(
 function primaryPathFor(op) {
   return namespacePathFor(op).join(".");
 }
-function metaFor(path2, entry) {
+function metaFor(path3, entry) {
   const spec = entry.op === null ? void 0 : operationSpecFor(entry.op);
   const platform = entry.op === null ? void 0 : SIDE_EFFECTS.get(entry.op);
-  const primary = entry.op !== null && primaryPathFor(entry.op) === path2;
-  const summary = entry.summary ?? spec?.summary ?? path2;
+  const primary = entry.op !== null && primaryPathFor(entry.op) === path3;
+  const summary = entry.summary ?? spec?.summary ?? path3;
   return Object.freeze({
-    path: path2,
+    path: path3,
     op: entry.op,
     summary,
     description: (primary ? spec?.description : void 0) ?? summary,
@@ -4970,7 +5062,7 @@ function metaFor(path2, entry) {
 }
 var METADATA = new Map(
   Object.entries(OPERATION_TABLE).map(
-    ([path2, entry]) => [path2, metaFor(path2, entry)]
+    ([path3, entry]) => [path3, metaFor(path3, entry)]
   )
 );
 function transportOptions(options) {
@@ -5025,23 +5117,23 @@ function createFartherShore(options) {
   const { transport } = options;
   const root = {};
   const byPath = /* @__PURE__ */ new Map();
-  for (const [path2, entry] of Object.entries(
+  for (const [path3, entry] of Object.entries(
     OPERATION_TABLE
   )) {
-    const method = bindMethod(transport, entry, METADATA.get(path2));
-    byPath.set(path2, method);
-    const segments = path2.split(".");
+    const method = bindMethod(transport, entry, METADATA.get(path3));
+    byPath.set(path3, method);
+    const segments = path3.split(".");
     let node = root;
     for (const segment of segments.slice(0, -1)) {
       const next = node[segment] ??= {};
       if (typeof next === "function") {
-        throw new Error(`Method path ${path2} collides with method ${segment}`);
+        throw new Error(`Method path ${path3} collides with method ${segment}`);
       }
       node = next;
     }
     const leaf = segments.at(-1);
     if (node[leaf] !== void 0) {
-      throw new Error(`Method path ${path2} collides with a namespace`);
+      throw new Error(`Method path ${path3} collides with a namespace`);
     }
     node[leaf] = method;
   }
@@ -5126,8 +5218,8 @@ function nextCursorOf(page) {
   const cursor = page.nextCursor ?? paginationOf(page)?.nextCursor;
   return typeof cursor === "string" && cursor.length > 0 ? cursor : null;
 }
-function notAdvancing(path2) {
-  return new FartherShoreError(`Pagination of ${path2} did not advance.`, 0, {
+function notAdvancing(path3) {
+  return new FartherShoreError(`Pagination of ${path3} did not advance.`, 0, {
     code: PAGINATION_NOT_ADVANCING,
     retryable: false
   });
@@ -5164,13 +5256,13 @@ function clampLimit(limit, maxPageSize) {
   if (typeof limit !== "number") return void 0;
   return typeof maxPageSize === "number" ? Math.min(limit, maxPageSize) : limit;
 }
-function pageNumber(base, field, path2) {
+function pageNumber(base, field, path3) {
   const value = base[field];
   if (value === void 0) return void 0;
   const parsed = typeof value === "number" ? value : typeof value === "string" && /^\d+$/.test(value) ? Number(value) : Number.NaN;
   if (!Number.isSafeInteger(parsed) || parsed < 0) {
     throw new FartherShoreError(
-      `${path2}: ${field} must be a non-negative whole number.`,
+      `${path3}: ${field} must be a non-negative whole number.`,
       0,
       { code: INVALID_PAGE_PARAMETER, param: field, retryable: false }
     );
@@ -5473,7 +5565,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.20.0";
+var SDK_VERSION = "0.21.0";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -5510,16 +5602,16 @@ function backoffMs(attempt, retryAfter) {
   const exp = Math.min(BASE_BACKOFF_MS * 2 ** (attempt - 1), MAX_BACKOFF_MS);
   return exp + Math.floor(Math.random() * BASE_BACKOFF_MS);
 }
-function withoutFragment(path2) {
-  const hash = path2.indexOf("#");
-  return hash === -1 ? path2 : path2.slice(0, hash);
+function withoutFragment(path3) {
+  const hash = path3.indexOf("#");
+  return hash === -1 ? path3 : path3.slice(0, hash);
 }
-function withDryRun(path2) {
-  const sep = path2.includes("?") ? "&" : "?";
-  return `${path2}${sep}dry_run=true`;
+function withDryRun(path3) {
+  const sep = path3.includes("?") ? "&" : "?";
+  return `${path3}${sep}dry_run=true`;
 }
-function supportsReadOnlyDryRun(method, path2) {
-  const pathname = path2.split("?")[0];
+function supportsReadOnlyDryRun(method, path3) {
+  const pathname = path3.split("?")[0];
   if (method.toUpperCase() === "PATCH")
     return /^\/(?:businesses|agent\/v1\/businesses)\/[^/]+\/backends\/[^/]+\/?$/.test(
       pathname
@@ -5529,10 +5621,10 @@ function supportsReadOnlyDryRun(method, path2) {
     pathname
   ) || /^\/businesses\/[^/]+\/publish\/?$/.test(pathname) || /^\/businesses\/[^/]+\/release\/?$/.test(pathname) || /^\/businesses\/[^/]+\/frontend\/rollback\/?$/.test(pathname) || /^\/agent\/v1\/(?:replay|rollback-to-config)\/?$/.test(pathname);
 }
-function retryPolicyFor(method, path2, options) {
+function retryPolicyFor(method, path3, options) {
   if (options?.retry === "write") return "write";
   const m = method.toUpperCase();
-  return options?.retry === "read" || options?.readOnly === true || options?.dryRun === true && supportsReadOnlyDryRun(m, path2) || m === "GET" || m === "HEAD" ? "read" : "write";
+  return options?.retry === "read" || options?.readOnly === true || options?.dryRun === true && supportsReadOnlyDryRun(m, path3) || m === "GET" || m === "HEAD" ? "read" : "write";
 }
 async function responseRetryability(response, onParsed) {
   if (typeof response.clone !== "function") return {};
@@ -5906,9 +5998,9 @@ function createTransport(options) {
   const credentialContext = {
     organizationId: options.organizationId,
     requiredOrganizationId: options.requiredOrganizationId,
-    async sendJson(method, path2, init, policy) {
+    async sendJson(method, path3, init, policy) {
       return send2(
-        `${options.baseUrl}${path2}`,
+        `${options.baseUrl}${path3}`,
         {
           method,
           headers: { ...init.headers, ...baseHeaders() },
@@ -5966,9 +6058,9 @@ function createTransport(options) {
     return { Authorization: `Bearer ${grant.token}`, ...grant.headers };
   }
   function request(method, target, body, reqOpts) {
-    const path2 = withoutFragment(target);
-    const finalPath = reqOpts?.dryRun ? withDryRun(path2) : path2;
-    const policy = retryPolicyFor(method, path2, reqOpts);
+    const path3 = withoutFragment(target);
+    const finalPath = reqOpts?.dryRun ? withDryRun(path3) : path3;
+    const policy = retryPolicyFor(method, path3, reqOpts);
     const signal = reqOpts?.signal;
     return authorized(
       { signal, retry: reqOpts?.retry },
@@ -5995,9 +6087,9 @@ function createTransport(options) {
     );
   }
   function requestRaw(method, target, body, contentType, reqOpts) {
-    const path2 = withoutFragment(target);
-    const finalPath = reqOpts?.dryRun ? withDryRun(path2) : path2;
-    const policy = retryPolicyFor(method, path2, reqOpts);
+    const path3 = withoutFragment(target);
+    const finalPath = reqOpts?.dryRun ? withDryRun(path3) : path3;
+    const policy = retryPolicyFor(method, path3, reqOpts);
     const signal = reqOpts?.signal;
     return authorized(
       { signal, retry: reqOpts?.retry },
@@ -6021,9 +6113,9 @@ function createTransport(options) {
     );
   }
   function requestText(method, target, reqOpts) {
-    const path2 = withoutFragment(target);
-    const finalPath = reqOpts?.dryRun ? withDryRun(path2) : path2;
-    const policy = retryPolicyFor(method, path2, reqOpts);
+    const path3 = withoutFragment(target);
+    const finalPath = reqOpts?.dryRun ? withDryRun(path3) : path3;
+    const policy = retryPolicyFor(method, path3, reqOpts);
     const signal = reqOpts?.signal;
     return authorized(
       { signal, retry: reqOpts?.retry },
@@ -6045,9 +6137,9 @@ function createTransport(options) {
     );
   }
   function raw(method, target, rawOpts) {
-    const path2 = withoutFragment(target);
+    const path3 = withoutFragment(target);
     const query = queryString(rawOpts?.query);
-    const withQueryPath = query ? `${path2}${path2.includes("?") ? `&${query.slice(1)}` : query}` : path2;
+    const withQueryPath = query ? `${path3}${path3.includes("?") ? `&${query.slice(1)}` : query}` : path3;
     const finalPath = rawOpts?.dryRun ? withDryRun(withQueryPath) : withQueryPath;
     const policy = retryPolicyFor(method, withQueryPath, rawOpts);
     const signal = rawOpts?.signal;
@@ -6423,7 +6515,7 @@ function createRuntimeTunnelClient(opts) {
       );
       return res.data ?? {};
     },
-    raw: (method, path2, rawOpts) => transport.raw(method, path2, rawOpts)
+    raw: (method, path3, rawOpts) => transport.raw(method, path3, rawOpts)
   };
 }
 
@@ -6582,6 +6674,10 @@ var TRACKED_PACKAGES = [
       },
       "5.5.1": {
         summary: "clarifies money units and plan capacity limits in the reference comments",
+        breaking: []
+      },
+      "5.7.0": {
+        summary: "supports live edits to plan details, prices, trials, availability and limits",
         breaking: []
       },
       "5.6.0": {
@@ -6751,6 +6847,12 @@ var TRACKED_PACKAGES = [
         breaking: [
           "role and component access changes no longer go through a change proposal; the governed error and its messages are removed."
         ]
+      },
+      "0.60.0": {
+        summary: "required by the current platform to subscribe or change plan: customers confirm the exact terms they were shown",
+        breaking: [
+          "subscribing and changing plan send the plan's offerFingerprint; custom plan pickers must pass it from the plan they showed."
+        ]
       }
     }
   },
@@ -6835,6 +6937,10 @@ var TRACKED_PACKAGES = [
       },
       "0.34.0": {
         summary: "fs.reportBackgroundUsage() reports usage that no request caused and says when the customer's work should stop",
+        breaking: []
+      },
+      "0.36.0": {
+        summary: "ctx.track() and fs.track() record analytics events that are never billed, and report() takes properties that describe a measurement",
         breaking: []
       },
       "0.35.0": {
@@ -6964,6 +7070,13 @@ var TRACKED_PACKAGES = [
       "0.64.0": {
         summary: "required by the current platform; analytics catalog fields lists the events and properties your backend sent, and analytics query charts them",
         breaking: []
+      },
+      "0.65.0": {
+        summary: "required by the current platform; contract set changes live prices and plans without a commit, and farthershore diff previews a pull request's review",
+        breaking: [
+          "businesses rbac and consumers rbac disable are removed; role-based access turns on with the first route permission and stays on.",
+          "consumers rbac enable needs --yes."
+        ]
       },
       "0.60.1": {
         summary: "agents and bulletins help says the Operator is retired",
@@ -7361,6 +7474,65 @@ function cliMinimumProbe(options) {
     return minimum ? { ok: true, supported: false, minimum } : { ok: true, supported: false };
   };
 }
+
+// src/helpers/wait-for-contract-preview.ts
+async function waitForContractPreview(fs, input, options = {}) {
+  const {
+    signal: caller,
+    onProgress,
+    timeoutMs = 3e5,
+    intervalMs = 2e3
+  } = options;
+  if (!Number.isFinite(timeoutMs) || timeoutMs < 0 || !Number.isFinite(intervalMs) || intervalMs < 0)
+    throw new RangeError(
+      "Use a finite non-negative preview timeout and interval."
+    );
+  throwIfAborted(caller);
+  const deadline = new AbortController();
+  const signal = caller ? AbortSignal.any([caller, deadline.signal]) : deadline.signal;
+  const timer = setTimeout(() => deadline.abort(), timeoutMs);
+  const contract = fs.businesses.contract;
+  const { businessId } = input;
+  const started = Date.now();
+  let previewId;
+  try {
+    if ("previewId" in input) previewId = input.previewId;
+    else {
+      const pending = await contract.preview(input, { signal });
+      previewId = pending.previewId;
+      onProgress?.(pending);
+    }
+    const ref = { businessId, previewId };
+    return await poll({
+      signal,
+      intervalMs,
+      deadlineMs: Math.max(0, timeoutMs - (Date.now() - started)),
+      check: async () => {
+        const result = await contract.previewRead(ref, { signal });
+        if (result.previewId !== previewId)
+          throw new FartherShoreError(
+            "Received a different contract preview.",
+            502,
+            { code: "CONTRACT_REVIEW_CHANGED" }
+          );
+        onProgress?.(result);
+        return result;
+      },
+      until: (result) => result.status !== "pending"
+    });
+  } catch (error) {
+    if (!deadline.signal.aborted || caller?.aborted) throw error;
+    if (!previewId)
+      throw new FartherShoreError(
+        "The preview request timed out before a reference was returned.",
+        504,
+        { code: "CONTRACT_PREVIEW_TIMEOUT" }
+      );
+    return { timedOut: true, value: { status: "pending", previewId } };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 export {
   ACCOUNT_ROLES,
   AnalyticsQueryError,
@@ -7403,5 +7575,6 @@ export {
   resolveEnvironment,
   searchDocs,
   signInCredentials,
+  waitForContractPreview,
   waitForFrontendBuild
 };

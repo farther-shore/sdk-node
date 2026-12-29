@@ -256,19 +256,10 @@ export declare const consumerOperations: {
     "consumers.rbac.enable": import("./define.js").OperationEntry<SubscriberRef & {
         defaultRoleKey?: string | null;
     }, {
-        enabled: boolean;
+        enabled: true;
         defaultRoleKey: string | null;
     }, {
-        enabled: boolean;
-        defaultRoleKey: string | null;
-    }, false>;
-    "consumers.rbac.disable": import("./define.js").OperationEntry<SubscriberRef & {
-        defaultRoleKey?: string | null;
-    }, {
-        enabled: boolean;
-        defaultRoleKey: string | null;
-    }, {
-        enabled: boolean;
+        enabled: true;
         defaultRoleKey: string | null;
     }, false>;
     "consumers.role.list": import("./define.js").OperationEntry<SubscriberRef, {

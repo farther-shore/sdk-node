@@ -402,7 +402,7 @@ export interface FartherShoreApi {
             /**
              * Show a business's accepted configuration as JSON
              *
-             * Operation `rbac.read` · read · requires `business:read`.
+             * Operation `business.contract.read` · read · requires `business:read`.
              */
             readonly read: Method<"businesses.config.read">;
         };
@@ -415,6 +415,62 @@ export interface FartherShoreApi {
             readonly read: Method<"businesses.configAttempts.read">;
         };
         readonly contract: {
+            /**
+             * Publish a reviewed preview
+             *
+             * Publish the exact edits or discard you reviewed. Published values are live edits kept by the platform; nothing is written to your repository. Repeat the same confirmation to recover the operation.
+             *
+             * Operation `business.contract.apply` · write · requires `business:publish` · destructive · reconcile an unknown outcome with `business.contract.live_read`.
+             */
+            readonly apply: Method<"businesses.contract.apply">;
+            /**
+             * Compare a commit with production
+             *
+             * Compare a verified commit with the platform values that the next production release will replace. Returns the complete difference and production revision without starting a build.
+             *
+             * Operation `business.contract.compare` · read · requires `business:read`.
+             */
+            readonly compare: Method<"businesses.contract.compare">;
+            /**
+             * Preview going back to the prices in the repository
+             *
+             * Review removing every live edit, so customers get the values in the released code again. Send the returned previewId and differenceDigest to applyContractPreview to publish it.
+             *
+             * Operation `business.contract.discard` · read · requires `business:publish`.
+             */
+            readonly discard: Method<"businesses.contract.discard">;
+            /**
+             * Read the live contract
+             *
+             * Inspect the last verified values, edits and pending publication.
+             *
+             * Operation `business.contract.live_read` · read · requires `business:read`.
+             */
+            readonly liveRead: Method<"businesses.contract.liveRead">;
+            /**
+             * Read contract publication progress
+             *
+             * Only serving confirms that customers receive the change.
+             *
+             * Operation `business.contract.operation_read` · read · requires `business:read`.
+             */
+            readonly operationRead: Method<"businesses.contract.operationRead">;
+            /**
+             * Preview a complete set of live edits
+             *
+             * Build the complete desired edit set against the production revision. Poll the returned preview until ready.
+             *
+             * Operation `business.contract.preview` · write · requires `business:compile`.
+             */
+            readonly preview: Method<"businesses.contract.preview">;
+            /**
+             * Read a contract preview
+             *
+             * Inspect the build checks, exact difference and customer impact before applying.
+             *
+             * Operation `business.contract.preview_read` · read · requires `business:read`.
+             */
+            readonly previewRead: Method<"businesses.contract.previewRead">;
             /**
              * Show a business's accepted contract synopsis
              *
@@ -493,30 +549,6 @@ export interface FartherShoreApi {
          */
         readonly publish: Method<"businesses.publish">;
         readonly rbac: {
-            /**
-             * Disable Managed RBAC for a business
-             *
-             * Disable Managed RBAC for a business. Subscriber roles and assignments are kept, so enabling it again restores them. Safe to repeat: disabling it when already disabled changes nothing.
-             *
-             * Operation `rbac.disable` · write · requires `business:rbac_update` · destructive · reconcile an unknown outcome with `rbac.read`.
-             */
-            readonly disable: Method<"businesses.rbac.disable">;
-            /**
-             * Enable Managed RBAC for a business
-             *
-             * Enable Managed RBAC for a business. Subscriber organizations can then manage roles in their portal. Safe to repeat: enabling it when already enabled changes nothing.
-             *
-             * Operation `rbac.enable` · write · requires `business:rbac_update` · reconcile an unknown outcome with `rbac.read`.
-             */
-            readonly enable: Method<"businesses.rbac.enable">;
-            /**
-             * Show a business's Managed-RBAC state: the platform `rbacEnabled` flag
-             *
-             * Show a business's Managed-RBAC state: the platform `rbacEnabled` flag.
-             *
-             * Operation `rbac.read` · read · requires `business:read`.
-             */
-            readonly read: Method<"businesses.rbac.read">;
             readonly subjects: {
                 /**
                  * List the raw permission subjects subscriber organizations can assemble into their own roles (repo-owned: authored via fs.group permission config in business/)
@@ -640,19 +672,11 @@ export interface FartherShoreApi {
         readonly migrateLatest: Method<"consumers.migrateLatest">;
         readonly rbac: {
             /**
-             * Turn Managed-RBAC enforcement off for one subscriber
-             *
-             * Turn Managed-RBAC enforcement OFF for ONE subscriber. This is an ACCESS EXPANSION — with enforcement off, credential permission resolution can return ['*']. Role definitions are preserved for re-enable. Live-state operation; it does not edit repo-authored business behavior.
-             *
-             * Operation `consumer.rbac.disable` · write · requires `consumer:roles_assign` · destructive · reconcile an unknown outcome with `consumer.read`.
-             */
-            readonly disable: Method<"consumers.rbac.disable">;
-            /**
              * Turn Managed-RBAC enforcement on for one subscriber
              *
-             * Turn Managed-RBAC enforcement ON for ONE subscriber, and optionally set the org's default role. Enforcement requires BOTH this flag and the product flag (rbac.enable). Safe to repeat. Live-state operation; it does not edit repo-authored business behavior.
+             * Turn Managed-RBAC enforcement ON for ONE subscriber, and optionally set the org's default role. Members with no role and no default role lose API access. Only the subscriber organization's owner, signed in to their portal (never with a token), can turn it off again. Refused until the business declares a route permission. Safe to repeat. Live-state operation; it does not edit repo-authored business behavior.
              *
-             * Operation `consumer.rbac.enable` · write · requires `consumer:roles_assign` · reconcile an unknown outcome with `consumer.read`.
+             * Operation `consumer.rbac.enable` · write · requires `consumer:roles_assign` · destructive · reconcile an unknown outcome with `consumer.read`.
              */
             readonly enable: Method<"consumers.rbac.enable">;
         };

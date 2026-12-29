@@ -35,3 +35,4 @@ export { compareVersions } from "./outdated/semver.js";
 export type { AnalyticsCatalogInput, AnalyticsCatalogIndex, AnalyticsCatalogEntry, AnalyticsFields, CatalogKind, } from "./operations/analytics-catalog.js";
 export type { AnalyticsRetentionWindow, AnalyticsRetentionList, } from "./operations/analytics.js";
 export type { AnalyticsRequestsInput, AnalyticsRequestsResult, AnalyticsFunnelInput, AnalyticsCohortInput, AnalyticsQueryV2Input, AnalyticsQueryV2Result, } from "./operations/analytics-query.js";
+export { waitForContractPreview, type ContractPreviewOptions, } from "./helpers/wait-for-contract-preview.js";

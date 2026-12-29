@@ -5,7 +5,7 @@ namespaced, typed operation surface (`fs.secretKeys.revoke(…)`) over an
 authenticated `fetch` transport with exact retry and outcome semantics,
 pluggable credential sources, and typed errors.
 
-> **Status: `0.20.0`.** Pre-1.0: minor releases may include breaking changes.
+> **Status: `0.21.0`.** Pre-1.0: minor releases may include breaking changes.
 > Every response is typed. Responses are generated
 > from the platform's zod schemas (through the API's OpenAPI components), so a
 > field exists in a type exactly when the server sends it.
@@ -117,6 +117,62 @@ as the server sent it). Run
 that read before deciding whether to send the write again.
 
 The surface never exposes the transport, the credential source, or a token.
+
+## Live contract edits
+
+Use `fs.businesses.contract.liveRead({ businessId })` to read verified production values, attribution, the current edit set and publication status. The older `contract.read` returns the business synopsis.
+
+Use `await fs.businesses.contract.compare({ businessId, commit })` with the
+full 40-character commit SHA, including a pull request head. This read needs
+`business:read` and starts no build. The result binds `commit` to
+`productionRevisionId`. For that revision, `exact` reports whether the build
+matches live. When `aheadOfCode` is true, production includes live edits.
+A live difference alone leaves checks green. The next reviewed release uses
+the code in the released commit. Update the declarations to keep live values.
+Inspect the complete `difference` and `differenceDigest`. An empty change list alone
+cannot prove a match. If `exact` is `null`, both difference fields are null.
+Push the commit or wait for a verified build and call again.
+
+```ts
+import { waitForContractPreview } from "@farthershore/sdk";
+
+const contract = fs.businesses.contract;
+const { editSet, productionRevisionId } = await contract.liveRead({
+  businessId,
+});
+const { value, timedOut } = await waitForContractPreview(
+  fs,
+  {
+    businessId,
+    productionRevisionId,
+    editSet: {
+      schemaVersion: 1,
+      edits: [
+        ...editSet.edits.filter(
+          (e) => e.op !== "plan.price" || e.planKey !== "pro",
+        ),
+        { op: "plan.price", planKey: "pro", value: 1500 },
+      ],
+    },
+  },
+  { timeoutMs: 120_000, onProgress: (p) => console.log(p.previewId, p.status) },
+);
+```
+
+The helper calls `preview` once and polls `previewRead`. Resume with
+`waitForContractPreview(fs, { businessId, previewId: value.previewId })`.
+Live edits leave the repository untouched. Check `editBlocker` on the live
+read before starting an edit. Keep all previous edits you still want in the
+preview. Set `removeOmittedEdits: true` only when you intend to restore
+omitted fields to the values in the production commit.
+Only a ready result can be applied. Show its entire difference and customer
+impact first. After confirmation, pass `businessId`, `previewId` and
+`differenceDigest` to `apply`. For a whole discard, call
+`discard({ businessId, productionRevisionId })` to get a review and use the same
+confirmation and apply steps.
+
+`apply` returns an `operationId`. Check `operationRead({ businessId, operationId })` until
+`serving` is true or the operation fails or is superseded.
 
 ## Helpers
 

@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-29
+
+- Added typed live contract reads, previews and comparisons under `businesses.contract`. `apply` publishes a reviewed preview without writing to your repository, and `discard` previews going back to the prices in it. `liveRead` returns `editBlocker`, which says what stops live edits. Use `waitForContractPreview` to start or resume a preview with progress and a timeout.
+- Breaking: `businesses.rbac.enable`, `disable` and `read` and the `BusinessRbacUpdateResult` type are removed. Role-based access is no longer a switch: production turns on with the first release that declares a permission on a route, and stays on. A preview follows its own contract. Read the state from `businesses.read` (`rbacEnabled`).
+- Breaking: `consumers.rbac.disable` is removed. A builder can turn a customer's roles on, not off; only that customer's owner can turn them off, signed in to their portal.
+- `checkOutdated` describes frontend SDK 0.60.0, backend SDK 0.36.0 and CLI 0.65.0.
+
 ## [0.20.0] - 2026-12-27
 
 - `analytics.fields` lists the measures a business declares, and the properties, events and event properties its backend sent in the last 30 days, each with a query that charts it. Requires the matching platform release.
