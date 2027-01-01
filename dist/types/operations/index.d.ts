@@ -2137,6 +2137,7 @@ export declare const OPERATION_TABLE: {
         networkId: string;
     } & {
         machinePublicKey: string;
+        ttlSeconds?: number;
     }, import("./networks.js").NetworkEnrollment, import("./networks.js").NetworkEnrollment, false>;
     "networks.connector.revoke": import("./define.js").OperationEntry<{
         networkId: string;
@@ -2246,6 +2247,10 @@ export declare const OPERATION_TABLE: {
         portalHostname: string | null;
         status: string;
         secretInheritanceUnavailableReason?: string | null;
+        contract?: {
+            state: "ready" | "building" | "failed" | "missing";
+            reason: string | null;
+        };
         created: boolean;
         branchCreated: boolean;
     }, {
@@ -2257,6 +2262,10 @@ export declare const OPERATION_TABLE: {
         portalHostname: string | null;
         status: string;
         secretInheritanceUnavailableReason?: string | null;
+        contract?: {
+            state: "ready" | "building" | "failed" | "missing";
+            reason: string | null;
+        };
         created: boolean;
         branchCreated: boolean;
     }, false>;
@@ -3236,6 +3245,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }[], {
@@ -3267,6 +3277,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }[], false>;
@@ -3303,6 +3314,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
         environments: import("../generated/schemas.js").components["schemas"]["BusinessEnvironment"][];
@@ -3344,6 +3356,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
         environments: import("../generated/schemas.js").components["schemas"]["BusinessEnvironment"][];
@@ -3373,12 +3386,6 @@ export declare const OPERATION_TABLE: {
             instructions: string;
             agentsMdUrl: string;
         };
-        defaultKey?: {
-            id: string;
-            lastFour: string;
-            envVars: ["FS_SECRET_KEY"];
-            token: string;
-        };
     }, {
         business: import("../generated/schemas.js").components["schemas"]["Business"];
         repo: {
@@ -3389,12 +3396,6 @@ export declare const OPERATION_TABLE: {
         agent: {
             instructions: string;
             agentsMdUrl: string;
-        };
-        defaultKey?: {
-            id: string;
-            lastFour: string;
-            envVars: ["FS_SECRET_KEY"];
-            token: string;
         };
     }, false>;
     "businesses.routes.read": import("./define.js").OperationEntry<{
@@ -3556,6 +3557,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
         _release: import("../generated/schemas.js").components["schemas"]["PublishRelease"];
@@ -3588,6 +3590,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
         _release: import("../generated/schemas.js").components["schemas"]["PublishRelease"];
@@ -3623,6 +3626,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
         _release: import("../generated/schemas.js").components["schemas"]["PublishRelease"];
@@ -3655,6 +3659,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
         _release: import("../generated/schemas.js").components["schemas"]["PublishRelease"];
@@ -3845,6 +3850,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -3876,6 +3882,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, false>;
@@ -3926,6 +3933,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -3957,6 +3965,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, false>;
@@ -3995,6 +4004,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -4026,6 +4036,78 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
+        createdAt: string;
+        updatedAt: string;
+    }, false>;
+    "businesses.automatedReleases.set": import("./define.js").OperationEntry<{
+        businessId: string;
+    } & {
+        env?: string;
+    } & {
+        body: import("../types.js").BusinessUpdateInput;
+    }, {
+        id: string;
+        organizationId: string | null;
+        name: string;
+        displayName: string | null;
+        description: string | null;
+        status: "DRAFT" | "ACTIVE";
+        visibility: "PUBLIC" | "PRIVATE";
+        runtimeHostname: string | null;
+        portalHostname: string | null;
+        iconUrl: string | null;
+        logoUrl: string | null;
+        keyPrefix: string | null;
+        allowedOrigins: string[];
+        docsEnabled: boolean;
+        listedOnOrganizationPage: boolean;
+        rbacEnabled: boolean;
+        meters: import("../generated/schemas.js").components["schemas"]["BusinessMeter"][];
+        plans: import("../generated/schemas.js").components["schemas"]["BusinessPlan"][];
+        unreadablePlans?: import("../generated/schemas.js").components["schemas"]["BusinessUnreadablePlan"][];
+        rateLimitConfig: import("../generated/schemas.js").components["schemas"]["BusinessRateLimit"] | null;
+        publishedRevisionId: string | null;
+        latestRevisionId: string | null;
+        latestRevisionNumber: number | null;
+        latestReleaseVersion: string | null;
+        gitRepoFullName: string | null;
+        envBranchPrefix: string | null;
+        previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
+        releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
+        createdAt: string;
+        updatedAt: string;
+    }, {
+        id: string;
+        organizationId: string | null;
+        name: string;
+        displayName: string | null;
+        description: string | null;
+        status: "DRAFT" | "ACTIVE";
+        visibility: "PUBLIC" | "PRIVATE";
+        runtimeHostname: string | null;
+        portalHostname: string | null;
+        iconUrl: string | null;
+        logoUrl: string | null;
+        keyPrefix: string | null;
+        allowedOrigins: string[];
+        docsEnabled: boolean;
+        listedOnOrganizationPage: boolean;
+        rbacEnabled: boolean;
+        meters: import("../generated/schemas.js").components["schemas"]["BusinessMeter"][];
+        plans: import("../generated/schemas.js").components["schemas"]["BusinessPlan"][];
+        unreadablePlans?: import("../generated/schemas.js").components["schemas"]["BusinessUnreadablePlan"][];
+        rateLimitConfig: import("../generated/schemas.js").components["schemas"]["BusinessRateLimit"] | null;
+        publishedRevisionId: string | null;
+        latestRevisionId: string | null;
+        latestRevisionNumber: number | null;
+        latestReleaseVersion: string | null;
+        gitRepoFullName: string | null;
+        envBranchPrefix: string | null;
+        previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
+        releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, false>;
@@ -4062,6 +4144,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -4093,6 +4176,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, false>;
@@ -4129,6 +4213,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -4160,6 +4245,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, false>;
@@ -4198,6 +4284,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, {
@@ -4229,6 +4316,7 @@ export declare const OPERATION_TABLE: {
         envBranchPrefix: string | null;
         previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
         releaseTagPrefix: string;
+        allowAutomatedGithubReleases: boolean;
         createdAt: string;
         updatedAt: string;
     }, false>;
@@ -4376,12 +4464,6 @@ export declare const OPERATION_TABLE: {
         createdAt: string;
         updated?: true;
         webhookReceiver?: "created" | "kept" | "skipped_at_limit" | "none";
-        defaultKey?: {
-            id: string;
-            lastFour: string;
-            envVars: ["FS_SECRET_KEY"];
-            token: string;
-        };
     }, {
         action: "create" | "update";
         backend: {
@@ -4427,12 +4509,6 @@ export declare const OPERATION_TABLE: {
         lastSeenAt: string | null;
         createdAt: string;
         webhookReceiver?: "created" | "kept" | "skipped_at_limit" | "none";
-        defaultKey?: {
-            id: string;
-            lastFour: string;
-            envVars: ["FS_SECRET_KEY"];
-            token: string;
-        };
     }, {
         id: string;
         businessId: string;

@@ -273,7 +273,7 @@ export interface FartherShoreApi {
         /**
          * Set a backend's origin (every environment unless overridden)
          *
-         * Set the origin of a backend declared in business/. Without a scope it sets the `all` deployment, which serves every environment; with scope env:<environment> (or non-production / kind:<kind>, or an origin template with {env}) it creates or updates that override. Farther Shore keeps the default backend's webhook receiver at <origin>/_fs/webhooks, and a business without a default key gets one, returned ONCE as defaultKey.
+         * Set the origin of a backend declared in business/. Without a scope it sets the `all` deployment, which serves every environment; with scope env:<environment> (or non-production / kind:<kind>, or an origin template with {env}) it creates or updates that override. Farther Shore keeps the default backend's webhook receiver at <origin>/_fs/webhooks. No secret key is issued: create one (secret_key.mint) and set it as FS_SECRET_KEY in the backend.
          *
          * Operation `backend.bind` · write · requires `backend:bind` · returns a one-time secret · supports `dryRun` · reconcile an unknown outcome with `backend.read`.
          */
@@ -281,7 +281,7 @@ export interface FartherShoreApi {
         /**
          * Create a backend (default transport: direct)
          *
-         * Create a backend deployment for a business. Pick a transport mode: direct (public HTTPS URL, secured by request signing) or tunnel (private outbound-only connection). Mark it default to route traffic to it. With an origin, the default backend gets its webhook receiver at <origin>/_fs/webhooks automatically, and a business without a default key gets one, returned ONCE as defaultKey.
+         * Create a backend deployment for a business. Pick a transport mode: direct (public HTTPS URL, secured by request signing) or tunnel (private outbound-only connection). Mark it default to route traffic to it. With an origin, the default backend gets its webhook receiver at <origin>/_fs/webhooks automatically. No secret key is issued: create one (secret_key.mint) and set it as FS_SECRET_KEY in the backend.
          *
          * Operation `backend.create` · write · requires `backend:create` · returns a one-time secret · supports `dryRun` · reconcile an unknown outcome with `backend.read`.
          */
@@ -370,6 +370,16 @@ export interface FartherShoreApi {
         readonly resolve: Method<"bulletin.resolve">;
     };
     readonly businesses: {
+        readonly automatedReleases: {
+            /**
+             * Choose whether automation can publish a business's releases
+             *
+             * Choose whether automation, such as a workflow in the business's repository, can publish releases on GitHub. Refused by default: a release published on GitHub goes live only when the person who published it can publish the business. If you allow it, anyone who can run automation in the repository can put a release live. Releases made with the CLI, the API or the dashboard don't need this.
+             *
+             * Operation `business.automated_releases.set` · write · requires `business:publish` · reconcile an unknown outcome with `business.read`.
+             */
+            readonly set: Method<"businesses.automatedReleases.set">;
+        };
         readonly brand: {
             /**
              * Remove a business icon or logo image
@@ -491,7 +501,7 @@ export interface FartherShoreApi {
         /**
          * Create a new business and provision its managed GitHub repo
          *
-         * Create a new business and provision its managed GitHub repo. Also issues the business's default key (every environment, every runtime operation) and returns it ONCE as defaultKey — set it as FS_SECRET_KEY in your backend.
+         * Create a new business and provision its managed GitHub repo. No secret key is issued: create one (secret_key.mint) when you connect a backend.
          *
          * Operation `business.create` · write · requires `business:create` · returns a one-time secret · reconcile an unknown outcome with `business.list`.
          */
@@ -845,17 +855,17 @@ export interface FartherShoreApi {
             readonly revoke: Method<"networks.connector.revoke">;
         };
         /**
-         * Create a tunnel network
+         * Create a private network
          *
-         * Create a named organization-scoped or Scale business-scoped tunnel network.
+         * Create a business's private network. Each business has one.
          *
          * Operation `network.create` · write · requires `organization:manage_networks` · reconcile an unknown outcome with `network.list`.
          */
         readonly create: Method<"networks.create">;
         /**
-         * Delete a tunnel network
+         * Delete a private network
          *
-         * Soft-delete a tunnel network, withdraw its ingress rules, and retire its connector generation.
+         * Soft-delete a private network, withdraw its ingress rules, and retire its connector generation.
          *
          * Operation `network.delete` · write · requires `organization:manage_networks` · destructive · reconcile an unknown outcome with `network.list`.
          */
@@ -871,18 +881,18 @@ export interface FartherShoreApi {
             readonly issue: Method<"networks.enrollment.issue">;
         };
         /**
-         * List organization tunnel networks
+         * List organization private networks
          *
-         * List private tunnel networks, active rules, connectors, and plan capacity for this organization.
+         * List private networks, active rules, connectors, and plan capacity for this organization.
          *
          * Operation `network.list` · read · requires `organization:manage_networks`.
          */
         readonly list: Method<"networks.list">;
         readonly rules: {
             /**
-             * List ingress rules on a tunnel network
+             * List ingress rules on a private network
              *
-             * List exact (business, backend, environment, epoch) ingress rules attached to a tunnel network.
+             * List exact (business, backend, environment, epoch) ingress rules attached to a private network.
              *
              * Operation `network.rules.list` · read · requires `organization:manage_networks`.
              */
@@ -1243,7 +1253,7 @@ export interface FartherShoreApi {
         /**
          * Create a secret key (returns it once)
          *
-         * Mint an additional secret key (fsrt_), e.g. a dedicated key for one environment (scope env:<environment>) that can act for no other. The business's default key already covers every environment. Returns the plaintext ONCE. Operations default to gateway_verification, metering and health.
+         * Create a secret key (fsrt_). A business has none until one is created. Without a scope it covers every environment; a dedicated key for one environment (scope env:<environment>) can act for no other. Returns the plaintext ONCE. Operations default to gateway_verification, metering and health.
          *
          * Operation `secret_key.mint` · write · requires `secret_key:mint` · returns a one-time secret · reconcile an unknown outcome with `secret_key.read`.
          */

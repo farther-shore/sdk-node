@@ -68,12 +68,6 @@ export declare const backendOperations: {
         createdAt: string;
         updated?: true;
         webhookReceiver?: "created" | "kept" | "skipped_at_limit" | "none";
-        defaultKey?: {
-            id: string;
-            lastFour: string;
-            envVars: ["FS_SECRET_KEY"];
-            token: string;
-        };
     }, {
         action: "create" | "update";
         backend: {
@@ -123,12 +117,6 @@ export declare const backendOperations: {
         lastSeenAt: string | null;
         createdAt: string;
         webhookReceiver?: "created" | "kept" | "skipped_at_limit" | "none";
-        defaultKey?: {
-            id: string;
-            lastFour: string;
-            envVars: ["FS_SECRET_KEY"];
-            token: string;
-        };
     }, {
         id: string;
         businessId: string;

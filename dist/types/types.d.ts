@@ -292,7 +292,7 @@ export type SecretKeyIssuance = Schemas["SecretKeyIssuance"];
 export type SecretKeyList = Schemas["SecretKeyList"];
 /** A backend as every backend route returns it. */
 export type BackendSummary = Schemas["Backend"];
-/** A bind result: the deployment, its webhook receiver, and the default key once. */
+/** A bind result: the deployment and its webhook receiver. It issues no secret key. */
 export type BackendBindResult = Schemas["BackendBindResponse"];
 /**
  * `POST /businesses/:id/backends`: the backend. Create is an upsert keyed by

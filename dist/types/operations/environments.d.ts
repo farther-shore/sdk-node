@@ -34,6 +34,10 @@ export declare const environmentOperations: {
         portalHostname: string | null;
         status: string;
         secretInheritanceUnavailableReason?: string | null;
+        contract?: {
+            state: "ready" | "building" | "failed" | "missing";
+            reason: string | null;
+        };
         created: boolean;
         branchCreated: boolean;
     }, {
@@ -45,6 +49,10 @@ export declare const environmentOperations: {
         portalHostname: string | null;
         status: string;
         secretInheritanceUnavailableReason?: string | null;
+        contract?: {
+            state: "ready" | "building" | "failed" | "missing";
+            reason: string | null;
+        };
         created: boolean;
         branchCreated: boolean;
     }, false>;

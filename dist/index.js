@@ -1240,6 +1240,11 @@ var PLATFORM_OPERATION_DEFINITIONS = [
   { key: "rbac.subjects.read", class: "operate", domain: "businesses" },
   { key: "business.preview_env.set", class: "operate", domain: "businesses" },
   { key: "business.release_tag.set", class: "operate", domain: "businesses" },
+  {
+    key: "business.automated_releases.set",
+    class: "operate",
+    domain: "businesses"
+  },
   // FAR-797 — `workflows.replay` was REMOVED from this catalog, not just from
   // the CLI. The command was a stub that always threw, so leaving the key here
   // advertised a live control-plane operation that no surface implements —
@@ -1533,6 +1538,7 @@ var AGENT_OPERATION_AUTHORIZATIONS = {
   "business.contract.operation_read": onBusiness(BUSINESS_READ_PERMISSION),
   "business.release": onBusiness(BUSINESS_PUBLISH_PERMISSION),
   "business.release_tag.set": onBusiness(BUSINESS_PUBLISH_PERMISSION),
+  "business.automated_releases.set": onBusiness(BUSINESS_PUBLISH_PERMISSION),
   "business.read": onBusiness(BUSINESS_READ_PERMISSION),
   "business.routes.read": onBusiness(BUSINESS_READ_PERMISSION),
   "business.contract.read": onBusiness(BUSINESS_READ_PERMISSION),
@@ -1879,7 +1885,7 @@ var SPECS = {
   },
   "business.create": {
     summary: "Create a new business and provision its managed GitHub repo",
-    description: "Create a new business and provision its managed GitHub repo. Also issues the business's default key (every environment, every runtime operation) and returns it ONCE as defaultKey \u2014 set it as FS_SECRET_KEY in your backend.",
+    description: "Create a new business and provision its managed GitHub repo. No secret key is issued: create one (secret_key.mint) when you connect a backend.",
     destructive: false,
     oneTimeSecret: true,
     preview: false,
@@ -1976,6 +1982,12 @@ var SPECS = {
     ...STANDARD_FLAGS,
     reconcile: { op: "business.read" }
   },
+  "business.automated_releases.set": {
+    summary: "Choose whether automation can publish a business's releases",
+    description: "Choose whether automation, such as a workflow in the business's repository, can publish releases on GitHub. Refused by default: a release published on GitHub goes live only when the person who published it can publish the business. If you allow it, anyone who can run automation in the repository can put a release live. Releases made with the CLI, the API or the dashboard don't need this.",
+    ...STANDARD_FLAGS,
+    reconcile: { op: "business.read" }
+  },
   "business.docs.enable": {
     summary: "Enable docs for a business (publish/serve docs scaffold)",
     description: "Enable docs for a business \u2014 published docs become available in the portal. Safe to repeat: enabling them when already enabled changes nothing.",
@@ -2031,7 +2043,7 @@ var SPECS = {
   },
   "backend.create": {
     summary: "Create a backend (default transport: direct)",
-    description: "Create a backend deployment for a business. Pick a transport mode: direct (public HTTPS URL, secured by request signing) or tunnel (private outbound-only connection). Mark it default to route traffic to it. With an origin, the default backend gets its webhook receiver at <origin>/_fs/webhooks automatically, and a business without a default key gets one, returned ONCE as defaultKey.",
+    description: "Create a backend deployment for a business. Pick a transport mode: direct (public HTTPS URL, secured by request signing) or tunnel (private outbound-only connection). Mark it default to route traffic to it. With an origin, the default backend gets its webhook receiver at <origin>/_fs/webhooks automatically. No secret key is issued: create one (secret_key.mint) and set it as FS_SECRET_KEY in the backend.",
     destructive: false,
     oneTimeSecret: true,
     preview: true,
@@ -2039,7 +2051,7 @@ var SPECS = {
   },
   "backend.bind": {
     summary: "Set a backend's origin (every environment unless overridden)",
-    description: "Set the origin of a backend declared in business/. Without a scope it sets the `all` deployment, which serves every environment; with scope env:<environment> (or non-production / kind:<kind>, or an origin template with {env}) it creates or updates that override. Farther Shore keeps the default backend's webhook receiver at <origin>/_fs/webhooks, and a business without a default key gets one, returned ONCE as defaultKey.",
+    description: "Set the origin of a backend declared in business/. Without a scope it sets the `all` deployment, which serves every environment; with scope env:<environment> (or non-production / kind:<kind>, or an origin template with {env}) it creates or updates that override. Farther Shore keeps the default backend's webhook receiver at <origin>/_fs/webhooks. No secret key is issued: create one (secret_key.mint) and set it as FS_SECRET_KEY in the backend.",
     destructive: false,
     oneTimeSecret: true,
     preview: true,
@@ -2059,7 +2071,7 @@ var SPECS = {
   },
   "secret_key.mint": {
     summary: "Create a secret key (returns it once)",
-    description: "Mint an additional secret key (fsrt_), e.g. a dedicated key for one environment (scope env:<environment>) that can act for no other. The business's default key already covers every environment. Returns the plaintext ONCE. Operations default to gateway_verification, metering and health.",
+    description: "Create a secret key (fsrt_). A business has none until one is created. Without a scope it covers every environment; a dedicated key for one environment (scope env:<environment>) can act for no other. Returns the plaintext ONCE. Operations default to gateway_verification, metering and health.",
     destructive: false,
     oneTimeSecret: true,
     preview: false,
@@ -2496,25 +2508,25 @@ var SPECS = {
     reconcile: { op: "organization.overview.read" }
   },
   "network.list": {
-    summary: "List organization tunnel networks",
-    description: "List private tunnel networks, active rules, connectors, and plan capacity for this organization.",
+    summary: "List organization private networks",
+    description: "List private networks, active rules, connectors, and plan capacity for this organization.",
     ...STANDARD_FLAGS
   },
   "network.create": {
-    summary: "Create a tunnel network",
-    description: "Create a named organization-scoped or Scale business-scoped tunnel network.",
+    summary: "Create a private network",
+    description: "Create a business's private network. Each business has one.",
     ...STANDARD_FLAGS,
     reconcile: { op: "network.list" }
   },
   "network.delete": {
-    summary: "Delete a tunnel network",
-    description: "Soft-delete a tunnel network, withdraw its ingress rules, and retire its connector generation.",
+    summary: "Delete a private network",
+    description: "Soft-delete a private network, withdraw its ingress rules, and retire its connector generation.",
     ...DESTRUCTIVE_FLAGS,
     reconcile: { op: "network.list" }
   },
   "network.rules.list": {
-    summary: "List ingress rules on a tunnel network",
-    description: "List exact (business, backend, environment, epoch) ingress rules attached to a tunnel network.",
+    summary: "List ingress rules on a private network",
+    description: "List exact (business, backend, environment, epoch) ingress rules attached to a private network.",
     ...STANDARD_FLAGS
   },
   "network.enrollment.issue": {
@@ -4117,6 +4129,9 @@ var businessOperations = {
   }),
   "businesses.previewEnv.set": patchBusiness("business.preview_env.set"),
   "businesses.releaseTag.set": patchBusiness("business.release_tag.set"),
+  "businesses.automatedReleases.set": patchBusiness(
+    "business.automated_releases.set"
+  ),
   "businesses.docs.enable": setDocs("business.docs.enable", true),
   "businesses.docs.disable": setDocs("business.docs.disable", false),
   "businesses.cors.update": patchBusiness("business.cors.update"),
@@ -4361,7 +4376,7 @@ var networkOperations = {
   }),
   "networks.create": operation({
     op: "network.create",
-    run: (ctx, body) => send(ctx, "POST", "/agent/v1/networks", body)
+    run: (ctx, body) => send(ctx, "POST", "/agent/v1/networks", { ...body, scope: "business" })
   }),
   "networks.delete": operation({
     op: "network.delete",
@@ -4375,8 +4390,9 @@ var networkOperations = {
   ),
   "networks.enrollment.issue": operation({
     op: "network.enrollment.issue",
-    run: (ctx, { networkId, machinePublicKey }) => send(ctx, "POST", `/agent/v1/networks/${seg(networkId)}/enrollments`, {
-      machinePublicKey
+    run: (ctx, { networkId, machinePublicKey, ttlSeconds }) => send(ctx, "POST", `/agent/v1/networks/${seg(networkId)}/enrollments`, {
+      machinePublicKey,
+      ...ttlSeconds !== void 0 ? { ttlSeconds } : {}
     })
   }),
   "networks.connector.revoke": operation({
@@ -5565,7 +5581,7 @@ function diagnosticsOf(parsed) {
 }
 
 // src/version.ts
-var SDK_VERSION = "0.21.0";
+var SDK_VERSION = "0.22.0";
 var SDK_PRODUCT = `@farthershore/sdk/${SDK_VERSION}`;
 
 // src/transport.ts
@@ -6491,7 +6507,7 @@ function createRuntimeTunnelClient(opts) {
         },
         retry: "none"
       });
-      return res.data ?? {};
+      return res.data;
     },
     async removeRule(input) {
       const res = await transport.raw("POST", "/v1/runtime/rules/remove", {
@@ -6680,6 +6696,10 @@ var TRACKED_PACKAGES = [
         summary: "supports live edits to plan details, prices, trials, availability and limits",
         breaking: []
       },
+      "5.7.1": {
+        summary: "a build that succeeded no longer sometimes fails on a busy machine",
+        breaking: []
+      },
       "5.6.0": {
         summary: "declares background usage with fs.backgroundUsage: usage your backend reports with no request behind it",
         breaking: [
@@ -6853,6 +6873,14 @@ var TRACKED_PACKAGES = [
         breaking: [
           "subscribing and changing plan send the plan's offerFingerprint; custom plan pickers must pass it from the plan they showed."
         ]
+      },
+      "0.60.1": {
+        summary: "the styling guide says the default stylesheet is two files; no code change",
+        breaking: []
+      },
+      "0.60.2": {
+        summary: "public pages appear sooner: signed-out visitors no longer wait for the sign-in client",
+        breaking: []
       }
     }
   },
@@ -7069,6 +7097,18 @@ var TRACKED_PACKAGES = [
       },
       "0.64.0": {
         summary: "required by the current platform; analytics catalog fields lists the events and properties your backend sent, and analytics query charts them",
+        breaking: []
+      },
+      "0.67.0": {
+        summary: "required by the current platform; networks commands replace tunnels for private networks, kubernetes setup prepares a business for your own cluster, and tunnels dev needs only FS_SECRET_KEY",
+        breaking: [
+          "The private network commands moved from tunnels to networks.",
+          "A private network belongs to one business: networks create takes the business, and a shared network cannot be created.",
+          "Creating a business or binding a backend no longer issues a secret key; create one with backends keys create."
+        ]
+      },
+      "0.66.0": {
+        summary: "businesses automated_releases set chooses whether automation can publish a business's releases on GitHub",
         breaking: []
       },
       "0.65.0": {

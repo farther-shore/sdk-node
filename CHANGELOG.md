@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.22.0] - 2027-01-01
+
+- Breaking: a network belongs to one business. `networks.create` takes `businessId` and an optional `name`; The call always asks for a business's network (`scope: "business"`), so a platform that has not been upgraded cannot create an organization-wide one. Each business has one network, on every plan. Requires the matching platform release.
+- Breaking: `prepareRule` returns the rule itself, typed: `id`, `networkId`, `identity`, `localTargetUrl`, `created` and `serving`. The type described a `rule` wrapper that the platform never sent. `serving` is `false` while the network is still being set up. Requires the matching platform release.
+- Added `businesses.automatedReleases.set` and `allowAutomatedGithubReleases` on a business: whether automation can publish its releases on GitHub. Off by default. Requires the matching platform release.
+- `checkOutdated` describes frontend SDK 0.60.2, Business SDK 5.7.1 and CLI 0.67.0.
+
 ## [0.21.0] - 2026-12-29
 
 - Added typed live contract reads, previews and comparisons under `businesses.contract`. `apply` publishes a reviewed preview without writing to your repository, and `discard` previews going back to the prices in it. `liveRead` returns `editBlocker`, which says what stops live edits. Use `waitForContractPreview` to start or resume a preview with progress and a timeout.

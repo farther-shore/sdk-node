@@ -40,17 +40,26 @@ export type RuntimePrepareRuleInput = {
     localTargetUrl: string;
     idempotencyKey: string;
 };
-/** Payload returned when preparing or attaching a tunnel ingress rule. */
+/**
+ * The ingress rule returned by `POST /v1/runtime/rules/prepare`. The reply is
+ * the rule itself (there is no `rule` wrapper); `identity.environmentId` is
+ * `"prod"` for production.
+ */
 export type RuntimePrepareRuleResponse = {
-    rule?: {
-        id?: string;
-        businessId?: string;
-        backendId?: string;
-        environmentId?: string | null;
-        environmentVersion?: number;
-        [key: string]: unknown;
+    id: string;
+    networkId: string;
+    identity: {
+        organizationId: string;
+        businessId: string;
+        backendId: string;
+        environmentId: string;
+        environmentVersion: number;
     };
-    [key: string]: unknown;
+    localTargetUrl: string;
+    /** True when this call made the rule, false when it already existed. */
+    created?: boolean;
+    /** False while the network is still being set up; prepare again to ask. */
+    serving?: boolean;
 };
 /** Input for removing an exact tunnel ingress rule by identity and rule ID. */
 export type RuntimeRemoveRuleInput = {

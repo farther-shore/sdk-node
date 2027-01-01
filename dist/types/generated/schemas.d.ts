@@ -1287,12 +1287,6 @@ export interface components {
             createdAt: string;
             /** @enum {string} */
             webhookReceiver?: "created" | "kept" | "skipped_at_limit" | "none";
-            defaultKey?: {
-                id: string;
-                lastFour: string;
-                envVars: ["FS_SECRET_KEY"];
-                token: string;
-            };
         };
         BackendCreatePreview: {
             /** @enum {string} */
@@ -1335,12 +1329,6 @@ export interface components {
             updated?: true;
             /** @enum {string} */
             webhookReceiver?: "created" | "kept" | "skipped_at_limit" | "none";
-            defaultKey?: {
-                id: string;
-                lastFour: string;
-                envVars: ["FS_SECRET_KEY"];
-                token: string;
-            };
         };
         BackendDeleteResponse: {
             id: string;
@@ -1595,6 +1583,7 @@ export interface components {
             /** @enum {string} */
             previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
             releaseTagPrefix: string;
+            allowAutomatedGithubReleases: boolean;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -1659,12 +1648,6 @@ export interface components {
                 instructions: string;
                 agentsMdUrl: string;
             };
-            defaultKey?: {
-                id: string;
-                lastFour: string;
-                envVars: ["FS_SECRET_KEY"];
-                token: string;
-            };
         };
         BusinessDependent: {
             subscriberId: string;
@@ -1716,6 +1699,7 @@ export interface components {
             /** @enum {string} */
             previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
             releaseTagPrefix: string;
+            allowAutomatedGithubReleases: boolean;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -1748,6 +1732,11 @@ export interface components {
             portalHostname: string | null;
             status: string;
             secretInheritanceUnavailableReason?: string | null;
+            contract?: {
+                /** @enum {string} */
+                state: "ready" | "building" | "failed" | "missing";
+                reason: string | null;
+            };
         };
         BusinessEnvironmentCreateResponse: {
             id: string;
@@ -1758,6 +1747,11 @@ export interface components {
             portalHostname: string | null;
             status: string;
             secretInheritanceUnavailableReason?: string | null;
+            contract?: {
+                /** @enum {string} */
+                state: "ready" | "building" | "failed" | "missing";
+                reason: string | null;
+            };
             created: boolean;
             branchCreated: boolean;
         };
@@ -1938,6 +1932,8 @@ export interface components {
             previewEnvTrigger?: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
             /** @description Release tags become <prefix>X.Y.Z. Letters, digits, '.', '_', '/' and '-'; may be empty; cannot end in a digit or '.'. */
             releaseTagPrefix?: string;
+            /** @description Let automation, such as a workflow in the repository, publish releases on GitHub. Off by default. When on, anyone who can run automation in the repository can put a release live. */
+            allowAutomatedGithubReleases?: boolean;
             /** @description White-label prefix for subscriber API keys (fsk_ → e.g. acme_). Null clears to the platform default fsk. */
             keyPrefix?: string | null;
             /** @description Show (true) or hide (false) this product on the organization's public page at /organization/<slug>. Defaults to true. */
@@ -3283,6 +3279,7 @@ export interface components {
             /** @enum {string} */
             previewEnvTrigger: "BRANCH_PREFIX" | "PULL_REQUEST" | "DISABLED";
             releaseTagPrefix: string;
+            allowAutomatedGithubReleases: boolean;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
